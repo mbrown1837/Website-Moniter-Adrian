@@ -3,7 +3,7 @@
 .gitignore
 
 # Development files
-.env
+# .env  # Commented out - we want .env.production in container
 .env.local
 .env.development
 .env.test

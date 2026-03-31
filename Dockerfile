@@ -23,6 +23,9 @@ RUN python -c "from playwright.sync_api import sync_playwright; print('✅ Playw
 # Copy project files
 COPY . /app/
 
+# Copy production environment file as .env
+COPY .env.production /app/.env
+
 # Create necessary directories
 RUN mkdir -p data/snapshots data/logs
 
