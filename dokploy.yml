@@ -8,6 +8,8 @@ services:
   website-monitor:
     build:
       context: .
+      # Use main Dockerfile (fixed for Playwright)
+      # If build fails, change to: dockerfile: Dockerfile.playwright-full
       dockerfile: Dockerfile
     container_name: website-monitor
     restart: unless-stopped
