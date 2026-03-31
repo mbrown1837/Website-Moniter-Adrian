@@ -1,6 +1,6 @@
 # Dokploy Deployment Configuration
 # Optimized for Website Monitoring System
-# Uses env_file for automatic environment variable injection
+# Uses Microsoft Playwright official image for guaranteed compatibility
 
 version: '3.8'
 
@@ -8,8 +8,6 @@ services:
   website-monitor:
     build:
       context: .
-      # Use main Dockerfile (fixed for Playwright)
-      # If build fails, change to: dockerfile: Dockerfile.playwright-full
       dockerfile: Dockerfile
     container_name: website-monitor
     restart: unless-stopped

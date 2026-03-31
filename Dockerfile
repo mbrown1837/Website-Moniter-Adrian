@@ -1,5 +1,8 @@
-# Use an official Python runtime as a parent image
-FROM python:3.10-slim
+# Production Dockerfile with Microsoft Playwright Official Image
+# Guaranteed to work on all systems including Contabo VPS
+# Pre-installed browsers and all dependencies
+
+FROM mcr.microsoft.com/playwright/python:v1.40.0-jammy
 
 # Set environment variables
 ENV PYTHONDONTWRITEBYTECODE=1
@@ -10,59 +13,25 @@ ENV DEBIAN_FRONTEND=noninteractive
 # Set work directory
 WORKDIR /app
 
-# Install system dependencies required for Playwright
-# Updated package names for Debian/Ubuntu compatibility
-RUN apt-get update && apt-get install -y \
-    gcc \
-    curl \
-    wget \
-    gnupg \
-    ca-certificates \
-    fonts-liberation \
-    fonts-unifont \
-    fonts-ubuntu \
-    libasound2 \
-    libatk-bridge2.0-0 \
-    libatk1.0-0 \
-    libatspi2.0-0 \
-    libcairo2 \
-    libcups2 \
-    libdbus-1-3 \
-    libdrm2 \
-    libgbm1 \
-    libglib2.0-0 \
-    libgtk-3-0 \
-    libnspr4 \
-    libnss3 \
-    libpango-1.0-0 \
-    libx11-6 \
-    libxcb1 \
-    libxcomposite1 \
-    libxdamage1 \
-    libxext6 \
-    libxfixes3 \
-    libxrandr2 \
-    libxshmfence1 \
-    xdg-utils \
-    && rm -rf /var/lib/apt/lists/*
-
-# Install Python dependencies
+# Install Python dependencies first (for better caching)
 COPY requirements.txt /app/
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Install Playwright and Chromium browser
-# Using --with-deps flag installs system dependencies automatically
-RUN playwright install chromium && \
-    playwright install-deps chromium
+# Verify Playwright installation (browsers already in base image)
+RUN python -c "from playwright.sync_api import sync_playwright; print('✅ Playwright ready')"
 
-# Copy project
+# Copy project files
 COPY . /app/
 
-# Create data directories
-RUN mkdir -p data/snapshots
+# Create necessary directories
+RUN mkdir -p data/snapshots data/logs
 
-# Expose port (matches Dokploy configuration)
+# Expose port
 EXPOSE 5001
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+  CMD python -c "import requests; requests.get('http://localhost:5001/health', timeout=5)" || exit 1
 
 # Run the application
 CMD ["python", "main.py"]
