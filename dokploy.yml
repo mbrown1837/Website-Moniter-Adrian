@@ -1,6 +1,5 @@
 # Dokploy Deployment Configuration
-# Optimized for Website Monitoring System
-# Uses Microsoft Playwright official image for guaranteed compatibility
+# Optimized for Website Monitoring System with Traefik routing
 
 version: '3.8'
 
@@ -12,15 +11,15 @@ services:
     container_name: website-monitor
     restart: unless-stopped
     
+    # Expose port to host
     ports:
       - "5001:5001"
     
-    # Dokploy automatically creates .env file from UI variables
-    # This loads ALL environment variables from .env file
+    # Dokploy automatically creates .env from UI
     env_file:
       - .env
     
-    # Override specific variables if needed
+    # Override specific variables
     environment:
       - FLASK_ENV=production
       - PYTHONPATH=/app
@@ -37,6 +36,20 @@ services:
     
     networks:
       - website-monitor-network
+    
+    # Traefik labels for domain routing and SSL
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.website-monitor.rule=Host(`websitemonitor.digitalclics.com`)"
+      - "traefik.http.routers.website-monitor.entrypoints=websecure"
+      - "traefik.http.routers.website-monitor.tls=true"
+      - "traefik.http.routers.website-monitor.tls.certresolver=letsencrypt"
+      - "traefik.http.services.website-monitor.loadbalancer.server.port=5001"
+      # HTTP to HTTPS redirect
+      - "traefik.http.routers.website-monitor-http.rule=Host(`websitemonitor.digitalclics.com`)"
+      - "traefik.http.routers.website-monitor-http.entrypoints=web"
+      - "traefik.http.routers.website-monitor-http.middlewares=redirect-to-https"
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
     
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:5001/health"]
