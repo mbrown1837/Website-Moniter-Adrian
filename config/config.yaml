@@ -1,0 +1,37 @@
+database_path: data/website_monitor.db
+log_level: INFO
+default_monitoring_interval_minutes: 1440
+snapshot_directory: data/snapshots
+notification_email_from: websitecheckapp@digitalclics.com
+notification_email_to: digitalclicsdev@gmail.com
+smtp_server: mail.digitalclics.com
+smtp_port: 465
+max_crawl_depth: 1
+max_pages_per_crawl: 5
+pagespeed_api_key: AIzaSyBalq6kgTjMTDlulVWnJ69Pu8mT3sZ_kZU
+playwright_browser_type: chromium
+playwright_headless_mode: true
+playwright_user_agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+  (KHTML, like Gecko) Chrome/98.0.4758.102 Safari/537.36
+playwright_render_delay_ms: 3000
+playwright_navigation_timeout_ms: 60000
+visual_change_alert_threshold_percent: 5.0
+smtp_username: websitecheckapp@digitalclics.com
+smtp_password: ']d1n2%|121@3'
+smtp_use_tls: false
+smtp_use_ssl: true
+content_change_threshold: 1.0
+structure_change_threshold: 1.0
+visual_difference_threshold: 5.0
+meta_tags_to_check: []
+crawler_max_depth: 2
+crawler_respect_robots: false
+crawler_check_external_links: false
+crawler_user_agent: SiteMonitor Bot
+google_pagespeed_api_key: AIzaSyBalq6kgTjMTDlulVWnJ69Pu8mT3sZ_kZU
+ssl_check_enabled: true
+ssl_check_interval_hours: 1
+default_notification_emails:
+- digitalclicsdev@gmail.com
+max_concurrent_site_checks: 8
+default_notification_email: digitalclicsdev@gmail.com

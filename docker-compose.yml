@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  website-monitor:
+    build: .
+    container_name: website-monitor
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    environment:
+      - PORT=5000
+      - PYTHONUNBUFFERED=1
+    # Increase shared memory size for Chrome/Playwright to prevent crashes
+    shm_size: '2gb'

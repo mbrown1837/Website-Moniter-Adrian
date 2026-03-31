@@ -1,0 +1,10 @@
+# Sample websites for bulk import
+# One URL per line, comments start with #
+https://google.com
+https://github.com
+https://stackoverflow.com
+https://example.com
+myblog.com
+testsite1.com
+testsite2.com
+testsite3.com

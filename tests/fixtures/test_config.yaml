@@ -1,0 +1,15 @@
+environment: testing
+database_path: tests/tmp/website_monitor_test.db
+dashboard_host: 127.0.0.1
+dashboard_port: 5002
+dashboard_debug_mode: False
+notification_email_from: test@example.com
+notification_email_to: test@example.com
+smtp_server: localhost
+smtp_port: 1025
+smtp_username: user
+smtp_password: pass
+smtp_use_tls: False
+smtp_use_ssl: False
+ssl_check_enabled: True
+ssl_check_interval_hours: 1

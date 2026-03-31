@@ -1,0 +1,196 @@
+{% extends "layout.html" %}
+
+{% block title %}Missing Meta Tags - {{ website_name }}{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Prevent URLs from being clickable in meta tags template */
+.meta-tags-url {
+    color: inherit !important;
+    text-decoration: none !important;
+    cursor: default !important;
+    pointer-events: none !important;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="h3">Missing Meta Tags</h1>
+        <p class="text-muted">
+            Identify and resolve missing meta tags on {{ website_name }} to improve SEO and accessibility.
+        </p>
+    </div>
+    <div class="col-auto">
+        <a href="{{ url_for('website_history', site_id=website_id) }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to History
+        </a>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <div class="row align-items-center">
+            <div class="col">
+                <h5 class="card-title mb-0">Missing Meta Tags Report</h5>
+                <p class="text-muted small mb-0">
+                    Latest scan: {{ timestamp }}
+                </p>
+            </div>
+            <div class="col-auto">
+                <span class="badge rounded-pill {% if missing_tags|length > 0 %}bg-warning{% else %}bg-success{% endif %}">
+                    {{ missing_tags|length }} issues found
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        {% if missing_tags|length == 0 %}
+        <div class="alert alert-success" role="alert">
+            <i class="bi bi-check-circle"></i> No missing meta tags detected on this website.
+        </div>
+        {% else %}
+        <!-- Tab navigation -->
+        <ul class="nav nav-tabs mb-3" id="metaTagsTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="all-issues-tab" data-bs-toggle="tab" data-bs-target="#all-issues" type="button" role="tab" aria-controls="all-issues" aria-selected="true">All Issues ({{ missing_tags|length }})</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="by-page-tab" data-bs-toggle="tab" data-bs-target="#by-page" type="button" role="tab" aria-controls="by-page" aria-selected="false">By Page ({{ issues_by_page|length }})</button>
+            </li>
+        </ul>
+        
+        <!-- Tab content -->
+        <div class="tab-content" id="metaTagsTabsContent">
+            <!-- All Issues Tab -->
+            <div class="tab-pane fade show active" id="all-issues" role="tabpanel" aria-labelledby="all-issues-tab">
+        <div class="table-responsive">
+                    <table class="table table-striped" id="allIssuesTable">
+                <thead>
+                    <tr>
+                        <th>URL</th>
+                        <th>Missing Tag Type</th>
+                                <th>Details</th>
+                        <th>Suggestion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for tag in missing_tags %}
+                    <tr>
+                        <td class="text-break meta-tags-url">{{ tag.url }}</td>
+                        <td>
+                            <span class="badge bg-warning text-dark">{{ tag.tag_type }}</span>
+                        </td>
+                                <td>{{ tag.details }}</td>
+                        <td>{{ tag.suggestion }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+                </div>
+            </div>
+            
+            <!-- By Page Tab -->
+            <div class="tab-pane fade" id="by-page" role="tabpanel" aria-labelledby="by-page-tab">
+                <div class="accordion" id="pagesAccordion">
+                    {% for url, issues in issues_by_page.items() %}
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading{{ loop.index }}">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ loop.index }}" aria-expanded="false" aria-controls="collapse{{ loop.index }}">
+                                <div class="d-flex justify-content-between w-100">
+                                    <span class="text-truncate me-3 meta-tags-url">{{ url }}</span>
+                                    <div>
+                                        {% for issue in issues %}
+                                        <span class="badge bg-warning text-dark me-1">{{ issue.tag_type }}</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </button>
+                        </h2>
+                        <div id="collapse{{ loop.index }}" class="accordion-collapse collapse" aria-labelledby="heading{{ loop.index }}" data-bs-parent="#pagesAccordion">
+                            <div class="accordion-body">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Missing Tag Type</th>
+                                            <th>Details</th>
+                                            <th>Suggestion</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for issue in issues %}
+                                        <tr>
+                                            <td><span class="badge bg-warning text-dark">{{ issue.tag_type }}</span></td>
+                                            <td>{{ issue.details }}</td>
+                                            <td>{{ issue.suggestion }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <h5>Why Meta Tags Matter</h5>
+            <ul>
+                <li><strong>Title Tags:</strong> Critical for SEO and display in search results (recommended: 30-60 characters)</li>
+                <li><strong>Meta Descriptions:</strong> Improve click-through rates from search engines (recommended: 120-160 characters)</li>
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="card-title mb-0">Filter Options</h5>
+    </div>
+    <div class="card-body">
+        <form action="{{ url_for('website_missing_meta_tags', site_id=website_id) }}" method="GET" class="row g-3">
+            <div class="col-md-4">
+                <label for="tagType" class="form-label">Tag Type</label>
+                <select class="form-select" id="tagType" name="tag_type">
+                    <option value="">All Tag Types</option>
+                    {% for tag_type in unique_tag_types %}
+                    <option value="{{ tag_type }}" {% if request.args.get('tag_type') == tag_type %}selected{% endif %}>{{ tag_type|capitalize }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label for="searchUrl" class="form-label">Search URL</label>
+                <input type="text" class="form-control" id="searchUrl" name="search_url" placeholder="Enter URL fragment" value="{{ request.args.get('search_url', '') }}">
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary me-2">Apply Filters</button>
+                <a href="{{ url_for('website_missing_meta_tags', site_id=website_id) }}" class="btn btn-outline-secondary">Clear</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize DataTables for the all issues table
+    if (document.getElementById('allIssuesTable')) {
+        new DataTable('#allIssuesTable', {
+            paging: true,
+            ordering: true,
+            searching: true,
+            info: true,
+            lengthChange: true,
+            columnDefs: [
+                { orderable: false, targets: -1 } // Don't sort the suggestions column
+            ]
+        });
+    }
+});
+</script>
+{% endblock %} 

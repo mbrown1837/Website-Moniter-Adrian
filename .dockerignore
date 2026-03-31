@@ -1,0 +1,66 @@
+# Git
+.git
+.gitignore
+
+# Documentation (Keep essential docs)
+docs/
+*.md
+!README.md
+!DEPLOYMENT_GUIDE.md
+!DOKPLOY_QUICK_START.md
+!EMAIL_CONFIGURATION_GUIDE.md
+!BULK_IMPORT_GUIDE.md
+!MANUAL_CHECKS_GUIDE.md
+!WEBSITE_DELETION_SYNC_GUIDE.md
+!IMPROVED_EMAIL_SYSTEM_SUMMARY.md
+
+# Development files
+.env
+.env.local
+.env.development
+.env.test
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Testing (Keep essential test scripts)
+tests/
+.pytest_cache/
+.coverage
+!scripts/test_email.py
+!scripts/test_bulk_import.py
+!scripts/test_manual_checks.py
+!scripts/test_all_email_functions.py
+!scripts/test_improved_email_system.py
+
+# Logs
+*.log
+logs/
+
+# Data (will be mounted as volumes)
+data/snapshots/
+data/crawl_results/
+data/performance/
+data/visual_diffs/
+data/blur_detection/
+
+# Temporary files
+*.tmp
+*.temp
