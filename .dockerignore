@@ -2,18 +2,6 @@
 .git
 .gitignore
 
-# Documentation (Keep essential docs)
-docs/
-*.md
-!README.md
-!DEPLOYMENT_GUIDE.md
-!DOKPLOY_QUICK_START.md
-!EMAIL_CONFIGURATION_GUIDE.md
-!BULK_IMPORT_GUIDE.md
-!MANUAL_CHECKS_GUIDE.md
-!WEBSITE_DELETION_SYNC_GUIDE.md
-!IMPROVED_EMAIL_SYSTEM_SUMMARY.md
-
 # Development files
 .env
 .env.local
