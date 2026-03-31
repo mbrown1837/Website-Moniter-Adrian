@@ -28,8 +28,8 @@ COPY . /app/
 # Create data directories
 RUN mkdir -p data/snapshots
 
-# Expose port
-EXPOSE 5000
+# Expose port (matches Dokploy configuration)
+EXPOSE 5001
 
 # Run the application
-CMD ["python", "src/app.py"]
+CMD ["python", "main.py"]

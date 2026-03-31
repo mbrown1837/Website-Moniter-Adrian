@@ -48,10 +48,14 @@ class EnhancedScheduler:
         self.last_schedule_time = None
         self.scheduled_websites = {}
         
-        # Queue-based processing
-        self.check_queue = queue.Queue()
+        # Queue-based processing with size limit to prevent memory overflow
+        self.check_queue = queue.Queue(maxsize=1000)
         self.queue_processor_thread = None
         self.queue_processing_lock = threading.Lock()
+        
+        # Track queued sites to prevent duplicates
+        self.queued_sites = set()
+        self.queued_sites_lock = threading.Lock()
         
         # Error recovery
         self.max_consecutive_errors = 5
@@ -117,7 +121,7 @@ class EnhancedScheduler:
             self.logger.warning(f"Enhanced Scheduler: Failed to load state: {e}")
     
     def _save_state(self):
-        """Save scheduler state to file"""
+        """Save scheduler state to file with atomic write to prevent corruption"""
         try:
             state = {
                 'last_schedule_time': self.last_schedule_time,
@@ -130,8 +134,13 @@ class EnhancedScheduler:
             # Ensure directory exists
             os.makedirs(os.path.dirname(self.state_file), exist_ok=True)
             
-            with open(self.state_file, 'w') as f:
+            # Write to temporary file first to prevent corruption
+            temp_file = self.state_file + '.tmp'
+            with open(temp_file, 'w') as f:
                 json.dump(state, f, indent=2, default=str)
+            
+            # Atomic rename (replaces old file)
+            os.replace(temp_file, self.state_file)
             
             self.logger.debug("Enhanced Scheduler: State saved to file")
         except Exception as e:
@@ -151,20 +160,30 @@ class EnhancedScheduler:
                     try:
                         with open(self.lock_file, 'r') as f:
                             pid = int(f.read().strip())
-                        # Check if process exists (Windows)
+                        # Check if process exists (Windows) with timeout
                         import subprocess
                         result = subprocess.run(['tasklist', '/FI', f'PID eq {pid}'], 
-                                              capture_output=True, text=True)
+                                              capture_output=True, text=True, timeout=5)
+                        
+                        # Check if command succeeded
+                        if result.returncode != 0:
+                            self.logger.warning("Enhanced Scheduler: tasklist command failed, keeping lock for safety")
+                            return False
+                        
+                        # Check if process is running
                         if str(pid) not in result.stdout:
                             self.logger.warning("Enhanced Scheduler: Process not running, removing stale lock")
                             os.remove(self.lock_file)
                         else:
                             self.logger.error("Enhanced Scheduler: Another instance is already running")
                             return False
-                    except:
-                        # If we can't check the process, remove the lock
-                        self.logger.warning("Enhanced Scheduler: Cannot verify process, removing lock")
-                        os.remove(self.lock_file)
+                    except subprocess.TimeoutExpired:
+                        self.logger.error("Enhanced Scheduler: Process check timed out, keeping lock for safety")
+                        return False
+                    except Exception as e:
+                        # If we can't check the process reliably, keep the lock for safety
+                        self.logger.warning(f"Enhanced Scheduler: Cannot verify process ({e}), keeping lock for safety")
+                        return False
             
             # Create lock file
             with open(self.lock_file, 'w') as f:
@@ -233,6 +252,8 @@ class EnhancedScheduler:
             
             if not active_websites:
                 self.logger.info("Enhanced Scheduler: No active websites found - this is normal on startup")
+                # Reset error counter since this is not an error condition
+                self.consecutive_errors = 0
                 # Save empty state but don't treat as error; continue to schedule global jobs (e.g., SSL)
                 self.last_schedule_time = datetime.now(timezone.utc).isoformat()
                 self._save_state()
@@ -393,20 +414,48 @@ class EnhancedScheduler:
     def _perform_website_check_queued(self, site_id: str, site_name: str):
         """Queue-based website check to prevent conflicts"""
         try:
+            # Validate website still exists in schedule
+            if site_id not in self.scheduled_websites:
+                self.logger.warning(f"Enhanced Scheduler: Website {site_id} not in schedule, skipping queue")
+                return
+            
+            # Double-check website exists in database
+            website = self.website_manager.get_website(site_id)
+            if not website:
+                self.logger.warning(f"Enhanced Scheduler: Website {site_id} deleted, removing from schedule")
+                self.remove_website(site_id)
+                return
+            
+            # Check if already queued to prevent duplicates
+            with self.queued_sites_lock:
+                if site_id in self.queued_sites:
+                    self.logger.info(f"Enhanced Scheduler: {site_name} already queued, skipping duplicate")
+                    return
+                self.queued_sites.add(site_id)
+            
             self.logger.info(f"Enhanced Scheduler: Queuing check for {site_name} (ID: {site_id})")
             
-            # Add to queue instead of running immediately
+            # Add to queue with non-blocking put to handle full queue
             check_task = {
                 'site_id': site_id,
                 'site_name': site_name,
                 'queued_at': datetime.now(timezone.utc).isoformat()
             }
             
-            self.check_queue.put(check_task)
-            self.logger.info(f"Enhanced Scheduler: {site_name} added to processing queue")
+            try:
+                self.check_queue.put(check_task, block=False)
+                self.logger.info(f"Enhanced Scheduler: {site_name} added to processing queue")
+            except queue.Full:
+                self.logger.error(f"Enhanced Scheduler: Queue full ({self.check_queue.maxsize}), skipping check for {site_name}")
+                # Remove from queued_sites since we didn't actually queue it
+                with self.queued_sites_lock:
+                    self.queued_sites.discard(site_id)
             
         except Exception as e:
             self.logger.error(f"Enhanced Scheduler: Failed to queue check for {site_name}: {e}")
+            # Clean up queued_sites on error
+            with self.queued_sites_lock:
+                self.queued_sites.discard(site_id)
     
     def _queue_processor_worker(self):
         """Process queued website checks one at a time"""
@@ -433,6 +482,10 @@ class EnhancedScheduler:
                     # Mark task as done
                     self.check_queue.task_done()
                     
+                    # Remove from queued sites
+                    with self.queued_sites_lock:
+                        self.queued_sites.discard(site_id)
+                    
                     self.logger.info(f"Enhanced Scheduler: Completed queued check for {site_name}")
                     
                 except Exception as e:
@@ -440,6 +493,13 @@ class EnhancedScheduler:
                     # Mark task as done even if it failed
                     try:
                         self.check_queue.task_done()
+                    except:
+                        pass
+                    
+                    # Clean up queued sites on error
+                    try:
+                        with self.queued_sites_lock:
+                            self.queued_sites.discard(site_id)
                     except:
                         pass
                     
@@ -481,9 +541,11 @@ class EnhancedScheduler:
                         if self._schedule_website_checks():
                             self.consecutive_errors = 0
                     
-                    # Calculate wait time
-                    wait_time = min(schedule.idle_seconds() or 60, 60)
-                    wait_time = max(wait_time, 1)
+                    # Calculate wait time - optimized for better performance
+                    # Use actual idle time up to 5 minutes, minimum 10 seconds
+                    wait_time = schedule.idle_seconds() or 60
+                    wait_time = min(wait_time, 300)  # Max 5 minutes instead of 1 minute
+                    wait_time = max(wait_time, 10)   # Min 10 seconds instead of 1 second
                     
                     # Wait for next check or shutdown
                     if self.shutdown_event.wait(timeout=wait_time):

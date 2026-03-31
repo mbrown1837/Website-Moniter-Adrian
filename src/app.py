@@ -48,7 +48,6 @@ from src.enhanced_scheduler import (
     start_enhanced_scheduler,
     stop_enhanced_scheduler,
 )
-# from src.alerter import send_email_alert # For testing alerts
 
 app = Flask(__name__, 
            template_folder=os.path.join(project_root, 'templates'),
@@ -2469,9 +2468,11 @@ if __name__ == '__main__':
     
     # 1. CHANGED: Default host is now '0.0.0.0' for deployment
     app_host = app_specific_config.get('dashboard_host', '0.0.0.0')
-    app_port = app_specific_config.get('dashboard_port', 5001)
     
-    # 2. CHANGED: Default debug mode is now False for production
+    # 2. Support PORT environment variable (for Dokploy/Docker)
+    app_port = int(os.environ.get('PORT', app_specific_config.get('dashboard_port', 5001)))
+    
+    # 3. CHANGED: Default debug mode is now False for production
     app_debug = app_specific_config.get('dashboard_debug_mode', False) 
     
     logger.info(f"Starting Flask web server on http://{app_host}:{app_port}, Debug: {app_debug}")

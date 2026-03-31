@@ -1,5 +1,6 @@
 # Dokploy Deployment Configuration
 # Optimized for Website Monitoring System
+# Uses env_file for automatic environment variable injection
 
 version: '3.8'
 
@@ -14,27 +15,25 @@ services:
     ports:
       - "5001:5001"
     
+    # Dokploy automatically creates .env file from UI variables
+    # This loads ALL environment variables from .env file
+    env_file:
+      - .env
+    
+    # Override specific variables if needed
     environment:
       - FLASK_ENV=production
       - PYTHONPATH=/app
-      - DATABASE_URL=sqlite:///data/website_monitor.db
-      - WEBSOCKET_HOST=0.0.0.0
-      - WEBSOCKET_PORT=8765
-      - DASHBOARD_URL=${DASHBOARD_URL}
-      - SMTP_SERVER=${SMTP_SERVER}
-      - SMTP_PORT=${SMTP_PORT}
-      - SMTP_USERNAME=${SMTP_USERNAME}
-      - SMTP_PASSWORD=${SMTP_PASSWORD}
-      - EMAIL_FROM=${EMAIL_FROM}
-      - SECRET_KEY=${SECRET_KEY}
-      - SCHEDULER_ENABLED=true
-      - LOG_LEVEL=INFO
-      - TZ=UTC
+      - PORT=5001
     
     volumes:
+      # Use named volumes for automated backups via Dokploy
       - website-monitor-data:/app/data
       - website-monitor-logs:/app/logs
       - website-monitor-snapshots:/app/data/snapshots
+    
+    # Increase shared memory for Playwright/Chrome
+    shm_size: '2gb'
     
     networks:
       - website-monitor-network
