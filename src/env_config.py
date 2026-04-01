@@ -103,6 +103,8 @@ ENV_CONFIG_MAPPING = {
 def get_environment_overrides() -> Dict[str, Any]:
     """
     Get configuration overrides from environment variables.
+    Supports both prefixed (WEBSITE_MONITOR_*) and non-prefixed environment variables.
+    Non-prefixed variables are used as fallback if prefixed ones are not found.
     
     Returns:
         Dict containing configuration overrides from environment variables.
@@ -110,14 +112,21 @@ def get_environment_overrides() -> Dict[str, Any]:
     overrides = {}
     
     for env_key, config_key in ENV_CONFIG_MAPPING.items():
+        # Try prefixed version first (WEBSITE_MONITOR_SMTP_USERNAME)
         env_var_name = f"{ENV_PREFIX}{env_key}"
         env_value = os.getenv(env_var_name)
+        
+        # Fallback to non-prefixed version (SMTP_USERNAME) for backward compatibility
+        if env_value is None:
+            env_value = os.getenv(env_key)
+            if env_value is not None:
+                logger.debug(f"Using non-prefixed environment variable: {env_key} (consider using {env_var_name})")
         
         if env_value is not None:
             # Convert value to appropriate type
             converted_value = convert_env_value(env_value, env_key)
             overrides[config_key] = converted_value
-            logger.debug(f"Environment override: {config_key} = {converted_value} (from {env_var_name})")
+            logger.debug(f"Environment override: {config_key} = {converted_value}")
     
     return overrides
 
