@@ -1,71 +1,16 @@
-# Dokploy Deployment Configuration
-# Optimized for Website Monitoring System with Traefik routing
-
 version: '3.8'
 
 services:
-  website-monitor:
+  app:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: website-monitor
     restart: unless-stopped
-    
-    # Expose port to host
     ports:
       - "5001:5001"
-    
-    # Dokploy automatically creates .env from UI
-    env_file:
-      - .env
-    
-    # Override specific variables
-    environment:
-      - FLASK_ENV=production
-      - PYTHONPATH=/app
-      - PORT=5001
-    
     volumes:
-      # Use named volumes for automated backups via Dokploy
-      - website-monitor-data:/app/data
-      - website-monitor-logs:/app/logs
-      - website-monitor-snapshots:/app/data/snapshots
-    
-    # Increase shared memory for Playwright/Chrome
+      - app-data:/app/data
     shm_size: '2gb'
-    
-    networks:
-      - website-monitor-network
-    
-    # Traefik labels for domain routing and SSL
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.website-monitor.rule=Host(`websitemonitor.digitalclics.com`)"
-      - "traefik.http.routers.website-monitor.entrypoints=websecure"
-      - "traefik.http.routers.website-monitor.tls=true"
-      - "traefik.http.routers.website-monitor.tls.certresolver=letsencrypt"
-      - "traefik.http.services.website-monitor.loadbalancer.server.port=5001"
-      # HTTP to HTTPS redirect
-      - "traefik.http.routers.website-monitor-http.rule=Host(`websitemonitor.digitalclics.com`)"
-      - "traefik.http.routers.website-monitor-http.entrypoints=web"
-      - "traefik.http.routers.website-monitor-http.middlewares=redirect-to-https"
-      - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
-    
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5001/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
 
 volumes:
-  website-monitor-data:
-    driver: local
-  website-monitor-logs:
-    driver: local
-  website-monitor-snapshots:
-    driver: local
-
-networks:
-  website-monitor-network:
-    driver: bridge
+  app-data:
