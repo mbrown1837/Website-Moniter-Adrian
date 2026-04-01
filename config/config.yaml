@@ -5,7 +5,7 @@ snapshot_directory: data/snapshots
 notification_email_from: websitecheckapp@digitalclics.com
 notification_email_to: digitalclicsdev@gmail.com
 smtp_server: mail.digitalclics.com
-smtp_port: 465
+smtp_port: 587
 max_crawl_depth: 1
 max_pages_per_crawl: 5
 pagespeed_api_key: AIzaSyBalq6kgTjMTDlulVWnJ69Pu8mT3sZ_kZU
@@ -18,8 +18,8 @@ playwright_navigation_timeout_ms: 60000
 visual_change_alert_threshold_percent: 5.0
 smtp_username: websitecheckapp@digitalclics.com
 smtp_password: ']d1n2%|121@3'
-smtp_use_tls: false
-smtp_use_ssl: true
+smtp_use_tls: true
+smtp_use_ssl: false
 content_change_threshold: 1.0
 structure_change_threshold: 1.0
 visual_difference_threshold: 5.0
