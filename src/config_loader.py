@@ -103,15 +103,13 @@ def get_config(config_path: str = None, force_reload: bool = False) -> dict:
     """
     # Get base configuration first
     if config_path:
-        # Load specific config file
-        base_config = load_config(config_path=config_path, force_reload=force_reload)
+        # Load specific config file (no caching for explicit paths)
+        base_config = load_config(config_path=config_path, force_reload=True)
     else:
         # Use environment-specific config path
         env_config_path = get_config_path_for_environment()
-        global _default_config_loaded
-        if not _default_config_loaded or force_reload:
-            load_config(config_path=env_config_path, force_reload=True) # Will populate cache
-        base_config = _default_config_cache if _default_config_cache is not None else {}
+        # Always load from the environment-specific path
+        base_config = load_config(config_path=env_config_path, force_reload=force_reload)
     
     # Apply environment overrides
     try:
