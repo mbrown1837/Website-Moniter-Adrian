@@ -6,19 +6,20 @@ ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Production environment variables
-ENV FLASK_ENV=production
-ENV SECRET_KEY=9a3b68f4e24cdb9514e8af7813a34a8e2cb921f06f71d17d
-ENV PYTHONPATH=/app
-ENV PORT=5001
-ENV SMTP_SERVER=mail.digitalclics.com
-ENV SMTP_PORT=587
-ENV SMTP_USE_TLS=true
-ENV SMTP_USERNAME=websitecheckapp@digitalclics.com
-ENV SMTP_PASSWORD=]d1n2%|121@3
-ENV EMAIL_FROM=websitecheckapp@digitalclics.com
-ENV NOTIFICATION_EMAIL_FROM=websitecheckapp@digitalclics.com
-ENV NOTIFICATION_EMAIL_TO=digitalclicsdev@gmail.com
+# Default environment variables (can be overridden by Dokploy)
+# These serve as fallbacks if no external env vars are provided
+ENV FLASK_ENV=${FLASK_ENV:-production}
+ENV SECRET_KEY=${SECRET_KEY:-9a3b68f4e24cdb9514e8af7813a34a8e2cb921f06f71d17d}
+ENV PYTHONPATH=${PYTHONPATH:-/app}
+ENV PORT=${PORT:-5001}
+ENV SMTP_SERVER=${SMTP_SERVER:-mail.digitalclics.com}
+ENV SMTP_PORT=${SMTP_PORT:-587}
+ENV SMTP_USE_TLS=${SMTP_USE_TLS:-true}
+ENV SMTP_USERNAME=${SMTP_USERNAME:-websitecheckapp@digitalclics.com}
+ENV SMTP_PASSWORD=${SMTP_PASSWORD:-]d1n2%|121@3}
+ENV EMAIL_FROM=${EMAIL_FROM:-websitecheckapp@digitalclics.com}
+ENV NOTIFICATION_EMAIL_FROM=${NOTIFICATION_EMAIL_FROM:-websitecheckapp@digitalclics.com}
+ENV NOTIFICATION_EMAIL_TO=${NOTIFICATION_EMAIL_TO:-digitalclicsdev@gmail.com}
 
 # Set work directory
 WORKDIR /app
@@ -56,7 +57,8 @@ RUN playwright install-deps chromium
 # Copy project files
 COPY . /app/
 
-# Copy production environment file as .env
+# Copy production environment file as .env (fallback for local development)
+# Dokploy will override these with environment variables from UI
 COPY .env.production /app/.env
 
 # Create necessary directories
