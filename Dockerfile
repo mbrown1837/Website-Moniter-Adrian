@@ -6,6 +6,20 @@ ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 ENV DEBIAN_FRONTEND=noninteractive
 
+# Production environment variables
+ENV FLASK_ENV=production
+ENV SECRET_KEY=9a3b68f4e24cdb9514e8af7813a34a8e2cb921f06f71d17d
+ENV PYTHONPATH=/app
+ENV PORT=5001
+ENV SMTP_SERVER=mail.digitalclics.com
+ENV SMTP_PORT=587
+ENV SMTP_USE_TLS=true
+ENV SMTP_USERNAME=websitecheckapp@digitalclics.com
+ENV SMTP_PASSWORD=]d1n2%|121@3
+ENV EMAIL_FROM=websitecheckapp@digitalclics.com
+ENV NOTIFICATION_EMAIL_FROM=websitecheckapp@digitalclics.com
+ENV NOTIFICATION_EMAIL_TO=digitalclicsdev@gmail.com
+
 # Set work directory
 WORKDIR /app
 
