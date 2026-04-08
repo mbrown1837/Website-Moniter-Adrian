@@ -11,7 +11,7 @@ max_pages_per_crawl: 5
 pagespeed_api_key: AIzaSyBalq6kgTjMTDlulVWnJ69Pu8mT3sZ_kZU
 playwright_browser_type: chromium
 playwright_headless_mode: true
-playwright_user_agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36
+playwright_user_agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36
 playwright_render_delay_ms: 3000
 playwright_navigation_timeout_ms: 60000
 visual_change_alert_threshold_percent: 5.0
