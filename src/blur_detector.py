@@ -16,7 +16,7 @@ import multiprocessing
 from src.logger_setup import setup_logging
 from src.config_loader import get_config
 from src.path_utils import get_database_path, get_snapshots_directory, ensure_directory_exists
-from src.user_agents import DEFAULT_USER_AGENT
+from src.user_agents import DEFAULT_USER_AGENT, get_random_user_agent
 
 logger = setup_logging()
 
@@ -340,11 +340,11 @@ class BlurDetector:
                     if e.response.status_code == 403:
                         # Try different strategies for 403 errors
                         if attempt == 0:
-                            # First attempt: try with different headers
+                            # First attempt: try with different headers and modern user agent
                             self.logger.warning(f"Access forbidden (403) for image {image_url} - trying alternative headers...")
-                            # Try with minimal headers
+                            # Try with minimal headers and random modern user agent
                             minimal_headers = {
-                                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+                                'User-Agent': get_random_user_agent(),  # Use modern random user agent
                                 'Accept': 'image/*,*/*;q=0.8',
                                 'Referer': page_url
                             }

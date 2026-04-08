@@ -434,7 +434,7 @@ def settings():
             current_config['snapshot_directory'] = request.form.get('snapshot_directory', current_config.get('snapshot_directory', 'data/snapshots'))
             current_config['playwright_browser_type'] = request.form.get('playwright_browser_type', current_config.get('playwright_browser_type', 'chromium'))
             current_config['playwright_headless_mode'] = request.form.get('playwright_headless_mode') == 'True'
-            current_config['playwright_user_agent'] = request.form.get('playwright_user_agent', current_config.get('playwright_user_agent', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/98.0.4758.102 Safari/537.36'))
+            current_config['playwright_user_agent'] = request.form.get('playwright_user_agent', current_config.get('playwright_user_agent', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36'))
             current_config['playwright_render_delay_ms'] = int(request.form.get('playwright_render_delay_ms', current_config.get('playwright_render_delay_ms', 3000)))
             current_config['playwright_navigation_timeout_ms'] = int(request.form.get('playwright_navigation_timeout_ms', current_config.get('playwright_navigation_timeout_ms', 60000)))
             

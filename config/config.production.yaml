@@ -7,8 +7,7 @@ website_list_file_path: data/websites.json
 snapshot_directory: data/snapshots
 playwright_browser_type: chromium
 playwright_headless_mode: true
-playwright_user_agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
-  (KHTML, like Gecko) Chrome/98.0.4758.102 Safari/537.36
+playwright_user_agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36
 playwright_render_delay_ms: 3000
 playwright_navigation_timeout_ms: 60000
 notification_email_from: websitecheckapp@digitalclics.com
