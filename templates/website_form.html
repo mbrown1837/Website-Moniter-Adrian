@@ -31,10 +31,28 @@
     </div>
 
     <div class="mb-3">
-        <label for="check_interval_minutes" class="form-label">Monitoring Interval (minutes)</label>
-        <input type="number" class="form-control" id="check_interval_minutes" name="check_interval_minutes" value="{{ website.check_interval_minutes if website else config.get('default_monitoring_interval_minutes', 1440) }}" min="1">
-        <div class="form-text">How often to check this website for changes (in minutes).</div>
+        <label for="check_interval" class="form-label">Monitoring Interval (Hours)</label>
+        <input type="number" class="form-control" id="check_interval_value" name="check_interval_value" 
+               value="{% if website and website.check_interval_minutes %}{{ (website.check_interval_minutes // 60) }}{% else %}24{% endif %}" 
+               min="1" required>
+        <div class="form-text">How often to check this website for changes (in hours).</div>
+        <!-- Hidden field for backward compatibility - converts hours to minutes -->
+        <input type="hidden" id="check_interval_minutes" name="check_interval_minutes" value="{{ website.check_interval_minutes if website else config.get('default_monitoring_interval_minutes', 1440) }}">
     </div>
+    
+    <script>
+    // Update hidden field when user changes interval (convert hours to minutes)
+    document.getElementById('check_interval_value').addEventListener('input', updateIntervalMinutes);
+    
+    function updateIntervalMinutes() {
+        const hours = parseInt(document.getElementById('check_interval_value').value) || 1;
+        const minutes = hours * 60;
+        document.getElementById('check_interval_minutes').value = minutes;
+    }
+    
+    // Initialize on page load
+    updateIntervalMinutes();
+    </script>
 
     <div class="mb-3">
         <label for="notification_emails" class="form-label">Notification Emails (comma-separated)</label>

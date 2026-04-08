@@ -12,6 +12,8 @@
 </div>
 
 <form method="POST" action="{{ url_for('settings') }}">
+    {{ form.hidden_tag() if form else '' }}
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
     
     <div class="row">
         <div class="col-12">
@@ -30,11 +32,29 @@
             <div class="form-text">Verbosity of application logs.</div>
         </div>
         <div class="col-lg-6 col-md-12 mb-3">
-            <label for="default_monitoring_interval_minutes" class="form-label">Default Monitoring Interval (minutes)</label>
-            <input type="number" class="form-control" id="default_monitoring_interval_minutes" name="default_monitoring_interval_minutes" value="{{ config.get('default_monitoring_interval_minutes', 1440) }}" min="1">
-            <div class="form-text">Default check frequency for new websites, in minutes.</div>
+            <label for="default_monitoring_interval" class="form-label">Default Monitoring Interval (Hours)</label>
+            <input type="number" class="form-control" id="default_interval_value" name="default_interval_value" 
+                   value="{% set default_min = config.get('default_monitoring_interval_minutes', 1440) %}{{ (default_min // 60) }}" 
+                   min="1" required>
+            <div class="form-text">Default check frequency for new websites (in hours).</div>
+            <!-- Hidden field for backward compatibility - converts hours to minutes -->
+            <input type="hidden" id="default_monitoring_interval_minutes" name="default_monitoring_interval_minutes" value="{{ config.get('default_monitoring_interval_minutes', 1440) }}">
         </div>
     </div>
+    
+    <script>
+    // Update hidden field when user changes default interval (convert hours to minutes)
+    document.getElementById('default_interval_value').addEventListener('input', updateDefaultIntervalMinutes);
+    
+    function updateDefaultIntervalMinutes() {
+        const hours = parseInt(document.getElementById('default_interval_value').value) || 1;
+        const minutes = hours * 60;
+        document.getElementById('default_monitoring_interval_minutes').value = minutes;
+    }
+    
+    // Initialize on page load
+    updateDefaultIntervalMinutes();
+    </script>
 
     <hr>
     <div class="row">
