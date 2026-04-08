@@ -207,25 +207,43 @@ class GreenflareWrapper:
     
     def _normalize_url(self, url: str) -> str:
         """
-        Normalizes a URL by removing trailing slashes from the path.
-        e.g., 'http://a.com/b/' becomes 'http://a.com/b'.
-        The root path 'http://a.com/' is not changed if it's just the root.
-        It properly handles query strings and fragments.
+        Normalizes a URL by:
+        - Removing trailing slashes from the path
+        - Removing empty query parameters (e.g., ?= or ?&)
+        - Removing fragments/anchors (e.g., #section)
+        - Lowercasing scheme and domain
+        
+        This prevents duplicate URLs like:
+        - example.com/page and example.com/page?=
+        - example.com/page and example.com/page#anchor
         """
         url = url.strip()
         try:
             parsed = urlparse(url)
-            path = parsed.path
             
-            # Remove trailing slash if path is not just "/"
+            # Normalize scheme and domain to lowercase
+            scheme = parsed.scheme.lower() if parsed.scheme else 'http'
+            netloc = parsed.netloc.lower()
+            
+            # Normalize path
+            path = parsed.path
             if len(path) > 1 and path.endswith('/'):
                 path = path.rstrip('/')
-            
             if not path:
                 path = '/'
-
-            # Reconstruct the URL
-            normalized_parsed = parsed._replace(path=path)
+            
+            # Clean up query parameters - remove empty ones
+            query = parsed.query
+            if query:
+                # Remove empty query parameters like ?= or ?&
+                query = query.strip('=&')
+                # If query is now empty, set to None
+                if not query:
+                    query = ''
+            
+            # Remove fragment/anchor (e.g., #section) - these don't create new pages
+            # Reconstruct URL without fragment
+            normalized_parsed = (scheme, netloc, path, parsed.params, query, '')
             return urlunparse(normalized_parsed)
         except Exception as e:
             logger.warning(f"Could not normalize URL '{url}': {e}")
@@ -455,7 +473,7 @@ class GreenflareWrapper:
                 }
                 
                 # Only process content for successful responses
-                if response.status_code == 200:
+                if response.status_code in [200, 202]:  # Accept both 200 OK and 202 Accepted
                     soup = BeautifulSoup(response.text, 'html.parser')
                     
                     # Extract title

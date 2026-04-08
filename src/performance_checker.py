@@ -314,7 +314,7 @@ class PerformanceChecker:
                 'User-Agent': DEFAULT_USER_AGENT
             })
             
-            if response.status_code == 200:
+            if response.status_code in [200, 202]:  # Accept both 200 OK and 202 Accepted
                 soup = BeautifulSoup(response.content, 'html.parser')
                 
                 # Check for noindex in robots meta tag

@@ -152,21 +152,48 @@ class CrawlerModule:
             conn.close()
 
     def _normalize_url(self, url: str) -> str:
-        """Return a normalized form of the URL for deduplication."""
+        """
+        Return a normalized form of the URL for deduplication.
+        
+        Normalizes by:
+        - Lowercasing scheme and domain
+        - Removing trailing slashes from path
+        - Removing empty query parameters (e.g., ?= or ?&)
+        - Removing fragments/anchors (e.g., #section)
+        
+        This prevents duplicate URLs like:
+        - example.com/page and example.com/page?=
+        - example.com/page and example.com/page#anchor
+        """
         try:
             parsed = urlparse(url)
             
-            # Skip anchor/fragment links (e.g., #section, #top)
+            # Skip anchor-only links (e.g., #section, #top)
             if parsed.fragment and not parsed.path and not parsed.query:
                 self.logger.debug(f"Skipping anchor-only URL: {url}")
                 return None
             
+            # Normalize scheme and domain to lowercase
             scheme = parsed.scheme.lower() if parsed.scheme else "http"
             netloc = parsed.netloc.lower()
+            
+            # Normalize path
             path = parsed.path or "/"
-            path = re.sub(r"/+$", "", path)
+            path = re.sub(r"/+$", "", path)  # Remove trailing slashes
+            if not path:
+                path = "/"
+            
+            # Clean up query parameters - remove empty ones
+            query = parsed.query
+            if query:
+                # Remove empty query parameters like ?= or ?&
+                query = query.strip('=&')
+                # If query is now empty, set to empty string
+                if not query:
+                    query = ''
+            
             # Remove fragment (anchor) from normalized URL to avoid duplicates
-            normalized_url = urlunparse((scheme, netloc, path or "/", "", parsed.query, ""))
+            normalized_url = urlunparse((scheme, netloc, path, "", query, ""))
             self.logger.debug(f"Normalizing URL: {url} -> {normalized_url}")
             return normalized_url
         except Exception as e:
@@ -655,7 +682,7 @@ class CrawlerModule:
             pages_to_snapshot = [
                 p for p in results.get('all_pages', []) 
                 if (p.get('is_internal') and 
-                    p.get('status_code') == 200 and 
+                    p.get('status_code') in [200, 202] and  # Accept both 200 OK and 202 Accepted
                     not image_ext_pattern.search(p['url']) and
                     not self._should_exclude_url_for_checks(p['url'], 'visual', results['website_id']))
             ]
@@ -665,7 +692,7 @@ class CrawlerModule:
             pages_to_snapshot = [
                 p for p in results.get('all_pages', []) 
                 if (p.get('is_internal') and 
-                    p.get('status_code') == 200 and 
+                    p.get('status_code') in [200, 202] and  # Accept both 200 OK and 202 Accepted
                     not image_ext_pattern.search(p['url']) and
                     not self._should_exclude_url_for_checks(p['url'], 'visual', results['website_id']))
             ]
