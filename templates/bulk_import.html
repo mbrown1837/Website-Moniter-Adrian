@@ -38,6 +38,7 @@
                             <div class="mb-4">
                                 <h6 class="text-muted">CSV Import</h6>
                                 <form method="POST" enctype="multipart/form-data">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
                                     <input type="hidden" name="action" value="import_csv">
                                     <div class="form-group">
                                         <label for="csv_file">Select CSV File:</label>
@@ -59,6 +60,7 @@
                             <div>
                                 <h6 class="text-muted">JSON Import</h6>
                                 <form method="POST" enctype="multipart/form-data">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
                                     <input type="hidden" name="action" value="import_json">
                                     <div class="form-group">
                                         <label for="json_file">Select JSON File:</label>
@@ -92,6 +94,7 @@
                                 <h6 class="text-muted">CSV Export</h6>
                                 <p class="text-muted">Export all websites to CSV format for backup or migration.</p>
                                 <form method="POST" style="display: inline;">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
                                     <input type="hidden" name="action" value="export_csv">
                                     <button type="submit" class="btn btn-outline-primary">
                                         <i class="fas fa-download"></i>
@@ -107,6 +110,7 @@
                                 <h6 class="text-muted">JSON Export</h6>
                                 <p class="text-muted">Export all websites to JSON format for backup or migration.</p>
                                 <form method="POST" style="display: inline;">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
                                     <input type="hidden" name="action" value="export_json">
                                     <button type="submit" class="btn btn-outline-success">
                                         <i class="fas fa-download"></i>
@@ -280,6 +284,7 @@ Test Blog,https://blog.example.com,600,true,true,true,true,3,Blog with performan
                             </div>
                             
                             <form method="POST" id="clearAllForm">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
                                 <input type="hidden" name="action" value="clear_all">
                                 <div class="form-group">
                                     <label for="confirm_clear">Type "yes" to confirm:</label>

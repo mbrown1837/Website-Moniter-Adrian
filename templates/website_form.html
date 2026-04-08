@@ -18,6 +18,8 @@
 <hr>
 
 <form method="POST" action="{{ form_action }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+    
     <div class="mb-3">
         <label for="name" class="form-label">Website Name <span class="text-danger">*</span></label>
         <input type="text" class="form-control" id="name" name="name" value="{{ website.name if website else '' }}" required>
