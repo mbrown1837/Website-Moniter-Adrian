@@ -1,0 +1,600 @@
+2026-04-04T23:42:56.359Z 10.0.1.9 - - [04/Apr/2026 23:42:56] "[32mGET /website/history/f0fe27e5-a3ed-4973-9bc1-537ea3ba20ca HTTP/1.1[0m" 302 -
+2026-04-04T23:42:57.173Z 2026-04-04 23:42:57,172 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:42:57.220Z 2026-04-04 23:42:57,219 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:42:57.220Z 2026-04-04 23:42:57,220 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:42:57.236Z 10.0.1.9 - - [04/Apr/2026 23:42:57] "GET / HTTP/1.1" 200 -
+2026-04-04T23:42:57.938Z 2026-04-04 23:42:57,937 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:42:57.972Z 10.0.1.9 - - [04/Apr/2026 23:42:57] "[32mGET /website/6ef3ec96-43a9-4505-bf29-a9d4f356d1d3/blur-detection HTTP/1.1[0m" 302 -
+2026-04-04T23:42:58.505Z 2026-04-04 23:42:58,505 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:42:58.549Z 2026-04-04 23:42:58,549 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:42:58.550Z 2026-04-04 23:42:58,549 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:42:58.564Z 10.0.1.9 - - [04/Apr/2026 23:42:58] "GET / HTTP/1.1" 200 -
+2026-04-04T23:42:59.642Z 2026-04-04 23:42:59,642 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:42:59.693Z 2026-04-04 23:42:59,692 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:42:59.693Z 2026-04-04 23:42:59,693 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:42:59.709Z 10.0.1.9 - - [04/Apr/2026 23:42:59] "GET / HTTP/1.1" 200 -
+2026-04-04T23:42:59.892Z 10.0.1.9 - - [04/Apr/2026 23:42:59] "[33mGET /robots.txt HTTP/1.1[0m" 404 -
+2026-04-04T23:43:00.072Z 2026-04-04 23:43:00,072 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:00.083Z 2026-04-04 23:43:00,083 - WebsiteMonitor - INFO - app:638 - DEBUG: all_baselines for http://tpcbuild.com: {'https://tpcbuild.com/': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_home.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'home'}, 'https://tpcbuild.com/services': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_services.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'services'}, 'https://tpcbuild.com/concrete': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_concrete.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'concrete'}, 'https://tpcbuild.com/electrical': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_electrical.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'electrical'}, 'https://tpcbuild.com/other': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_other.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'other'}, 'https://tpcbuild.com/about': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_about.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'about'}, 'https://tpcbuild.com/contact': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_contact.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'contact'}}
+2026-04-04T23:43:00.084Z 2026-04-04 23:43:00,083 - WebsiteMonitor - INFO - app:639 - DEBUG: all_baselines type: <class 'dict'>
+2026-04-04T23:43:00.084Z 2026-04-04 23:43:00,083 - WebsiteMonitor - INFO - app:662 - Scanning for baseline files in: data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline
+2026-04-04T23:43:00.092Z 10.0.1.9 - - [04/Apr/2026 23:43:00] "GET /website/history/f1586cc6-9ea6-42fb-a31c-7017817fc5f4 HTTP/1.1" 200 -
+2026-04-04T23:43:00.614Z 2026-04-04 23:43:00,614 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:00.636Z 2026-04-04 23:43:00,636 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:00.647Z 2026-04-04 23:43:00,646 - WebsiteMonitor - INFO - app:638 - DEBUG: all_baselines for http://tpcbuild.com: {'https://tpcbuild.com/': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_home.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'home'}, 'https://tpcbuild.com/services': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_services.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'services'}, 'https://tpcbuild.com/concrete': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_concrete.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'concrete'}, 'https://tpcbuild.com/electrical': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_electrical.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'electrical'}, 'https://tpcbuild.com/other': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_other.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'other'}, 'https://tpcbuild.com/about': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_about.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'about'}, 'https://tpcbuild.com/contact': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_contact.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'contact'}}
+2026-04-04T23:43:00.647Z 2026-04-04 23:43:00,647 - WebsiteMonitor - INFO - app:639 - DEBUG: all_baselines type: <class 'dict'>
+2026-04-04T23:43:00.647Z 2026-04-04 23:43:00,647 - WebsiteMonitor - INFO - app:662 - Scanning for baseline files in: data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline
+2026-04-04T23:43:00.654Z 10.0.1.9 - - [04/Apr/2026 23:43:00] "GET /website/history/f1586cc6-9ea6-42fb-a31c-7017817fc5f4 HTTP/1.1" 200 -
+2026-04-04T23:43:00.681Z 2026-04-04 23:43:00,680 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:00.681Z 2026-04-04 23:43:00,681 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:00.699Z 10.0.1.9 - - [04/Apr/2026 23:43:00] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:01.455Z 2026-04-04 23:43:01,454 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:01.495Z 10.0.1.9 - - [04/Apr/2026 23:43:01] "[32mGET /website/6ef3ec96-43a9-4505-bf29-a9d4f356d1d3/crawler HTTP/1.1[0m" 302 -
+2026-04-04T23:43:01.510Z 2026-04-04 23:43:01,508 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:01.554Z 10.0.1.9 - - [04/Apr/2026 23:43:01] "[32mGET /website/history/46644dd0-4bc3-4a60-a7ba-73f9df1e4610 HTTP/1.1[0m" 302 -
+2026-04-04T23:43:01.989Z 2026-04-04 23:43:01,989 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:02.042Z 10.0.1.9 - - [04/Apr/2026 23:43:02] "[32mGET /website/history/f8c31abf-dfe7-496c-bcd1-3b3be8f7a8c0 HTTP/1.1[0m" 302 -
+2026-04-04T23:43:02.745Z 2026-04-04 23:43:02,744 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:02.785Z 10.0.1.9 - - [04/Apr/2026 23:43:02] "[32mGET /website/history/f8c31abf-dfe7-496c-bcd1-3b3be8f7a8c0 HTTP/1.1[0m" 302 -
+2026-04-04T23:43:03.219Z 2026-04-04 23:43:03,218 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:03.268Z 2026-04-04 23:43:03,267 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:03.268Z 2026-04-04 23:43:03,268 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:03.283Z 10.0.1.9 - - [04/Apr/2026 23:43:03] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:03.513Z 2026-04-04 23:43:03,512 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:03.562Z 2026-04-04 23:43:03,561 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:03.562Z 2026-04-04 23:43:03,561 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:03.579Z 10.0.1.9 - - [04/Apr/2026 23:43:03] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:04.980Z 2026-04-04 23:43:04,980 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:05.018Z 2026-04-04 23:43:05,018 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:05.073Z 10.0.1.9 - - [04/Apr/2026 23:43:05] "[32mGET /website/6ef3ec96-43a9-4505-bf29-a9d4f356d1d3/missing-meta-tags HTTP/1.1[0m" 302 -
+2026-04-04T23:43:05.075Z 2026-04-04 23:43:05,074 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:05.075Z 2026-04-04 23:43:05,075 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:05.092Z 10.0.1.9 - - [04/Apr/2026 23:43:05] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:05.512Z 2026-04-04 23:43:05,509 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:05.552Z 10.0.1.9 - - [04/Apr/2026 23:43:05] "[32mGET /website/history/4acb3841-be61-4dde-a860-226dab0303c0 HTTP/1.1[0m" 302 -
+2026-04-04T23:43:05.706Z 2026-04-04 23:43:05,705 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:05.754Z 2026-04-04 23:43:05,754 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:05.754Z 2026-04-04 23:43:05,754 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:05.767Z 10.0.1.9 - - [04/Apr/2026 23:43:05] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:06.751Z 2026-04-04 23:43:06,750 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:06.794Z 2026-04-04 23:43:06,794 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:06.794Z 2026-04-04 23:43:06,794 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:06.809Z 10.0.1.9 - - [04/Apr/2026 23:43:06] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:07.286Z 2026-04-04 23:43:07,286 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:07.331Z 2026-04-04 23:43:07,330 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:07.331Z 2026-04-04 23:43:07,331 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:07.345Z 10.0.1.9 - - [04/Apr/2026 23:43:07] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:08.481Z 2026-04-04 23:43:08,480 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:08.516Z 10.0.1.9 - - [04/Apr/2026 23:43:08] "[32mGET /website/7f9ccf72-6f3a-4fdb-8438-f61df5cff09a/blur-detection HTTP/1.1[0m" 302 -
+2026-04-04T23:43:08.953Z 2026-04-04 23:43:08,952 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:08.986Z 10.0.1.9 - - [04/Apr/2026 23:43:08] "[32mGET /website/history/55fd8a42-2f1c-498a-8350-81a842392462 HTTP/1.1[0m" 302 -
+2026-04-04T23:43:10.353Z 2026-04-04 23:43:10,353 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:10.397Z 2026-04-04 23:43:10,396 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:10.397Z 2026-04-04 23:43:10,396 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:10.413Z 10.0.1.9 - - [04/Apr/2026 23:43:10] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:10.467Z 2026-04-04 23:43:10,466 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:10.512Z 2026-04-04 23:43:10,511 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:10.512Z 2026-04-04 23:43:10,511 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:10.526Z 10.0.1.9 - - [04/Apr/2026 23:43:10] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:12.087Z 2026-04-04 23:43:12,086 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:12.125Z 10.0.1.9 - - [04/Apr/2026 23:43:12] "[32mGET /website/7f9ccf72-6f3a-4fdb-8438-f61df5cff09a/crawler HTTP/1.1[0m" 302 -
+2026-04-04T23:43:12.310Z 2026-04-04 23:43:12,309 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:12.347Z 10.0.1.9 - - [04/Apr/2026 23:43:12] "[32mGET /website/history/6ef3ec96-43a9-4505-bf29-a9d4f356d1d3 HTTP/1.1[0m" 302 -
+2026-04-04T23:43:13.802Z 2026-04-04 23:43:13,801 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:13.849Z 2026-04-04 23:43:13,848 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:13.849Z 2026-04-04 23:43:13,849 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:13.863Z 10.0.1.9 - - [04/Apr/2026 23:43:13] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:13.977Z 2026-04-04 23:43:13,976 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:14.023Z 2026-04-04 23:43:14,022 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:14.023Z 2026-04-04 23:43:14,023 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:14.040Z 10.0.1.9 - - [04/Apr/2026 23:43:14] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:15.633Z 2026-04-04 23:43:15,632 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:15.669Z 10.0.1.9 - - [04/Apr/2026 23:43:15] "[32mGET /website/7f9ccf72-6f3a-4fdb-8438-f61df5cff09a/missing-meta-tags HTTP/1.1[0m" 302 -
+2026-04-04T23:43:16.113Z 2026-04-04 23:43:16,112 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:16.153Z 10.0.1.9 - - [04/Apr/2026 23:43:16] "[32mGET /website/history/7f9ccf72-6f3a-4fdb-8438-f61df5cff09a HTTP/1.1[0m" 302 -
+2026-04-04T23:43:17.566Z 2026-04-04 23:43:17,565 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:17.615Z 2026-04-04 23:43:17,614 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:17.615Z 2026-04-04 23:43:17,615 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:17.631Z 10.0.1.9 - - [04/Apr/2026 23:43:17] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:19.440Z 2026-04-04 23:43:19,439 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:19.482Z 10.0.1.9 - - [04/Apr/2026 23:43:19] "[32mGET /website/802cb06b-c8ae-4190-8930-227ead5e603e/blur-detection HTTP/1.1[0m" 302 -
+2026-04-04T23:43:19.628Z 10.0.1.9 - - [04/Apr/2026 23:43:19] "[33mGET /robots.txt HTTP/1.1[0m" 404 -
+2026-04-04T23:43:20.109Z 2026-04-04 23:43:20,108 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:20.156Z 2026-04-04 23:43:20,155 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:20.156Z 2026-04-04 23:43:20,155 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:20.169Z 10.0.1.9 - - [04/Apr/2026 23:43:20] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:21.148Z 2026-04-04 23:43:21,148 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:21.201Z 2026-04-04 23:43:21,200 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:21.201Z 2026-04-04 23:43:21,201 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:21.218Z 10.0.1.9 - - [04/Apr/2026 23:43:21] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:21.865Z 2026-04-04 23:43:21,864 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:21.891Z 10.0.1.9 - - [04/Apr/2026 23:43:21] "[32mGET /website/history/802cb06b-c8ae-4190-8930-227ead5e603e HTTP/1.1[0m" 302 -
+2026-04-04T23:43:22.439Z 2026-04-04 23:43:22,439 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:22.469Z 10.0.1.9 - - [04/Apr/2026 23:43:22] "[32mGET /website/history/46644dd0-4bc3-4a60-a7ba-73f9df1e4610 HTTP/1.1[0m" 302 -
+2026-04-04T23:43:22.873Z 2026-04-04 23:43:22,873 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:22.910Z 10.0.1.9 - - [04/Apr/2026 23:43:22] "[32mGET /website/802cb06b-c8ae-4190-8930-227ead5e603e/crawler HTTP/1.1[0m" 302 -
+2026-04-04T23:43:23.388Z 2026-04-04 23:43:23,387 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:23.437Z 2026-04-04 23:43:23,436 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:23.437Z 2026-04-04 23:43:23,436 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:23.451Z 10.0.1.9 - - [04/Apr/2026 23:43:23] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:24.219Z 2026-04-04 23:43:24,218 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:24.267Z 2026-04-04 23:43:24,267 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:24.267Z 2026-04-04 23:43:24,267 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:24.285Z 10.0.1.9 - - [04/Apr/2026 23:43:24] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:24.703Z 2026-04-04 23:43:24,702 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:24.752Z 2026-04-04 23:43:24,751 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:24.752Z 2026-04-04 23:43:24,751 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:24.767Z 10.0.1.9 - - [04/Apr/2026 23:43:24] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:26.117Z 2026-04-04 23:43:26,115 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:26.154Z 10.0.1.9 - - [04/Apr/2026 23:43:26] "[32mGET /website/history/4acb3841-be61-4dde-a860-226dab0303c0 HTTP/1.1[0m" 302 -
+2026-04-04T23:43:26.506Z 2026-04-04 23:43:26,505 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:26.547Z 10.0.1.9 - - [04/Apr/2026 23:43:26] "[32mGET /website/802cb06b-c8ae-4190-8930-227ead5e603e/missing-meta-tags HTTP/1.1[0m" 302 -
+2026-04-04T23:43:27.750Z 2026-04-04 23:43:27,750 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:27.792Z 2026-04-04 23:43:27,792 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:27.792Z 2026-04-04 23:43:27,792 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:27.808Z 10.0.1.9 - - [04/Apr/2026 23:43:27] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:28.541Z 2026-04-04 23:43:28,540 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:28.592Z 2026-04-04 23:43:28,591 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:28.592Z 2026-04-04 23:43:28,591 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:28.609Z 10.0.1.9 - - [04/Apr/2026 23:43:28] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:29.528Z 2026-04-04 23:43:29,528 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:29.570Z 10.0.1.9 - - [04/Apr/2026 23:43:29] "[32mGET /website/history/55fd8a42-2f1c-498a-8350-81a842392462 HTTP/1.1[0m" 302 -
+2026-04-04T23:43:30.283Z 2026-04-04 23:43:30,283 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:30.329Z 10.0.1.9 - - [04/Apr/2026 23:43:30] "[32mGET /website/834fd511-d424-45e9-82b0-f4a65fd46cff/blur-detection HTTP/1.1[0m" 302 -
+2026-04-04T23:43:32.090Z 2026-04-04 23:43:32,090 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:32.140Z 2026-04-04 23:43:32,140 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:32.152Z 2026-04-04 23:43:32,151 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:32.153Z 2026-04-04 23:43:32,153 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:32.194Z 10.0.1.9 - - [04/Apr/2026 23:43:32] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:32.206Z 2026-04-04 23:43:32,205 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:32.206Z 2026-04-04 23:43:32,206 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:32.223Z 10.0.1.9 - - [04/Apr/2026 23:43:32] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:33.830Z 2026-04-04 23:43:33,829 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:33.862Z 10.0.1.9 - - [04/Apr/2026 23:43:33] "[32mGET /website/834fd511-d424-45e9-82b0-f4a65fd46cff/crawler HTTP/1.1[0m" 302 -
+2026-04-04T23:43:35.129Z 2026-04-04 23:43:35,128 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:35.164Z 10.0.1.9 - - [04/Apr/2026 23:43:35] "[32mGET /website/history/6ef3ec96-43a9-4505-bf29-a9d4f356d1d3 HTTP/1.1[0m" 302 -
+2026-04-04T23:43:35.656Z 2026-04-04 23:43:35,656 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:35.696Z 2026-04-04 23:43:35,695 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:35.696Z 2026-04-04 23:43:35,696 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:35.712Z 10.0.1.9 - - [04/Apr/2026 23:43:35] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:37.527Z 2026-04-04 23:43:37,526 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:37.561Z 10.0.1.9 - - [04/Apr/2026 23:43:37] "[32mGET /website/834fd511-d424-45e9-82b0-f4a65fd46cff/missing-meta-tags HTTP/1.1[0m" 302 -
+2026-04-04T23:43:37.631Z 2026-04-04 23:43:37,631 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:37.681Z 2026-04-04 23:43:37,680 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:37.681Z 2026-04-04 23:43:37,681 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:37.694Z 10.0.1.9 - - [04/Apr/2026 23:43:37] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:39.202Z 2026-04-04 23:43:39,202 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:39.251Z 2026-04-04 23:43:39,251 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:39.251Z 2026-04-04 23:43:39,251 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:39.266Z 10.0.1.9 - - [04/Apr/2026 23:43:39] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:39.614Z 2026-04-04 23:43:39,614 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:39.653Z 10.0.1.9 - - [04/Apr/2026 23:43:39] "[32mGET /website/history/7f9ccf72-6f3a-4fdb-8438-f61df5cff09a HTTP/1.1[0m" 302 -
+2026-04-04T23:43:41.072Z 2026-04-04 23:43:41,071 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:41.105Z 10.0.1.9 - - [04/Apr/2026 23:43:41] "[32mGET /website/84cbe945-aff1-406c-a768-91f872152a89/crawler HTTP/1.1[0m" 302 -
+2026-04-04T23:43:42.008Z 2026-04-04 23:43:42,003 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:42.058Z 2026-04-04 23:43:42,057 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:42.058Z 2026-04-04 23:43:42,058 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:42.071Z 10.0.1.9 - - [04/Apr/2026 23:43:42] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:42.757Z 2026-04-04 23:43:42,756 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:42.798Z 2026-04-04 23:43:42,797 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:42.798Z 2026-04-04 23:43:42,798 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:42.812Z 10.0.1.9 - - [04/Apr/2026 23:43:42] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:44.448Z 2026-04-04 23:43:44,448 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:44.485Z 10.0.1.9 - - [04/Apr/2026 23:43:44] "[32mGET /website/84cbe945-aff1-406c-a768-91f872152a89/missing-meta-tags HTTP/1.1[0m" 302 -
+2026-04-04T23:43:44.841Z 2026-04-04 23:43:44,841 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:44.875Z 10.0.1.9 - - [04/Apr/2026 23:43:44] "[32mGET /website/history/802cb06b-c8ae-4190-8930-227ead5e603e HTTP/1.1[0m" 302 -
+2026-04-04T23:43:46.182Z 2026-04-04 23:43:46,181 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:46.231Z 2026-04-04 23:43:46,231 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:46.231Z 2026-04-04 23:43:46,231 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:46.244Z 10.0.1.9 - - [04/Apr/2026 23:43:46] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:46.646Z 2026-04-04 23:43:46,645 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:46.693Z 2026-04-04 23:43:46,693 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:46.694Z 2026-04-04 23:43:46,693 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:46.710Z 10.0.1.9 - - [04/Apr/2026 23:43:46] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:47.939Z 2026-04-04 23:43:47,939 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:47.980Z 10.0.1.9 - - [04/Apr/2026 23:43:47] "[32mGET /website/9015024a-98bb-4ad9-a52e-541862e792ae/crawler HTTP/1.1[0m" 302 -
+2026-04-04T23:43:48.972Z 2026-04-04 23:43:48,972 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:49.007Z 10.0.1.9 - - [04/Apr/2026 23:43:49] "[32mGET /website/history/834fd511-d424-45e9-82b0-f4a65fd46cff HTTP/1.1[0m" 302 -
+2026-04-04T23:43:49.782Z 2026-04-04 23:43:49,781 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:49.829Z 2026-04-04 23:43:49,828 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:49.829Z 2026-04-04 23:43:49,828 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:49.844Z 10.0.1.9 - - [04/Apr/2026 23:43:49] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:50.585Z 2026-04-04 23:43:50,584 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:50.631Z 2026-04-04 23:43:50,630 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:50.631Z 2026-04-04 23:43:50,631 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:50.646Z 10.0.1.9 - - [04/Apr/2026 23:43:50] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:51.655Z 2026-04-04 23:43:51,654 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:51.690Z 10.0.1.9 - - [04/Apr/2026 23:43:51] "[32mGET /website/9015024a-98bb-4ad9-a52e-541862e792ae/missing-meta-tags HTTP/1.1[0m" 302 -
+2026-04-04T23:43:52.562Z 2026-04-04 23:43:52,560 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:52.596Z 10.0.1.9 - - [04/Apr/2026 23:43:52] "[32mGET /website/history/84cbe945-aff1-406c-a768-91f872152a89 HTTP/1.1[0m" 302 -
+2026-04-04T23:43:53.377Z 2026-04-04 23:43:53,376 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:53.422Z 2026-04-04 23:43:53,421 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:53.422Z 2026-04-04 23:43:53,422 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:53.436Z 10.0.1.9 - - [04/Apr/2026 23:43:53] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:54.530Z 2026-04-04 23:43:54,529 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:54.580Z 2026-04-04 23:43:54,579 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:54.580Z 2026-04-04 23:43:54,579 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:54.593Z 10.0.1.9 - - [04/Apr/2026 23:43:54] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:55.123Z 2026-04-04 23:43:55,122 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:55.161Z 10.0.1.9 - - [04/Apr/2026 23:43:55] "[32mGET /website/95e99b3c-784c-475f-a436-c34b5504acfe/blur-detection HTTP/1.1[0m" 302 -
+2026-04-04T23:43:56.235Z 2026-04-04 23:43:56,234 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:56.272Z 10.0.1.9 - - [04/Apr/2026 23:43:56] "[32mGET /website/history/9015024a-98bb-4ad9-a52e-541862e792ae HTTP/1.1[0m" 302 -
+2026-04-04T23:43:56.920Z 2026-04-04 23:43:56,919 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:56.969Z 2026-04-04 23:43:56,968 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:56.969Z 2026-04-04 23:43:56,969 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:56.984Z 10.0.1.9 - - [04/Apr/2026 23:43:56] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:58.040Z 2026-04-04 23:43:58,039 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:58.083Z 2026-04-04 23:43:58,082 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:43:58.083Z 2026-04-04 23:43:58,083 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:43:58.100Z 10.0.1.9 - - [04/Apr/2026 23:43:58] "GET / HTTP/1.1" 200 -
+2026-04-04T23:43:58.613Z 2026-04-04 23:43:58,612 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:43:58.649Z 10.0.1.9 - - [04/Apr/2026 23:43:58] "[32mGET /website/95e99b3c-784c-475f-a436-c34b5504acfe/crawler HTTP/1.1[0m" 302 -
+2026-04-04T23:44:00.322Z 2026-04-04 23:44:00,322 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:00.361Z 10.0.1.9 - - [04/Apr/2026 23:44:00] "[32mGET /website/history/a7724a84-f0cd-4ba9-924f-6cb64ac0a45e HTTP/1.1[0m" 302 -
+2026-04-04T23:44:00.392Z 2026-04-04 23:44:00,390 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:00.461Z 2026-04-04 23:44:00,459 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:00.461Z 2026-04-04 23:44:00,459 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:00.478Z 10.0.1.9 - - [04/Apr/2026 23:44:00] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:01.966Z 2026-04-04 23:44:01,964 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:02.021Z 2026-04-04 23:44:02,014 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:02.090Z 2026-04-04 23:44:02,088 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:02.091Z 2026-04-04 23:44:02,089 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:02.125Z 10.0.1.9 - - [04/Apr/2026 23:44:02] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:02.132Z 2026-04-04 23:44:02,130 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:02.132Z 2026-04-04 23:44:02,130 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:02.160Z 195.140.214.29 - - [04/Apr/2026 23:44:02] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:02.236Z 2026-04-04 23:44:02,235 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:02.272Z 10.0.1.9 - - [04/Apr/2026 23:44:02] "[32mGET /website/95e99b3c-784c-475f-a436-c34b5504acfe/missing-meta-tags HTTP/1.1[0m" 302 -
+2026-04-04T23:44:04.060Z 2026-04-04 23:44:04,059 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:04.097Z 10.0.1.9 - - [04/Apr/2026 23:44:04] "[32mGET /website/history/a8d205a8-3ab4-42e6-b816-5ef73ddc3282 HTTP/1.1[0m" 302 -
+2026-04-04T23:44:04.214Z 2026-04-04 23:44:04,212 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:04.261Z 2026-04-04 23:44:04,260 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:04.261Z 2026-04-04 23:44:04,261 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:04.277Z 10.0.1.9 - - [04/Apr/2026 23:44:04] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:05.684Z 2026-04-04 23:44:05,683 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:05.753Z 2026-04-04 23:44:05,752 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:05.753Z 2026-04-04 23:44:05,753 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:05.770Z 10.0.1.9 - - [04/Apr/2026 23:44:05] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:05.985Z 2026-04-04 23:44:05,983 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:06.027Z 10.0.1.9 - - [04/Apr/2026 23:44:06] "[32mGET /website/a7724a84-f0cd-4ba9-924f-6cb64ac0a45e/blur-detection HTTP/1.1[0m" 302 -
+2026-04-04T23:44:07.761Z 2026-04-04 23:44:07,761 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:07.808Z 2026-04-04 23:44:07,807 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:07.808Z 2026-04-04 23:44:07,808 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:07.823Z 10.0.1.9 - - [04/Apr/2026 23:44:07] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:07.935Z 2026-04-04 23:44:07,935 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:07.966Z 10.0.1.9 - - [04/Apr/2026 23:44:07] "[32mGET /website/history/a9990ff3-eeda-473d-8e04-ea5e87ccf26e HTTP/1.1[0m" 302 -
+2026-04-04T23:44:09.465Z 2026-04-04 23:44:09,464 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:09.503Z 10.0.1.9 - - [04/Apr/2026 23:44:09] "[32mGET /website/a7724a84-f0cd-4ba9-924f-6cb64ac0a45e/crawler HTTP/1.1[0m" 302 -
+2026-04-04T23:44:10.042Z 2026-04-04 23:44:10,041 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:10.083Z 2026-04-04 23:44:10,082 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:10.083Z 2026-04-04 23:44:10,083 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:10.097Z 10.0.1.9 - - [04/Apr/2026 23:44:10] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:11.246Z 2026-04-04 23:44:11,246 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:11.296Z 2026-04-04 23:44:11,294 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:11.296Z 2026-04-04 23:44:11,295 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:11.311Z 10.0.1.9 - - [04/Apr/2026 23:44:11] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:11.786Z 2026-04-04 23:44:11,785 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:11.820Z 10.0.1.9 - - [04/Apr/2026 23:44:11] "[32mGET /website/history/ae292c53-99ee-4104-b301-841075f634d1 HTTP/1.1[0m" 302 -
+2026-04-04T23:44:12.939Z 2026-04-04 23:44:12,938 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:12.969Z 10.0.1.9 - - [04/Apr/2026 23:44:12] "[32mGET /website/a7724a84-f0cd-4ba9-924f-6cb64ac0a45e/missing-meta-tags HTTP/1.1[0m" 302 -
+2026-04-04T23:44:13.346Z 2026-04-04 23:44:13,345 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:13.388Z 2026-04-04 23:44:13,388 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:13.388Z 2026-04-04 23:44:13,388 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:13.402Z 10.0.1.9 - - [04/Apr/2026 23:44:13] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:14.659Z 2026-04-04 23:44:14,658 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:14.708Z 2026-04-04 23:44:14,705 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:14.708Z 2026-04-04 23:44:14,705 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:14.723Z 10.0.1.9 - - [04/Apr/2026 23:44:14] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:15.263Z 2026-04-04 23:44:15,262 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:15.298Z 10.0.1.9 - - [04/Apr/2026 23:44:15] "[32mGET /website/history/afba48fc-3440-4de2-af8b-0846594105ba HTTP/1.1[0m" 302 -
+2026-04-04T23:44:16.346Z 2026-04-04 23:44:16,345 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:16.387Z 10.0.1.9 - - [04/Apr/2026 23:44:16] "[32mGET /website/a8d205a8-3ab4-42e6-b816-5ef73ddc3282/blur-detection HTTP/1.1[0m" 302 -
+2026-04-04T23:44:16.852Z 2026-04-04 23:44:16,851 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:16.899Z 2026-04-04 23:44:16,897 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:16.900Z 2026-04-04 23:44:16,899 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:16.918Z 10.0.1.9 - - [04/Apr/2026 23:44:16] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:18.040Z 2026-04-04 23:44:18,039 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:18.091Z 2026-04-04 23:44:18,090 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:18.091Z 2026-04-04 23:44:18,090 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:18.108Z 10.0.1.9 - - [04/Apr/2026 23:44:18] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:18.843Z 2026-04-04 23:44:18,842 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:18.881Z 10.0.1.9 - - [04/Apr/2026 23:44:18] "[32mGET /website/history/b82d8498-4144-4f33-9c2d-c6fee6c51bcf HTTP/1.1[0m" 302 -
+2026-04-04T23:44:19.847Z 2026-04-04 23:44:19,847 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:19.885Z 10.0.1.9 - - [04/Apr/2026 23:44:19] "[32mGET /website/a8d205a8-3ab4-42e6-b816-5ef73ddc3282/crawler HTTP/1.1[0m" 302 -
+2026-04-04T23:44:20.438Z 2026-04-04 23:44:20,436 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:20.482Z 2026-04-04 23:44:20,481 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:20.482Z 2026-04-04 23:44:20,481 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:20.496Z 10.0.1.9 - - [04/Apr/2026 23:44:20] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:21.599Z 2026-04-04 23:44:21,599 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:21.653Z 2026-04-04 23:44:21,652 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:21.653Z 2026-04-04 23:44:21,652 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:21.671Z 10.0.1.9 - - [04/Apr/2026 23:44:21] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:22.330Z 2026-04-04 23:44:22,330 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:22.364Z 10.0.1.9 - - [04/Apr/2026 23:44:22] "[32mGET /website/history/bd4b041a-79d8-41e6-8dc9-009442958aab HTTP/1.1[0m" 302 -
+2026-04-04T23:44:23.151Z 10.0.1.9 - - [04/Apr/2026 23:44:23] "[33mGET /robots.txt HTTP/1.1[0m" 404 -
+2026-04-04T23:44:23.311Z 2026-04-04 23:44:23,310 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:23.353Z 10.0.1.9 - - [04/Apr/2026 23:44:23] "[32mGET /website/a8d205a8-3ab4-42e6-b816-5ef73ddc3282/missing-meta-tags HTTP/1.1[0m" 302 -
+2026-04-04T23:44:23.908Z 2026-04-04 23:44:23,907 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:23.951Z 2026-04-04 23:44:23,951 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:23.951Z 2026-04-04 23:44:23,951 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:23.967Z 10.0.1.9 - - [04/Apr/2026 23:44:23] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:24.833Z 2026-04-04 23:44:24,832 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:24.862Z 10.0.1.9 - - [04/Apr/2026 23:44:24] "[32mGET /website/history/46644dd0-4bc3-4a60-a7ba-73f9df1e4610 HTTP/1.1[0m" 302 -
+2026-04-04T23:44:25.037Z 2026-04-04 23:44:25,037 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:25.077Z 2026-04-04 23:44:25,077 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:25.077Z 2026-04-04 23:44:25,077 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:25.091Z 10.0.1.9 - - [04/Apr/2026 23:44:25] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:26.431Z 2026-04-04 23:44:26,430 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:26.468Z 10.0.1.9 - - [04/Apr/2026 23:44:26] "[32mGET /website/history/bec29bb4-626f-4178-815d-2267d081f632 HTTP/1.1[0m" 302 -
+2026-04-04T23:44:26.689Z 2026-04-04 23:44:26,689 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:26.724Z 10.0.1.9 - - [04/Apr/2026 23:44:26] "[32mGET /website/a9990ff3-eeda-473d-8e04-ea5e87ccf26e/blur-detection HTTP/1.1[0m" 302 -
+2026-04-04T23:44:27.091Z 2026-04-04 23:44:27,091 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:27.140Z 2026-04-04 23:44:27,140 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:27.140Z 2026-04-04 23:44:27,140 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:27.154Z 10.0.1.9 - - [04/Apr/2026 23:44:27] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:28.310Z 2026-04-04 23:44:28,309 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:28.354Z 2026-04-04 23:44:28,353 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:28.354Z 2026-04-04 23:44:28,354 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:28.366Z 10.0.1.9 - - [04/Apr/2026 23:44:28] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:28.400Z 2026-04-04 23:44:28,400 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:28.443Z 2026-04-04 23:44:28,443 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:28.444Z 2026-04-04 23:44:28,443 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:28.461Z 10.0.1.9 - - [04/Apr/2026 23:44:28] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:29.006Z 2026-04-04 23:44:29,005 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:29.042Z 10.0.1.9 - - [04/Apr/2026 23:44:29] "[32mGET /website/history/4acb3841-be61-4dde-a860-226dab0303c0 HTTP/1.1[0m" 302 -
+2026-04-04T23:44:30.130Z 2026-04-04 23:44:30,130 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:30.162Z 10.0.1.9 - - [04/Apr/2026 23:44:30] "[32mGET /website/a9990ff3-eeda-473d-8e04-ea5e87ccf26e/crawler HTTP/1.1[0m" 302 -
+2026-04-04T23:44:30.783Z 2026-04-04 23:44:30,783 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:30.830Z 2026-04-04 23:44:30,829 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:30.830Z 2026-04-04 23:44:30,829 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:30.844Z 10.0.1.9 - - [04/Apr/2026 23:44:30] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:31.398Z 2026-04-04 23:44:31,397 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:31.437Z 10.0.1.9 - - [04/Apr/2026 23:44:31] "[32mGET /website/history/e890e87a-9582-4fec-ae19-5ede67978a41 HTTP/1.1[0m" 302 -
+2026-04-04T23:44:31.927Z 2026-04-04 23:44:31,926 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:31.982Z 2026-04-04 23:44:31,981 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:31.982Z 2026-04-04 23:44:31,981 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:32.000Z 10.0.1.9 - - [04/Apr/2026 23:44:31] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:32.975Z 2026-04-04 23:44:32,975 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:33.009Z 10.0.1.9 - - [04/Apr/2026 23:44:33] "[32mGET /website/history/55fd8a42-2f1c-498a-8350-81a842392462 HTTP/1.1[0m" 302 -
+2026-04-04T23:44:33.385Z 2026-04-04 23:44:33,384 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:33.430Z 2026-04-04 23:44:33,430 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:33.431Z 2026-04-04 23:44:33,430 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:33.446Z 10.0.1.9 - - [04/Apr/2026 23:44:33] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:33.628Z 2026-04-04 23:44:33,627 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:33.663Z 10.0.1.9 - - [04/Apr/2026 23:44:33] "[32mGET /website/a9990ff3-eeda-473d-8e04-ea5e87ccf26e/missing-meta-tags HTTP/1.1[0m" 302 -
+2026-04-04T23:44:35.028Z 2026-04-04 23:44:35,028 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:35.073Z 2026-04-04 23:44:35,072 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:35.073Z 2026-04-04 23:44:35,072 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:35.087Z 10.0.1.9 - - [04/Apr/2026 23:44:35] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:35.282Z 2026-04-04 23:44:35,282 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:35.328Z 2026-04-04 23:44:35,326 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:35.329Z 2026-04-04 23:44:35,328 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:35.347Z 10.0.1.9 - - [04/Apr/2026 23:44:35] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:37.099Z 2026-04-04 23:44:37,099 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:37.138Z 10.0.1.9 - - [04/Apr/2026 23:44:37] "[32mGET /website/ae292c53-99ee-4104-b301-841075f634d1/crawler HTTP/1.1[0m" 302 -
+2026-04-04T23:44:37.351Z 2026-04-04 23:44:37,350 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:37.384Z 10.0.1.9 - - [04/Apr/2026 23:44:37] "[32mGET /website/history/e9a8e40c-c18c-437b-acfe-b8edd70c662e HTTP/1.1[0m" 302 -
+2026-04-04T23:44:38.706Z 2026-04-04 23:44:38,705 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:38.754Z 2026-04-04 23:44:38,753 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:38.754Z 2026-04-04 23:44:38,753 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:38.768Z 10.0.1.9 - - [04/Apr/2026 23:44:38] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:39.385Z 2026-04-04 23:44:39,384 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:39.429Z 2026-04-04 23:44:39,429 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:39.429Z 2026-04-04 23:44:39,429 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:39.445Z 10.0.1.9 - - [04/Apr/2026 23:44:39] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:40.424Z 2026-04-04 23:44:40,423 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:40.458Z 10.0.1.9 - - [04/Apr/2026 23:44:40] "[32mGET /website/afba48fc-3440-4de2-af8b-0846594105ba/blur-detection HTTP/1.1[0m" 302 -
+2026-04-04T23:44:41.280Z 2026-04-04 23:44:41,279 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:41.317Z 10.0.1.9 - - [04/Apr/2026 23:44:41] "[32mGET /website/history/f0fe27e5-a3ed-4973-9bc1-537ea3ba20ca HTTP/1.1[0m" 302 -
+2026-04-04T23:44:42.050Z 2026-04-04 23:44:42,049 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:42.091Z 2026-04-04 23:44:42,091 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:42.101Z 2026-04-04 23:44:42,100 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:42.101Z 2026-04-04 23:44:42,101 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:42.137Z 10.0.1.9 - - [04/Apr/2026 23:44:42] "[32mGET /website/history/6ef3ec96-43a9-4505-bf29-a9d4f356d1d3 HTTP/1.1[0m" 302 -
+2026-04-04T23:44:42.139Z 10.0.1.9 - - [04/Apr/2026 23:44:42] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:43.317Z 2026-04-04 23:44:43,316 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:43.359Z 2026-04-04 23:44:43,359 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:43.359Z 2026-04-04 23:44:43,359 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:43.373Z 10.0.1.9 - - [04/Apr/2026 23:44:43] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:43.698Z 2026-04-04 23:44:43,697 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:43.736Z 2026-04-04 23:44:43,735 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:43.736Z 2026-04-04 23:44:43,736 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:43.748Z 10.0.1.9 - - [04/Apr/2026 23:44:43] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:43.767Z 2026-04-04 23:44:43,766 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:43.795Z 10.0.1.9 - - [04/Apr/2026 23:44:43] "[32mGET /website/afba48fc-3440-4de2-af8b-0846594105ba/crawler HTTP/1.1[0m" 302 -
+2026-04-04T23:44:45.195Z 2026-04-04 23:44:45,195 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:45.208Z 2026-04-04 23:44:45,207 - WebsiteMonitor - INFO - app:638 - DEBUG: all_baselines for http://tpcbuild.com: {'https://tpcbuild.com/': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_home.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'home'}, 'https://tpcbuild.com/services': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_services.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'services'}, 'https://tpcbuild.com/concrete': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_concrete.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'concrete'}, 'https://tpcbuild.com/electrical': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_electrical.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'electrical'}, 'https://tpcbuild.com/other': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_other.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'other'}, 'https://tpcbuild.com/about': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_about.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'about'}, 'https://tpcbuild.com/contact': {'path': 'data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline/baseline_contact.png', 'timestamp': '2026-04-01T22:58:20.536699+00:00', 'url_path': 'contact'}}
+2026-04-04T23:44:45.208Z 2026-04-04 23:44:45,207 - WebsiteMonitor - INFO - app:639 - DEBUG: all_baselines type: <class 'dict'>
+2026-04-04T23:44:45.208Z 2026-04-04 23:44:45,207 - WebsiteMonitor - INFO - app:662 - Scanning for baseline files in: data/snapshots/tpcbuild_com/f1586cc6-9ea6-42fb-a31c-7017817fc5f4/baseline
+2026-04-04T23:44:45.215Z 10.0.1.9 - - [04/Apr/2026 23:44:45] "GET /website/history/f1586cc6-9ea6-42fb-a31c-7017817fc5f4 HTTP/1.1" 200 -
+2026-04-04T23:44:45.656Z 2026-04-04 23:44:45,655 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:45.699Z 2026-04-04 23:44:45,698 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:45.699Z 2026-04-04 23:44:45,699 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:45.712Z 10.0.1.9 - - [04/Apr/2026 23:44:45] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:45.781Z 2026-04-04 23:44:45,780 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:45.813Z 10.0.1.9 - - [04/Apr/2026 23:44:45] "[32mGET /website/history/7f9ccf72-6f3a-4fdb-8438-f61df5cff09a HTTP/1.1[0m" 302 -
+2026-04-04T23:44:47.449Z 2026-04-04 23:44:47,448 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:47.479Z 10.0.1.9 - - [04/Apr/2026 23:44:47] "[32mGET /website/afba48fc-3440-4de2-af8b-0846594105ba/missing-meta-tags HTTP/1.1[0m" 302 -
+2026-04-04T23:44:47.617Z 2026-04-04 23:44:47,617 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:47.665Z 2026-04-04 23:44:47,665 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:47.665Z 2026-04-04 23:44:47,665 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:47.679Z 10.0.1.9 - - [04/Apr/2026 23:44:47] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:49.148Z 2026-04-04 23:44:49,148 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:49.193Z 2026-04-04 23:44:49,192 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:49.193Z 2026-04-04 23:44:49,192 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:49.208Z 10.0.1.9 - - [04/Apr/2026 23:44:49] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:50.100Z 2026-04-04 23:44:50,098 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:50.140Z 10.0.1.9 - - [04/Apr/2026 23:44:50] "[32mGET /website/history/802cb06b-c8ae-4190-8930-227ead5e603e HTTP/1.1[0m" 302 -
+2026-04-04T23:44:50.808Z 2026-04-04 23:44:50,808 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:50.849Z 10.0.1.9 - - [04/Apr/2026 23:44:50] "[32mGET /website/b82d8498-4144-4f33-9c2d-c6fee6c51bcf/blur-detection HTTP/1.1[0m" 302 -
+2026-04-04T23:44:52.100Z 2026-04-04 23:44:52,099 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:52.149Z 2026-04-04 23:44:52,148 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:52.149Z 2026-04-04 23:44:52,149 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:52.163Z 10.0.1.9 - - [04/Apr/2026 23:44:52] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:52.467Z 2026-04-04 23:44:52,467 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:52.511Z 2026-04-04 23:44:52,511 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:52.511Z 2026-04-04 23:44:52,511 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:52.525Z 10.0.1.9 - - [04/Apr/2026 23:44:52] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:53.285Z 2026-04-04 23:44:53,284 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:53.332Z 10.0.1.9 - - [04/Apr/2026 23:44:53] "[32mGET /website/history/f8c31abf-dfe7-496c-bcd1-3b3be8f7a8c0 HTTP/1.1[0m" 302 -
+2026-04-04T23:44:54.150Z 2026-04-04 23:44:54,150 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:54.182Z 10.0.1.9 - - [04/Apr/2026 23:44:54] "[32mGET /website/b82d8498-4144-4f33-9c2d-c6fee6c51bcf/crawler HTTP/1.1[0m" 302 -
+2026-04-04T23:44:55.231Z 2026-04-04 23:44:55,230 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:55.274Z 2026-04-04 23:44:55,274 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:55.274Z 2026-04-04 23:44:55,274 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:55.287Z 10.0.1.9 - - [04/Apr/2026 23:44:55] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:55.947Z 2026-04-04 23:44:55,947 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:55.988Z 2026-04-04 23:44:55,987 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:55.989Z 2026-04-04 23:44:55,988 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:56.003Z 10.0.1.9 - - [04/Apr/2026 23:44:56] "GET / HTTP/1.1" 200 -
+2026-04-04T23:44:57.573Z 2026-04-04 23:44:57,572 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:57.608Z 10.0.1.9 - - [04/Apr/2026 23:44:57] "[32mGET /website/b82d8498-4144-4f33-9c2d-c6fee6c51bcf/missing-meta-tags HTTP/1.1[0m" 302 -
+2026-04-04T23:44:59.229Z 2026-04-04 23:44:59,229 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:44:59.275Z 2026-04-04 23:44:59,274 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:44:59.275Z 2026-04-04 23:44:59,275 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:44:59.289Z 10.0.1.9 - - [04/Apr/2026 23:44:59] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:01.163Z 2026-04-04 23:45:01,162 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:01.208Z 10.0.1.9 - - [04/Apr/2026 23:45:01] "[32mGET /website/bd4b041a-79d8-41e6-8dc9-009442958aab/blur-detection HTTP/1.1[0m" 302 -
+2026-04-04T23:45:02.873Z 2026-04-04 23:45:02,870 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:02.941Z 2026-04-04 23:45:02,933 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:02.941Z 2026-04-04 23:45:02,936 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:02.968Z 10.0.1.9 - - [04/Apr/2026 23:45:02] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:04.765Z 2026-04-04 23:45:04,764 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:04.802Z 10.0.1.9 - - [04/Apr/2026 23:45:04] "[32mGET /website/bd4b041a-79d8-41e6-8dc9-009442958aab/crawler HTTP/1.1[0m" 302 -
+2026-04-04T23:45:04.814Z 10.0.1.9 - - [04/Apr/2026 23:45:04] "[33mGET /robots.txt HTTP/1.1[0m" 404 -
+2026-04-04T23:45:06.410Z 2026-04-04 23:45:06,410 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:06.450Z 10.0.1.9 - - [04/Apr/2026 23:45:06] "[32mGET /website/history/46644dd0-4bc3-4a60-a7ba-73f9df1e4610 HTTP/1.1[0m" 302 -
+2026-04-04T23:45:06.536Z 2026-04-04 23:45:06,534 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:06.584Z 2026-04-04 23:45:06,583 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:06.585Z 2026-04-04 23:45:06,584 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:06.601Z 10.0.1.9 - - [04/Apr/2026 23:45:06] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:06.739Z 2026-04-04 23:45:06,738 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:06.777Z 10.0.1.9 - - [04/Apr/2026 23:45:06] "[32mGET /website/history/834fd511-d424-45e9-82b0-f4a65fd46cff HTTP/1.1[0m" 302 -
+2026-04-04T23:45:08.302Z 2026-04-04 23:45:08,302 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:08.339Z 10.0.1.9 - - [04/Apr/2026 23:45:08] "[32mGET /website/bd4b041a-79d8-41e6-8dc9-009442958aab/missing-meta-tags HTTP/1.1[0m" 302 -
+2026-04-04T23:45:08.443Z 2026-04-04 23:45:08,441 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:08.501Z 2026-04-04 23:45:08,500 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:08.501Z 2026-04-04 23:45:08,501 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:08.519Z 10.0.1.9 - - [04/Apr/2026 23:45:08] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:09.037Z 2026-04-04 23:45:09,037 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:09.080Z 2026-04-04 23:45:09,080 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:09.081Z 2026-04-04 23:45:09,080 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:09.095Z 10.0.1.9 - - [04/Apr/2026 23:45:09] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:10.140Z 2026-04-04 23:45:10,140 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:10.189Z 2026-04-04 23:45:10,189 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:10.189Z 2026-04-04 23:45:10,189 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:10.205Z 10.0.1.9 - - [04/Apr/2026 23:45:10] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:10.529Z 2026-04-04 23:45:10,529 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:10.570Z 10.0.1.9 - - [04/Apr/2026 23:45:10] "[32mGET /website/history/4acb3841-be61-4dde-a860-226dab0303c0 HTTP/1.1[0m" 302 -
+2026-04-04T23:45:11.081Z 2026-04-04 23:45:11,080 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:11.127Z 10.0.1.9 - - [04/Apr/2026 23:45:11] "[32mGET /website/history/84cbe945-aff1-406c-a768-91f872152a89 HTTP/1.1[0m" 302 -
+2026-04-04T23:45:11.843Z 2026-04-04 23:45:11,842 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:11.878Z 10.0.1.9 - - [04/Apr/2026 23:45:11] "[32mGET /website/bec29bb4-626f-4178-815d-2267d081f632/blur-detection HTTP/1.1[0m" 302 -
+2026-04-04T23:45:12.224Z 2026-04-04 23:45:12,223 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:12.281Z 2026-04-04 23:45:12,281 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:12.282Z 2026-04-04 23:45:12,281 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:12.299Z 10.0.1.9 - - [04/Apr/2026 23:45:12] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:12.944Z 2026-04-04 23:45:12,943 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:12.992Z 2026-04-04 23:45:12,992 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:12.993Z 2026-04-04 23:45:12,992 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:13.010Z 10.0.1.9 - - [04/Apr/2026 23:45:13] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:13.531Z 2026-04-04 23:45:13,531 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:13.577Z 2026-04-04 23:45:13,577 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:13.577Z 2026-04-04 23:45:13,577 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:13.591Z 10.0.1.9 - - [04/Apr/2026 23:45:13] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:14.150Z 2026-04-04 23:45:14,150 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:14.186Z 10.0.1.9 - - [04/Apr/2026 23:45:14] "[32mGET /website/history/55fd8a42-2f1c-498a-8350-81a842392462 HTTP/1.1[0m" 302 -
+2026-04-04T23:45:15.215Z 2026-04-04 23:45:15,214 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:15.227Z 2026-04-04 23:45:15,226 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:15.283Z 10.0.1.9 - - [04/Apr/2026 23:45:15] "[32mGET /website/bec29bb4-626f-4178-815d-2267d081f632/crawler HTTP/1.1[0m" 302 -
+2026-04-04T23:45:15.299Z 10.0.1.9 - - [04/Apr/2026 23:45:15] "[32mGET /website/history/9015024a-98bb-4ad9-a52e-541862e792ae HTTP/1.1[0m" 302 -
+2026-04-04T23:45:16.933Z 2026-04-04 23:45:16,932 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:16.980Z 2026-04-04 23:45:16,980 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:16.980Z 2026-04-04 23:45:16,980 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:16.996Z 10.0.1.9 - - [04/Apr/2026 23:45:16] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:17.028Z 2026-04-04 23:45:17,028 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:17.079Z 2026-04-04 23:45:17,076 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:17.079Z 2026-04-04 23:45:17,077 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:17.093Z 10.0.1.9 - - [04/Apr/2026 23:45:17] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:17.262Z 2026-04-04 23:45:17,258 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:17.322Z 2026-04-04 23:45:17,321 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:17.322Z 2026-04-04 23:45:17,322 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:17.339Z 10.0.1.9 - - [04/Apr/2026 23:45:17] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:18.840Z 2026-04-04 23:45:18,840 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:18.875Z 10.0.1.9 - - [04/Apr/2026 23:45:18] "[32mGET /website/bec29bb4-626f-4178-815d-2267d081f632/missing-meta-tags HTTP/1.1[0m" 302 -
+2026-04-04T23:45:19.156Z 2026-04-04 23:45:19,155 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:19.190Z 10.0.1.9 - - [04/Apr/2026 23:45:19] "[32mGET /website/history/a7724a84-f0cd-4ba9-924f-6cb64ac0a45e HTTP/1.1[0m" 302 -
+2026-04-04T23:45:19.266Z 2026-04-04 23:45:19,266 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:19.300Z 10.0.1.9 - - [04/Apr/2026 23:45:19] "[32mGET /website/history/6ef3ec96-43a9-4505-bf29-a9d4f356d1d3 HTTP/1.1[0m" 302 -
+2026-04-04T23:45:20.628Z 2026-04-04 23:45:20,627 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:20.676Z 2026-04-04 23:45:20,676 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:20.676Z 2026-04-04 23:45:20,676 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:20.692Z 10.0.1.9 - - [04/Apr/2026 23:45:20] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:21.257Z 2026-04-04 23:45:21,256 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:21.299Z 2026-04-04 23:45:21,298 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:21.299Z 2026-04-04 23:45:21,299 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:21.312Z 10.0.1.9 - - [04/Apr/2026 23:45:21] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:21.629Z 2026-04-04 23:45:21,629 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:21.674Z 2026-04-04 23:45:21,673 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:21.674Z 2026-04-04 23:45:21,674 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:21.689Z 10.0.1.9 - - [04/Apr/2026 23:45:21] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:22.430Z 2026-04-04 23:45:22,430 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:22.468Z 10.0.1.9 - - [04/Apr/2026 23:45:22] "[32mGET /website/dfef221f-0c8e-42cc-bd3b-92556954cec0/blur-detection HTTP/1.1[0m" 302 -
+2026-04-04T23:45:23.304Z 2026-04-04 23:45:23,303 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:23.340Z 10.0.1.9 - - [04/Apr/2026 23:45:23] "[32mGET /website/history/a8d205a8-3ab4-42e6-b816-5ef73ddc3282 HTTP/1.1[0m" 302 -
+2026-04-04T23:45:23.832Z 2026-04-04 23:45:23,830 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:23.868Z 10.0.1.9 - - [04/Apr/2026 23:45:23] "[32mGET /website/history/7f9ccf72-6f3a-4fdb-8438-f61df5cff09a HTTP/1.1[0m" 302 -
+2026-04-04T23:45:24.229Z 2026-04-04 23:45:24,228 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:24.278Z 2026-04-04 23:45:24,277 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:24.278Z 2026-04-04 23:45:24,277 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:24.294Z 10.0.1.9 - - [04/Apr/2026 23:45:24] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:24.936Z 2026-04-04 23:45:24,934 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:24.989Z 2026-04-04 23:45:24,988 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:24.989Z 2026-04-04 23:45:24,989 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:25.005Z 10.0.1.9 - - [04/Apr/2026 23:45:25] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:25.897Z 2026-04-04 23:45:25,896 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:25.939Z 10.0.1.9 - - [04/Apr/2026 23:45:25] "[32mGET /website/dfef221f-0c8e-42cc-bd3b-92556954cec0/crawler HTTP/1.1[0m" 302 -
+2026-04-04T23:45:26.726Z 2026-04-04 23:45:26,725 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:26.774Z 2026-04-04 23:45:26,772 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:26.774Z 2026-04-04 23:45:26,773 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:26.795Z 10.0.1.9 - - [04/Apr/2026 23:45:26] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:27.343Z 2026-04-04 23:45:27,343 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:27.387Z 10.0.1.9 - - [04/Apr/2026 23:45:27] "[32mGET /website/history/a9990ff3-eeda-473d-8e04-ea5e87ccf26e HTTP/1.1[0m" 302 -
+2026-04-04T23:45:27.803Z 2026-04-04 23:45:27,802 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:27.870Z 2026-04-04 23:45:27,869 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:27.870Z 2026-04-04 23:45:27,869 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:27.889Z 10.0.1.9 - - [04/Apr/2026 23:45:27] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:29.133Z 2026-04-04 23:45:29,132 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:29.174Z 10.0.1.9 - - [04/Apr/2026 23:45:29] "[32mGET /website/history/802cb06b-c8ae-4190-8930-227ead5e603e HTTP/1.1[0m" 302 -
+2026-04-04T23:45:29.555Z 2026-04-04 23:45:29,554 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:29.592Z 10.0.1.9 - - [04/Apr/2026 23:45:29] "[32mGET /website/dfef221f-0c8e-42cc-bd3b-92556954cec0/missing-meta-tags HTTP/1.1[0m" 302 -
+2026-04-04T23:45:29.859Z 2026-04-04 23:45:29,858 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:29.907Z 2026-04-04 23:45:29,904 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:29.908Z 2026-04-04 23:45:29,905 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:29.922Z 10.0.1.9 - - [04/Apr/2026 23:45:29] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:31.346Z 2026-04-04 23:45:31,345 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:31.396Z 2026-04-04 23:45:31,396 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:31.396Z 2026-04-04 23:45:31,396 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:31.412Z 10.0.1.9 - - [04/Apr/2026 23:45:31] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:31.982Z 2026-04-04 23:45:31,981 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:32.021Z 10.0.1.9 - - [04/Apr/2026 23:45:32] "[32mGET /website/history/ae292c53-99ee-4104-b301-841075f634d1 HTTP/1.1[0m" 302 -
+2026-04-04T23:45:32.481Z 2026-04-04 23:45:32,479 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:32.539Z 2026-04-04 23:45:32,538 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:32.541Z 2026-04-04 23:45:32,538 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:32.561Z 10.0.1.9 - - [04/Apr/2026 23:45:32] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:33.257Z 2026-04-04 23:45:33,257 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:33.300Z 10.0.1.9 - - [04/Apr/2026 23:45:33] "[32mGET /website/e890e87a-9582-4fec-ae19-5ede67978a41/blur-detection HTTP/1.1[0m" 302 -
+2026-04-04T23:45:33.880Z 2026-04-04 23:45:33,880 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:33.924Z 2026-04-04 23:45:33,923 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:33.924Z 2026-04-04 23:45:33,924 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:33.937Z 10.0.1.9 - - [04/Apr/2026 23:45:33] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:35.153Z 2026-04-04 23:45:35,153 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:35.271Z 2026-04-04 23:45:35,270 - WebsiteMonitor - INFO - blur_detector:106 - Blur detection database tables initialized successfully.
+2026-04-04T23:45:35.271Z 2026-04-04 23:45:35,271 - WebsiteMonitor - INFO - blur_detector:37 - BlurDetector initialized with threshold: 85, resize: (1280, 720)
+2026-04-04T23:45:35.285Z 10.0.1.9 - - [04/Apr/2026 23:45:35] "GET / HTTP/1.1" 200 -
+2026-04-04T23:45:35.489Z 2026-04-04 23:45:35,488 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:35.528Z 10.0.1.9 - - [04/Apr/2026 23:45:35] "[32mGET /website/history/834fd511-d424-45e9-82b0-f4a65fd46cff HTTP/1.1[0m" 302 -
+2026-04-04T23:45:36.496Z 2026-04-04 23:45:36,495 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:36.544Z 10.0.1.9 - - [04/Apr/2026 23:45:36] "[32mGET /website/history/afba48fc-3440-4de2-af8b-0846594105ba HTTP/1.1[0m" 302 -
+2026-04-04T23:45:37.077Z 2026-04-04 23:45:37,076 - WebsiteMonitor - INFO - app:332 - SETTINGS DEBUG - Loading config from: /app/src/../config/config.production.yaml
+2026-04-04T23:45:37.110Z 10.0.

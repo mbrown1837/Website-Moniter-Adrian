@@ -17,6 +17,7 @@ from src.logger_setup import setup_logging
 from src.config_loader import get_config
 from src.comparators import compare_screenshots_percentage, compare_screenshots_ssim, OPENCV_SKIMAGE_AVAILABLE
 from src.path_utils import get_database_path, ensure_directory_exists
+from src.user_agents import DEFAULT_USER_AGENT
 
 logger = setup_logging()
 
@@ -865,7 +866,8 @@ class CrawlerModule:
             return False
         try:
             return urlparse(url).netloc.lower().replace('www.', '') == urlparse(base_url).netloc.lower().replace('www.', '')
-        except:
+        except (ValueError, AttributeError) as e:
+            logger.warning(f"Failed to parse URL for same domain check: {e}")
             return False
     
     def _get_meta_tag_suggestion(self, tag_type, details):

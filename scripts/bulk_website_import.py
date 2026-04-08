@@ -266,7 +266,8 @@ def import_from_text_file():
                     name = parsed.netloc.replace('www.', '').replace('.', '_').title()
                     if not name:
                         name = f"Website_{line_num}"
-                except:
+                except (ValueError, AttributeError) as e:
+                    print(f"⚠️  Failed to parse URL on line {line_num}: {e}")
                     name = f"Website_{line_num}"
                 
                 websites.append({'name': name, 'url': url})

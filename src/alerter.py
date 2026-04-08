@@ -6,6 +6,7 @@ Uses plain HTML without complex CSS for better email client compatibility.
 import smtplib
 import html
 import os
+import threading
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from email.mime.image import MIMEImage
@@ -950,6 +951,23 @@ def send_email_alert(subject: str, body_html: str, body_text: str = None, recipi
     except Exception as e:
         logger.error(f"Failed to send email: {e}")
         return False
+
+
+def send_email_alert_async(subject: str, body_html: str, body_text: str = None, recipient_emails: list = None, attachments: list = None):
+    """
+    Sends an email alert asynchronously in a background thread to prevent blocking.
+    This prevents email sending from blocking the main application thread.
+    """
+    def _send_in_thread():
+        try:
+            send_email_alert(subject, body_html, body_text, recipient_emails, attachments)
+        except Exception as e:
+            logger.error(f"Error in async email thread: {e}", exc_info=True)
+    
+    thread = threading.Thread(target=_send_in_thread, daemon=True, name=f"EmailThread-{threading.active_count()}")
+    thread.start()
+    logger.debug(f"Email sending started in background thread: {thread.name}")
+
 
 # Simplified versions of other email functions
 def _send_visual_check_email(website: dict, check_record: dict):

@@ -28,7 +28,14 @@ def setup_logging(config_path=None, logger_name='WebsiteMonitor'):
     else:
         current_config = get_config() # Uses global/default config if no path given
     
-    log_level_str = current_config.get('log_level', 'INFO').upper()
+    # Check environment to set appropriate log level
+    env = os.environ.get('FLASK_ENV', 'development')
+    
+    # Set appropriate log level based on environment
+    if env == 'production':
+        log_level_str = 'INFO'  # INFO in production to reduce log size
+    else:
+        log_level_str = current_config.get('log_level', 'DEBUG').upper()  # DEBUG in development
     
     # Determine log file path based on logger name
     # This allows different log files for different parts of the app (e.g. main vs dashboard)

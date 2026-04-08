@@ -3,6 +3,8 @@ import sys
 import time
 from flask import Flask, render_template, request, redirect, url_for, flash, jsonify, send_from_directory
 from werkzeug.utils import secure_filename
+from flask_login import login_user, logout_user, login_required, current_user
+from flask_wtf.csrf import CSRFProtect
 import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
@@ -30,6 +32,7 @@ if project_root not in sys.path:
 
 from src.config_loader import get_config, save_config
 from src.logger_setup import setup_logging
+from src.auth import init_auth, User
 # Import managers
 try:
     from .website_manager_sqlite import WebsiteManager
@@ -52,9 +55,17 @@ from src.enhanced_scheduler import (
 app = Flask(__name__, 
            template_folder=os.path.join(project_root, 'templates'),
            static_folder=os.path.join(project_root, 'static'))
-app.secret_key = os.environ.get('WEBSITE_MONITOR_SECRET_KEY') or os.environ.get('SECRET_KEY') or os.urandom(24)
+
+# Security Configuration
+app.secret_key = os.environ.get('SECRET_KEY') or os.environ.get('WEBSITE_MONITOR_SECRET_KEY') or 'dev-secret-key-change-in-production'
 app.config['TEMPLATES_AUTO_RELOAD'] = True
 app.jinja_env.auto_reload = True
+
+# Initialize CSRF Protection
+csrf = CSRFProtect(app)
+
+# Initialize Authentication
+login_manager = init_auth(app)
 
 # Use environment-detected configuration instead of hardcoded path
 logger = setup_logging()  # Use environment detection
@@ -64,6 +75,33 @@ config = get_config()     # Use environment detection
 website_manager = WebsiteManager()
 history_manager = HistoryManager()
 crawler_module = CrawlerModule()
+
+# --- Configuration Caching ---
+_app_config = None
+_config_lock = threading.Lock()
+
+def get_app_config():
+    """Get cached config, load only once for performance."""
+    global _app_config
+    if _app_config is None:
+        with _config_lock:
+            if _app_config is None:
+                _app_config = get_config()
+    return _app_config
+
+# --- BlurDetector Singleton ---
+_blur_detector = None
+_blur_detector_lock = threading.Lock()
+
+def get_blur_detector():
+    """Get or create blur detector singleton for performance."""
+    global _blur_detector
+    if _blur_detector is None:
+        with _blur_detector_lock:
+            if _blur_detector is None:
+                from src.blur_detector import BlurDetector
+                _blur_detector = BlurDetector()
+    return _blur_detector
 
 # --- Task Management ---
 tasks = {}
@@ -82,9 +120,6 @@ def run_background_task(task_id, target_func, *args, **kwargs):
         tasks[task_id]['error'] = str(e)
 
 # --- Helper Functions ---
-def get_app_config():
-    # Reload config to ensure it's fresh, especially after edits
-    return get_config()  # Use environment detection
 
 def make_path_web_accessible(path_from_project_root):
     """
@@ -188,8 +223,60 @@ def ensure_services_started():
     if not _services_initialized:
         initialize_services()
 
+# --- Authentication Routes ---
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    """Login page"""
+    if current_user.is_authenticated:
+        return redirect(url_for('index'))
+    
+    if request.method == 'POST':
+        username = request.form.get('username')
+        password = request.form.get('password')
+        remember = request.form.get('remember') == 'on'
+        
+        user = User.get_by_username(username)
+        
+        if user and user.check_password(password):
+            login_user(user, remember=remember)
+            logger.info(f"User {username} logged in successfully")
+            
+            # Redirect to next page or index
+            next_page = request.args.get('next')
+            if next_page:
+                return redirect(next_page)
+            return redirect(url_for('index'))
+        else:
+            logger.warning(f"Failed login attempt for username: {username}")
+            flash('Invalid username or password', 'error')
+    
+    return render_template('login.html')
+
+@app.route('/logout')
+@login_required
+def logout():
+    """Logout current user"""
+    username = current_user.username
+    logout_user()
+    logger.info(f"User {username} logged out")
+    flash('You have been logged out successfully', 'success')
+    return redirect(url_for('login'))
+
 # --- Routes ---
+@app.route('/robots.txt')
+def robots_txt():
+    """Serve robots.txt file to prevent 404 errors and improve SEO."""
+    return """User-agent: *
+Disallow: /admin/
+Disallow: /api/queue/
+Disallow: /settings
+Allow: /
+
+Sitemap: https://yourdomain.com/sitemap.xml
+""", 200, {'Content-Type': 'text/plain'}
+
 @app.route('/')
+@login_required
 def index():
     current_config = get_app_config()
     # Force reload from database to ensure fresh data on dashboard
@@ -228,9 +315,8 @@ def index():
 
     # Get blur detection statistics for websites that have it enabled
     blur_detection_stats = {}
-    # BlurDetector import restored - syntax errors have been fixed
-    from src.blur_detector import BlurDetector
-    blur_detector = BlurDetector()
+    # Use singleton BlurDetector for performance
+    blur_detector = get_blur_detector()
     
     for site_id, site_data in websites.items():
         if site_data.get('enable_blur_detection', False):
@@ -333,6 +419,7 @@ def get_app_config():
     return get_config(force_reload=True)
 
 @app.route('/settings', methods=['GET', 'POST'])
+@login_required
 def settings():
     # global logger, website_manager, history_manager, config # Not needed if not assigning to them
     current_config = get_app_config()
@@ -416,6 +503,7 @@ def settings():
     return render_template('settings.html', config=current_config)
 
 @app.route('/admin/clear_scheduler_tasks', methods=['POST'])
+@login_required
 def clear_scheduler_tasks():
     """Admin route to clear all scheduled tasks."""
     try:
@@ -441,6 +529,7 @@ def clear_scheduler_tasks():
     return redirect(url_for('settings'))
 
 @app.route('/website/add', methods=['GET', 'POST'])
+@login_required
 def add_website():
     current_config = get_app_config()
     if request.method == 'POST':
@@ -503,6 +592,7 @@ def add_website():
     return render_template('website_form.html', website=None, config=current_config, form_action=url_for('add_website'))
 
 @app.route('/website/edit/<site_id>', methods=['GET', 'POST'])
+@login_required
 def edit_website(site_id):
     current_config = get_app_config()
     website = website_manager.get_website(site_id)
@@ -589,6 +679,7 @@ def remove_website(site_id):
     return redirect(url_for('index'))
 
 @app.route('/website/history/<site_id>')
+@login_required
 def website_history(site_id):
     """Displays the detailed history and baseline information for a single website."""
     current_config = get_app_config()
@@ -754,6 +845,7 @@ def website_history(site_id):
                            config=current_config)
 
 @app.route('/website/<site_id>/manual_check', methods=['POST'])
+@login_required
 def manual_check_website(site_id):
     """
     Manually trigger a check for a specific website using the queue system.
@@ -810,6 +902,7 @@ def manual_check_website(site_id):
         return jsonify({'status': 'error', 'message': f'Failed to queue check: {str(e)}'}), 500
 
 @app.route('/ssl/check-all', methods=['POST'])
+@login_required
 def ssl_check_all():
     from src.queue_processor import get_queue_processor
     websites = website_manager.list_websites()
@@ -829,6 +922,7 @@ def perform_website_check_background(site_id, crawler_options):
     pass
 
 @app.route('/task/status/<task_id>')
+@login_required
 def task_status(task_id):
     """Endpoint to check the status of a background task."""
     task = tasks.get(task_id)
@@ -847,6 +941,7 @@ def task_status(task_id):
     return jsonify(response)
 
 @app.route('/test_email')
+@login_required
 def test_email():
     current_config = get_app_config()
     
@@ -931,6 +1026,7 @@ def test_email():
     return redirect(url_for('settings'))
 
 @app.route('/website/<site_id>/crawler')
+@login_required
 def website_crawler(site_id):
     current_config = get_app_config()
     website = website_manager.get_website(site_id)
@@ -1014,8 +1110,8 @@ def website_crawler(site_id):
                    website.get('auto_blur_enabled', False))
     if blur_enabled:
         try:
-            from src.blur_detector import BlurDetector
-            blur_detector = BlurDetector()
+            # Use singleton BlurDetector for performance
+            blur_detector = get_blur_detector()
             blur_stats = blur_detector.get_blur_stats_for_website(site_id)
         except Exception as e:
             logger.error(f"Error getting blur stats for website {site_id}: {e}")
@@ -1076,6 +1172,7 @@ def website_crawler(site_id):
                          blur_stats=blur_stats)
 
 @app.route('/website/<site_id>/broken-links')
+@login_required
 def website_broken_links(site_id):
     current_config = get_app_config()
     website = website_manager.get_website(site_id)
@@ -1120,6 +1217,7 @@ def website_broken_links(site_id):
                          timestamp=timestamp)
 
 @app.route('/website/<site_id>/missing-meta-tags')
+@login_required
 def website_missing_meta_tags(site_id):
     current_config = get_app_config()
     website = website_manager.get_website(site_id)
@@ -1194,6 +1292,7 @@ def website_missing_meta_tags(site_id):
                          timestamp=timestamp)
 
 @app.route('/website/<site_id>/summary')
+@login_required
 def website_summary(site_id):
     """Display comprehensive summary of all website metrics and statistics."""
     current_config = get_app_config()
@@ -1217,8 +1316,8 @@ def website_summary(site_id):
                    website.get('auto_blur_enabled', False))
     if blur_enabled:
         try:
-            from src.blur_detector import BlurDetector
-            blur_detector = BlurDetector()
+            # Use singleton BlurDetector for performance
+            blur_detector = get_blur_detector()
             blur_stats = blur_detector.get_blur_stats_for_website(site_id)
         except Exception as e:
             logger.error(f"Error getting blur stats for website {site_id}: {e}")
@@ -1326,6 +1425,7 @@ def website_summary(site_id):
     return render_template('website_summary.html', **summary_data)
 
 @app.route('/website/<site_id>/blur-detection')
+@login_required
 def website_blur_detection(site_id):
     """Display blur detection results for a specific website."""
     current_config = get_app_config()
@@ -1343,8 +1443,8 @@ def website_blur_detection(site_id):
         return redirect(url_for('website_history', site_id=site_id))
 
     # Get blur detection results
-    from src.blur_detector import BlurDetector
-    blur_detector = BlurDetector()
+    # Use singleton BlurDetector for performance
+    blur_detector = get_blur_detector()
     
     # Find the latest crawl that has blur detection results
     crawler = CrawlerModule()  # Use environment detection
@@ -1391,6 +1491,7 @@ def website_blur_detection(site_id):
                            config=current_config)
 
 @app.route('/website/<site_id>/performance')
+@login_required
 def website_performance(site_id):
     """Display performance check results for a specific website."""
     
@@ -1506,11 +1607,13 @@ def website_performance(site_id):
 
 # --- API Endpoints (Optional, for AJAX or other integrations) ---
 @app.route('/api/websites', methods=['GET'])
+@login_required
 def api_list_websites():
     websites = website_manager.list_websites()
     return jsonify(websites)
 
 @app.route('/api/website/<site_id>/history', methods=['GET'])
+@login_required
 def api_website_history(site_id):
     limit = request.args.get('limit', default=get_app_config().get('dashboard_api_history_limit', 100), type=int)
     history_records = history_manager.get_history_for_site(site_id, limit=limit)
@@ -1524,17 +1627,20 @@ def health_dashboard():
     return render_template('health_dashboard.html')
 
 @app.route('/env/config')
+@login_required
 def env_config_dashboard():
     """Environment configuration dashboard page."""
     return render_template('env_config_dashboard.html')
 
 @app.route('/api/scheduler/status', methods=['GET'])
+@login_required
 def api_scheduler_status():
     """Get the current status of the enhanced scheduler."""
     status = get_enhanced_scheduler_status()
     return jsonify(status)
 
 @app.route('/api/scheduler/reload', methods=['POST'])
+@login_required
 def api_scheduler_reload():
     """Force reschedule all websites."""
     try:
@@ -1551,6 +1657,7 @@ def api_scheduler_reload():
         }), 500
 
 @app.route('/api/scheduler/logs', methods=['GET'])
+@login_required
 def api_scheduler_logs():
     """Get recent scheduler logs."""
     from src.scheduler_db import get_scheduler_db_manager
@@ -1562,6 +1669,7 @@ def api_scheduler_logs():
     return jsonify(logs)
 
 @app.route('/api/scheduler/status/history', methods=['GET'])
+@login_required
 def api_scheduler_status_history():
     """Get scheduler status history."""
     from .scheduler_db import get_scheduler_db_manager
@@ -1573,6 +1681,7 @@ def api_scheduler_status_history():
     return jsonify(history)
 
 @app.route('/api/scheduler/database/test', methods=['GET'])
+@login_required
 def api_scheduler_database_test():
     """Test scheduler database connection."""
     from .scheduler_db import test_scheduler_database
@@ -1728,6 +1837,7 @@ def liveness_check():
 
 # Environment Configuration Endpoints
 @app.route('/api/env/variables', methods=['GET'])
+@login_required
 def api_env_variables():
     """API endpoint to list environment variables."""
     try:
@@ -1740,6 +1850,7 @@ def api_env_variables():
     return jsonify(env_vars)
 
 @app.route('/api/env/validate', methods=['GET'])
+@login_required
 def api_env_validate():
     """Validate environment variable configuration."""
     try:
@@ -1752,6 +1863,7 @@ def api_env_validate():
     return jsonify(validation)
 
 @app.route('/api/env/overrides', methods=['GET'])
+@login_required
 def api_env_overrides():
     """Get current environment variable overrides."""
     try:
@@ -1766,6 +1878,7 @@ def api_env_overrides():
 # --- Dashboard Routes (Consolidated from dashboard_app.py) ---
 
 @app.route('/site/<site_id>')
+@login_required
 def site_details(site_id):
     """Site details page - consolidated from dashboard_app.py"""
     site = website_manager.get_website(site_id)
@@ -1778,6 +1891,7 @@ def site_details(site_id):
     return render_template('site_details.html', site=site, history=history_records)
 
 @app.route('/site/<site_id>/run_check', methods=['POST'])
+@login_required
 def run_manual_check_from_ui(site_id):
     """Manual check trigger from UI - consolidated from dashboard_app.py"""
     site = website_manager.get_website(site_id)
@@ -1827,6 +1941,7 @@ def run_manual_check_from_ui(site_id):
     return redirect(url_for('site_details', site_id=site_id))
 
 @app.route('/site/<site_id>/compare_snapshots/<check_id_current>/<check_id_previous>')
+@login_required
 def compare_snapshots_visual(site_id, check_id_current, check_id_previous):
     """Compare snapshots visually - consolidated from dashboard_app.py"""
     site = website_manager.get_website(site_id)
@@ -1856,12 +1971,14 @@ def compare_snapshots_visual(site_id, check_id_current, check_id_previous):
                            visual_diff_image_path=visual_diff_image_path)
 
 @app.route('/api/sites')
+@login_required
 def api_sites():
     """API endpoint for sites - consolidated from dashboard_app.py"""
     sites = website_manager.list_websites()
     return jsonify(sites)
 
 @app.route('/api/queue/status')
+@login_required
 def api_queue_status():
     """API endpoint for queue status."""
     from src.queue_processor import get_queue_processor
@@ -1881,6 +1998,7 @@ def api_queue_status():
         }), 500
 
 @app.route('/api/queue/status/<queue_id>')
+@login_required
 def api_queue_item_status(queue_id):
     """API endpoint for specific queue item status."""
     from src.queue_processor import get_queue_processor
@@ -1905,11 +2023,13 @@ def api_queue_item_status(queue_id):
         }), 500
 
 @app.route('/queue')
+@login_required
 def queue_page():
     """Developer queue management page."""
     return render_template('queue.html')
 
 @app.route('/api/queue/reset', methods=['POST'])
+@login_required
 def api_queue_reset():
     """API endpoint to reset the queue."""
     from src.queue_processor import get_queue_processor
@@ -1927,6 +2047,7 @@ def api_queue_reset():
         return jsonify({'status': 'error', 'message': str(e)}), 500
 
 @app.route('/api/website/<site_id>/ssl/status', methods=['GET'])
+@login_required
 def api_website_ssl_status(site_id):
     """Get latest SSL status for a specific website."""
     try:
@@ -1951,6 +2072,7 @@ def api_website_ssl_status(site_id):
         return jsonify({'status': 'error', 'message': str(e)}), 500
 
 @app.route('/api/site/<site_id>/history')
+@login_required
 def api_site_history(site_id):
     """API endpoint for site history - consolidated from dashboard_app.py"""
     history_limit = config.get('dashboard_api_history_limit', 100)
@@ -1960,6 +2082,7 @@ def api_site_history(site_id):
     return jsonify(history)
 
 @app.route('/api/email/diagnose', methods=['POST'])
+@login_required
 def api_email_diagnose():
     """Diagnose SMTP methods (SSL 465, TLS 587, Plain 25) for current config.
     Attempts connection/login and sends a small test message for each working method.
@@ -2017,6 +2140,7 @@ def api_email_diagnose():
     return jsonify({'status': 'success', 'results': results, 'recommended': recommended})
 
 @app.route('/snapshots/<path:file_path>')
+@login_required
 def serve_snapshot(file_path):
     """Serve snapshot files with enhanced security and error handling - consolidated from dashboard_app.py"""
     try:
@@ -2081,6 +2205,7 @@ except ImportError:
 DATA_DIRECTORY = get_data_directory()
 
 @app.route('/data_files/<path:filepath>')
+@login_required
 def data_files(filepath):
     """Serve files from the data directory with enhanced security and error handling."""
     try:
@@ -2174,6 +2299,7 @@ def data_files(filepath):
 # Removed legacy _auto_setup_website function (replaced by queue-based initial checks)
 
 @app.route('/bulk-import', methods=['GET', 'POST'])
+@login_required
 def bulk_import():
     """Developer bulk import page for managing multiple websites."""
     current_config = get_app_config()

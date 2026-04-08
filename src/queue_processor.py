@@ -176,22 +176,26 @@ class QueueProcessor:
                         if website.get('tags'):
                             try:
                                 website['tags'] = json.loads(website['tags'])
-                            except:
+                            except (json.JSONDecodeError, TypeError) as e:
+                                logger.warning(f"Failed to parse tags for website {website.get('id')}: {e}")
                                 website['tags'] = []
                         if website.get('notification_emails'):
                             try:
                                 website['notification_emails'] = json.loads(website['notification_emails'])
-                            except:
+                            except (json.JSONDecodeError, TypeError) as e:
+                                logger.warning(f"Failed to parse notification_emails for website {website.get('id')}: {e}")
                                 website['notification_emails'] = []
                         if website.get('all_baselines'):
                             try:
                                 website['all_baselines'] = json.loads(website['all_baselines'])
-                            except:
+                            except (json.JSONDecodeError, TypeError) as e:
+                                logger.warning(f"Failed to parse all_baselines for website {website.get('id')}: {e}")
                                 website['all_baselines'] = {}
                         if website.get('exclude_pages_keywords'):
                             try:
                                 website['exclude_pages_keywords'] = json.loads(website['exclude_pages_keywords'])
-                            except:
+                            except (json.JSONDecodeError, TypeError) as e:
+                                logger.warning(f"Failed to parse exclude_pages_keywords for website {website.get('id')}: {e}")
                                 website['exclude_pages_keywords'] = []
                         
                         # Convert boolean fields

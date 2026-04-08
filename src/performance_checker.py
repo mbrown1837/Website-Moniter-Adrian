@@ -40,8 +40,8 @@ class PerformanceChecker:
         conn = sqlite3.connect(str(db_path), timeout=30.0)
         try:
             conn.execute("PRAGMA journal_mode=WAL;")
-        except:
-            pass
+        except sqlite3.OperationalError as e:
+            self.logger.warning(f"Failed to set WAL mode: {e}")
         return conn
     
     def _init_performance_tables(self):
@@ -311,7 +311,7 @@ class PerformanceChecker:
             
             # Quick check for noindex meta tag
             response = requests.get(url, timeout=10, headers={
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+                'User-Agent': DEFAULT_USER_AGENT
             })
             
             if response.status_code == 200:
@@ -406,7 +406,7 @@ class PerformanceChecker:
                     try:
                         error_details = e.response.json()
                         self.logger.warning(f"PageSpeed API 400 Bad Request for {url}: {error_details}")
-                    except:
+                    except (ValueError, AttributeError, KeyError):
                         self.logger.warning(f"PageSpeed API 400 Bad Request for {url} - URL may be invalid or unsupported by PageSpeed API")
                     
                     # Don't retry 400 errors, but log them for investigation

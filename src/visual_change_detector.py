@@ -112,8 +112,9 @@ def get_change_region_with_labels(base_path, latest_path, output_path=None):
             relative_path = os.path.relpath(output_path, data_directory)
             # Normalize for web display
             web_path = relative_path.replace("\\", "/")
-        except:
+        except (AttributeError, TypeError, ValueError) as e:
             # If that fails, use the original path
+            logger.warning(f"Failed to normalize path {output_path}: {e}")
             web_path = output_path
             
         return bbox, web_path
@@ -215,8 +216,9 @@ def create_full_comparison(base_path, latest_path, output_path=None):
             # Normalize for web display
             web_path = relative_path.replace("\\", "/")
             return web_path
-        except:
+        except (AttributeError, TypeError, ValueError) as e:
             # If that fails, use the original path
+            logger.warning(f"Failed to normalize path {output_path}: {e}")
             return output_path
             
     except Exception as e:

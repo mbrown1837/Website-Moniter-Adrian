@@ -10,6 +10,8 @@ import json
 import os
 import uuid
 import shutil
+import threading
+import time
 from datetime import datetime, timezone
 from typing import Dict, List, Any, Optional
 from contextlib import contextmanager
@@ -31,19 +33,45 @@ class WebsiteManagerSQLite:
             self.logger = setup_logging()
         
         self.db_path = self._initialize_database_path()
-        self._websites_cache = {}  # Cache
+        
+        # Thread-safe cache with TTL
+        self._websites_cache = {}
+        self._cache_lock = threading.RLock()
+        self._cache_timestamp = None
+        self._cache_ttl = 60  # Cache TTL in seconds (configurable)
         self._websites_loaded = False
+        
         self._ensure_tables_exist()
 
     @contextmanager
     def _get_connection(self):
-        """Get a database connection with WAL mode enabled."""
-        conn = sqlite3.connect(self.db_path, timeout=30.0)
-        conn.execute("PRAGMA journal_mode=WAL;")
+        """Get a database connection with proper transaction handling."""
+        conn = None
         try:
+            conn = sqlite3.connect(self.db_path, timeout=30.0)
+            conn.row_factory = sqlite3.Row
+            conn.execute("PRAGMA journal_mode=WAL")
+            conn.execute("PRAGMA busy_timeout=30000")
+            
             yield conn
+            
+            # Commit on success
+            conn.commit()
+        
+        except Exception as e:
+            if conn:
+                try:
+                    conn.rollback()
+                except:
+                    pass
+            raise
+        
         finally:
-            conn.close()
+            if conn:
+                try:
+                    conn.close()
+                except:
+                    pass
 
     def _initialize_database_path(self):
         """Initialize path to the SQLite database."""
@@ -232,96 +260,114 @@ class WebsiteManagerSQLite:
             raise
 
     def _load_websites(self, force_reload=False):
-        """Load websites from SQLite database into cache."""
-        if self._websites_loaded and not force_reload:
-            return self._websites_cache
+        """Load websites from SQLite database into thread-safe cache with TTL."""
+        with self._cache_lock:
+            now = time.time()
             
-        try:
-            with self._get_connection() as conn:
-                cursor = conn.cursor()
-                cursor.execute("SELECT * FROM websites")
-                rows = cursor.fetchall()
-                
-                # Get column names
-                columns = [description[0] for description in cursor.description]
-                
-                # Convert rows to dictionaries
-                websites = []
-                for row in rows:
-                    website = dict(zip(columns, row))
+            # Check if cache is valid
+            cache_valid = (
+                self._websites_cache and
+                self._cache_timestamp and
+                (now - self._cache_timestamp) < self._cache_ttl and
+                not force_reload
+            )
+            
+            if cache_valid:
+                self.logger.debug(f"Using cached websites (age: {now - self._cache_timestamp:.1f}s)")
+                return self._websites_cache.copy()
+            
+            # Cache expired or force reload - load from database
+            self.logger.debug(f"Loading websites from database (force_reload={force_reload})")
+            
+            try:
+                with self._get_connection() as conn:
+                    cursor = conn.cursor()
+                    cursor.execute("SELECT * FROM websites")
+                    rows = cursor.fetchall()
                     
-                    # Parse JSON fields
-                    if website.get('tags'):
-                        try:
-                            website['tags'] = json.loads(website['tags'])
-                        except json.JSONDecodeError:
-                            website['tags'] = []
+                    # Get column names
+                    columns = [description[0] for description in cursor.description]
                     
-                    if website.get('notification_emails'):
-                        try:
-                            website['notification_emails'] = json.loads(website['notification_emails'])
-                        except json.JSONDecodeError:
-                            website['notification_emails'] = []
-                    
-                    if website.get('all_baselines'):
-                        try:
-                            self.logger.debug(f"Loading all_baselines from database: {website['all_baselines']}")
-                            website['all_baselines'] = json.loads(website['all_baselines'])
-                            self.logger.debug(f"Parsed all_baselines: {website['all_baselines']}")
-                        except json.JSONDecodeError as e:
-                            self.logger.error(f"Failed to parse all_baselines: {e}")
-                            website['all_baselines'] = {}
-                    else:
-                        self.logger.debug(f"No all_baselines found in database for website {website.get('id')}")
-                        website['all_baselines'] = {}
-                    
-                    if website.get('exclude_pages_keywords'):
-                        try:
-                            website['exclude_pages_keywords'] = json.loads(website['exclude_pages_keywords'])
-                        except json.JSONDecodeError:
-                            website['exclude_pages_keywords'] = []
-                    else:
-                        website['exclude_pages_keywords'] = []
-                    
-                    # Convert boolean fields
-                    website['is_active'] = bool(website['is_active'])
-                    website['capture_subpages'] = bool(website['capture_subpages'])
-                    website['has_subpage_baselines'] = bool(website['has_subpage_baselines'])
-                    website['enable_blur_detection'] = bool(website['enable_blur_detection'])
-                    website['blur_detection_scheduled'] = bool(website['blur_detection_scheduled'])
-                    website['blur_detection_manual'] = bool(website['blur_detection_manual'])
-                    website['auto_crawl_enabled'] = bool(website['auto_crawl_enabled'])
-                    website['auto_visual_enabled'] = bool(website['auto_visual_enabled'])
-                    website['auto_blur_enabled'] = bool(website['auto_blur_enabled'])
-                    website['auto_performance_enabled'] = bool(website['auto_performance_enabled'])
-                    website['auto_full_check_enabled'] = bool(website['auto_full_check_enabled'])
-                    
-                    try:
-                        from src.history_manager_sqlite import HistoryManager
-                        history_manager = HistoryManager()
-                        latest_check = history_manager.get_latest_check_for_site(website['id'])
-                        if latest_check:
-                            ts = latest_check.get('timestamp_utc') or latest_check.get('timestamp')
-                            website['last_checked_utc'] = ts
+                    # Convert rows to dictionaries
+                    websites = []
+                    for row in rows:
+                        website = dict(zip(columns, row))
+                        
+                        # Parse JSON fields
+                        if website.get('tags'):
+                            try:
+                                website['tags'] = json.loads(website['tags'])
+                            except json.JSONDecodeError:
+                                website['tags'] = []
+                        
+                        if website.get('notification_emails'):
+                            try:
+                                website['notification_emails'] = json.loads(website['notification_emails'])
+                            except json.JSONDecodeError:
+                                website['notification_emails'] = []
+                        
+                        if website.get('all_baselines'):
+                            try:
+                                self.logger.debug(f"Loading all_baselines from database: {website['all_baselines']}")
+                                website['all_baselines'] = json.loads(website['all_baselines'])
+                                self.logger.debug(f"Parsed all_baselines: {website['all_baselines']}")
+                            except json.JSONDecodeError as e:
+                                self.logger.error(f"Failed to parse all_baselines: {e}")
+                                website['all_baselines'] = {}
                         else:
+                            self.logger.debug(f"No all_baselines found in database for website {website.get('id')}")
+                            website['all_baselines'] = {}
+                        
+                        if website.get('exclude_pages_keywords'):
+                            try:
+                                website['exclude_pages_keywords'] = json.loads(website['exclude_pages_keywords'])
+                            except json.JSONDecodeError:
+                                website['exclude_pages_keywords'] = []
+                        else:
+                            website['exclude_pages_keywords'] = []
+                        
+                        # Convert boolean fields
+                        website['is_active'] = bool(website['is_active'])
+                        website['capture_subpages'] = bool(website['capture_subpages'])
+                        website['has_subpage_baselines'] = bool(website['has_subpage_baselines'])
+                        website['enable_blur_detection'] = bool(website['enable_blur_detection'])
+                        website['blur_detection_scheduled'] = bool(website['blur_detection_scheduled'])
+                        website['blur_detection_manual'] = bool(website['blur_detection_manual'])
+                        website['auto_crawl_enabled'] = bool(website['auto_crawl_enabled'])
+                        website['auto_visual_enabled'] = bool(website['auto_visual_enabled'])
+                        website['auto_blur_enabled'] = bool(website['auto_blur_enabled'])
+                        website['auto_performance_enabled'] = bool(website['auto_performance_enabled'])
+                        website['auto_full_check_enabled'] = bool(website['auto_full_check_enabled'])
+                        
+                        try:
+                            from src.history_manager_sqlite import HistoryManager
+                            history_manager = HistoryManager()
+                            latest_check = history_manager.get_latest_check_for_site(website['id'])
+                            if latest_check:
+                                ts = latest_check.get('timestamp_utc') or latest_check.get('timestamp')
+                                website['last_checked_utc'] = ts
+                            else:
+                                website['last_checked_utc'] = None
+                        except Exception as e:
+                            self.logger.debug(f"Could not get last check time for website {website['id']}: {e}")
                             website['last_checked_utc'] = None
-                    except Exception as e:
-                        self.logger.debug(f"Could not get last check time for website {website['id']}: {e}")
-                        website['last_checked_utc'] = None
+                        
+                        websites.append(website)
                     
-                    websites.append(website)
-                
-                self._websites_cache = {website['id']: website for website in websites}
+                    # Update cache with new data
+                    self._websites_cache = {website['id']: website for website in websites}
+                    self._cache_timestamp = now
+                    self._websites_loaded = True
+                    
+                    self.logger.debug(f"Successfully loaded {len(websites)} websites from SQLite database")
+                    return self._websites_cache.copy()
+                    
+            except Exception as e:
+                self.logger.error(f"Error loading websites from SQLite database: {e}")
+                self._websites_cache = {}
+                self._cache_timestamp = now
                 self._websites_loaded = True
-                
-                self.logger.debug(f"Successfully loaded {len(websites)} websites from SQLite database")
-                return self._websites_cache
-                
-        except Exception as e:
-            self.logger.error(f"Error loading websites from SQLite database: {e}")
-            self._websites_cache = {}
-            self._websites_loaded = True
-            return self._websites_cache
+                return self._websites_cache.copy()
 
     def _save_website(self, website: Dict[str, Any]) -> bool:
         """Save a single website to SQLite database."""
@@ -399,7 +445,24 @@ class WebsiteManagerSQLite:
         return websites.get(website_id)
 
     def add_website(self, website_data: Dict[str, Any]) -> Dict[str, Any]:
-        """Add a new website."""
+        """Add a new website with duplicate URL prevention."""
+        # Normalize and validate URL
+        url = website_data.get('url', '').strip()
+        if not url:
+            raise ValueError("Website URL is required")
+        
+        # Normalize URL for comparison (remove trailing slash, convert to lowercase)
+        normalized_url = url.rstrip('/').lower()
+        
+        # Check for duplicate URL
+        existing_websites = self.list_websites()
+        for existing_id, existing_site in existing_websites.items():
+            existing_url = existing_site.get('url', '').strip().rstrip('/').lower()
+            if existing_url == normalized_url:
+                error_msg = f"Duplicate website detected: URL '{url}' already exists as '{existing_site.get('name')}' (ID: {existing_id})"
+                self.logger.warning(error_msg)
+                raise ValueError(error_msg)
+        
         # Generate ID if not provided
         if 'id' not in website_data:
             website_data['id'] = str(uuid.uuid4())
@@ -424,8 +487,10 @@ class WebsiteManagerSQLite:
         
         # Save to database
         if self._save_website(website_data):
-            # Update cache
-            self._websites_cache[website_data['id']] = website_data
+            # Invalidate cache to force reload
+            with self._cache_lock:
+                self._cache_timestamp = None
+            
             self.logger.info(f"Added new website: {website_data.get('name')} ({website_data['id']})")
             # Sync JSON file to keep everything in sync
             self._sync_json_file()
@@ -922,7 +987,7 @@ class WebsiteManagerSQLite:
     # ==================== QUEUE MANAGEMENT METHODS ====================
     
     def add_to_queue(self, website_id, check_type, user_id=None):
-        """Add a manual check to the queue with high priority and duplicate prevention."""
+        """Add a manual check to the queue with high priority and duplicate prevention - ATOMIC."""
         try:
             with self._get_connection() as conn:
                 # Use IMMEDIATE transaction to lock for writing from the start
@@ -942,6 +1007,7 @@ class WebsiteManagerSQLite:
                         ORDER BY created_utc DESC LIMIT 1
                     """, (website_id,))
                     row = cursor.fetchone()
+                    # Commit to release lock even when returning early
                     conn.commit()
                     if row:
                         existing_id = row[0]
@@ -960,6 +1026,7 @@ class WebsiteManagerSQLite:
                 existing_item = cursor.fetchone()
                 if existing_item:
                     existing_id = existing_item[0]
+                    # CRITICAL: Commit to release lock before returning
                     conn.commit()
                     self.logger.warning(f"Duplicate check prevented: {check_type} check for website {website_id} already exists (ID: {existing_id})")
                     return existing_id  # Return existing ID instead of creating duplicate
@@ -973,8 +1040,8 @@ class WebsiteManagerSQLite:
                     (id, website_id, check_type, status, priority, created_utc, user_id)
                     VALUES (?, ?, ?, 'pending', 1, ?, ?)
                 """, (queue_id, website_id, check_type, created_utc, user_id))
-                conn.commit()
                 
+                # Commit happens automatically in context manager on success
                 self.logger.info(f"Added {check_type} check for website {website_id} to queue (ID: {queue_id})")
                 return queue_id
             

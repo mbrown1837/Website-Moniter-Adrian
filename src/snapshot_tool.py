@@ -18,25 +18,46 @@ config = get_config()
 DEFAULT_SNAPSHOT_DIR = "data/snapshots"
 
 class PlaywrightManager:
-    """Singleton manager for Playwright browser instance to prevent thread exhaustion."""
+    """Singleton manager for Playwright browser instance with proper cleanup and reference counting."""
     _instance = None
     _lock = threading.Lock()
     _playwright = None
     _browser = None
+    _ref_count = 0
 
     @classmethod
     def get_instance(cls):
-        if cls._instance is None:
-            with cls._lock:
-                if cls._instance is None:
-                    cls._instance = cls()
-        return cls._instance
+        """Get or create the singleton instance with reference counting."""
+        with cls._lock:
+            if cls._instance is None:
+                cls._instance = cls()
+            cls._ref_count += 1
+            return cls._instance
+    
+    @classmethod
+    def release_instance(cls):
+        """Release a reference to the singleton instance."""
+        with cls._lock:
+            cls._ref_count -= 1
+            if cls._ref_count <= 0 and cls._instance:
+                cls._instance._stop()
+                cls._instance = None
+                cls._ref_count = 0
 
     def __init__(self):
         if PlaywrightManager._instance is not None:
             raise Exception("This class is a singleton!")
         self._start()
         atexit.register(self._stop)
+    
+    def __enter__(self):
+        """Context manager entry."""
+        return self
+    
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        """Context manager exit - release reference."""
+        PlaywrightManager.release_instance()
+        return False
 
     def _start(self):
         if self._playwright is None:
@@ -65,6 +86,7 @@ class PlaywrightManager:
             logger.info("PlaywrightManager singleton started.")
 
     def _stop(self):
+        """Stop Playwright and cleanup resources."""
         logger.info("Stopping PlaywrightManager singleton...")
         if self._browser:
             try:
@@ -80,6 +102,7 @@ class PlaywrightManager:
             self._playwright = None
 
     def get_browser(self):
+        """Get the browser instance, starting it if necessary."""
         if self._browser is None:
             self._start()
         return self._browser
@@ -190,7 +213,8 @@ def advanced_lazy_loading_handler(page):
             # Wait for any new network requests
             try:
                 page.wait_for_load_state('networkidle', timeout=2000)
-            except:
+            except TimeoutError:
+                logger.debug("Network idle timeout during scrolling - continuing")
                 pass  # Continue if timeout
                 
     except Exception as e:
@@ -506,17 +530,17 @@ def save_visual_snapshot(site_id: str, url: str, timestamp: datetime = None, is_
                 
                 page.screenshot(path=image_path_abs, full_page=True)
             finally:
-                # Close page and context, but keep browser open
-                try:
-                    if page:
+                # Close page and context properly to prevent memory leaks
+                if page:
+                    try:
                         page.close()
-                except Exception:
-                    pass
-                try:
-                    if context:
+                    except Exception as e:
+                        logger.warning(f"Error closing page: {e}")
+                if context:
+                    try:
                         context.close()
-                except Exception:
-                    pass
+                    except Exception as e:
+                        logger.warning(f"Error closing context: {e}")
 
                 logger.info(f"Successfully saved visual snapshot for site ID {site_id} to: {image_path_abs}")
 

@@ -412,7 +412,7 @@ class EnhancedScheduler:
             self.last_error_time = datetime.now(timezone.utc).isoformat()
     
     def _perform_website_check_queued(self, site_id: str, site_name: str):
-        """Queue-based website check to prevent conflicts"""
+        """Queue-based website check to prevent conflicts - ATOMIC operation"""
         try:
             # Validate website still exists in schedule
             if site_id not in self.scheduled_websites:
@@ -426,30 +426,31 @@ class EnhancedScheduler:
                 self.remove_website(site_id)
                 return
             
-            # Check if already queued to prevent duplicates
+            # ATOMIC operation - check and queue inside lock to prevent race condition
             with self.queued_sites_lock:
+                # Check if already queued to prevent duplicates
                 if site_id in self.queued_sites:
                     self.logger.info(f"Enhanced Scheduler: {site_name} already queued, skipping duplicate")
                     return
-                self.queued_sites.add(site_id)
-            
-            self.logger.info(f"Enhanced Scheduler: Queuing check for {site_name} (ID: {site_id})")
-            
-            # Add to queue with non-blocking put to handle full queue
-            check_task = {
-                'site_id': site_id,
-                'site_name': site_name,
-                'queued_at': datetime.now(timezone.utc).isoformat()
-            }
-            
-            try:
-                self.check_queue.put(check_task, block=False)
-                self.logger.info(f"Enhanced Scheduler: {site_name} added to processing queue")
-            except queue.Full:
-                self.logger.error(f"Enhanced Scheduler: Queue full ({self.check_queue.maxsize}), skipping check for {site_name}")
-                # Remove from queued_sites since we didn't actually queue it
-                with self.queued_sites_lock:
-                    self.queued_sites.discard(site_id)
+                
+                self.logger.info(f"Enhanced Scheduler: Queuing check for {site_name} (ID: {site_id})")
+                
+                # Add to queue with non-blocking put to handle full queue
+                check_task = {
+                    'site_id': site_id,
+                    'site_name': site_name,
+                    'queued_at': datetime.now(timezone.utc).isoformat()
+                }
+                
+                try:
+                    self.check_queue.put(check_task, block=False)
+                    # Only add to queued_sites if queue.put succeeded
+                    self.queued_sites.add(site_id)
+                    self.logger.info(f"Enhanced Scheduler: {site_name} added to processing queue")
+                except queue.Full:
+                    self.logger.error(f"Enhanced Scheduler: Queue full ({self.check_queue.maxsize}), skipping check for {site_name}")
+                    # Don't add to queued_sites since queue is full
+                    return
             
         except Exception as e:
             self.logger.error(f"Enhanced Scheduler: Failed to queue check for {site_name}: {e}")
@@ -493,15 +494,15 @@ class EnhancedScheduler:
                     # Mark task as done even if it failed
                     try:
                         self.check_queue.task_done()
-                    except:
-                        pass
+                    except ValueError as e:
+                        self.logger.debug(f"Task already marked as done: {e}")
                     
                     # Clean up queued sites on error
                     try:
                         with self.queued_sites_lock:
                             self.queued_sites.discard(site_id)
-                    except:
-                        pass
+                    except Exception as e:
+                        self.logger.error(f"Failed to clean up queued site {site_id}: {e}")
                     
                     # Wait before retrying
                     if self.shutdown_event.wait(timeout=60):

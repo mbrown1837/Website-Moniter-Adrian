@@ -589,7 +589,8 @@ class GreenflareWrapper:
         """Extract domain from URL."""
         try:
             return urlparse(url).netloc.lower().replace('www.', '')
-        except:
+        except (ValueError, AttributeError) as e:
+            logger.warning(f"Failed to extract domain from URL {url}: {e}")
             return ''
     
     def _is_same_domain(self, url, base_url):
@@ -605,7 +606,8 @@ class GreenflareWrapper:
                 base_domain = base_domain[4:]
                 
             return url_domain == base_domain
-        except:
+        except (ValueError, AttributeError) as e:
+            logger.warning(f"Failed to compare domains for {url} and {base_url}: {e}")
             return False
     
     def crawl(self, url):

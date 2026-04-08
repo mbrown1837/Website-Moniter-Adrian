@@ -20,6 +20,8 @@ WTForms
 humanize
 email-validator
 websockets
+Flask-Login
+werkzeug
 
 # schedule==1.2.0
 # beautifulsoup4==4.11.1

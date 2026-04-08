@@ -16,6 +16,7 @@ import multiprocessing
 from src.logger_setup import setup_logging
 from src.config_loader import get_config
 from src.path_utils import get_database_path, get_snapshots_directory, ensure_directory_exists
+from src.user_agents import DEFAULT_USER_AGENT
 
 logger = setup_logging()
 
@@ -238,7 +239,7 @@ class BlurDetector:
             
             # Download the image with retry mechanism and enhanced headers to avoid 403 errors
             headers = {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+                'User-Agent': DEFAULT_USER_AGENT,
                 'Accept': 'image/webp,image/png,image/jpeg,image/gif,image/*,*/*;q=0.8',  # Include WebP support
                 'Accept-Language': 'en-US,en;q=0.9',
                 'Accept-Encoding': 'gzip, deflate, br',

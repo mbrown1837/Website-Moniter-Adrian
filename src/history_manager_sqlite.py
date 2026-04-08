@@ -31,13 +31,33 @@ class HistoryManagerSQLite:
 
     @contextmanager
     def _get_connection(self):
-        """Get a database connection with WAL mode enabled."""
-        conn = sqlite3.connect(self.db_path, timeout=30.0)
-        conn.execute("PRAGMA journal_mode=WAL;")
+        """Get a database connection with proper transaction handling."""
+        conn = None
         try:
+            conn = sqlite3.connect(self.db_path, timeout=30.0)
+            conn.row_factory = sqlite3.Row
+            conn.execute("PRAGMA journal_mode=WAL")
+            conn.execute("PRAGMA busy_timeout=30000")
+            
             yield conn
+            
+            # Commit on success
+            conn.commit()
+        
+        except Exception as e:
+            if conn:
+                try:
+                    conn.rollback()
+                except:
+                    pass
+            raise
+        
         finally:
-            conn.close()
+            if conn:
+                try:
+                    conn.close()
+                except:
+                    pass
 
     def _initialize_database_path(self):
         """Initialize path to the SQLite database."""
