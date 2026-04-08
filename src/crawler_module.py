@@ -156,7 +156,7 @@ class CrawlerModule:
         Return a normalized form of the URL for deduplication.
         
         Normalizes by:
-        - Lowercasing scheme and domain
+        - Lowercasing scheme, domain, AND path for consistency
         - Removing trailing slashes from path
         - Removing empty query parameters (e.g., ?= or ?&)
         - Removing fragments/anchors (e.g., #section)
@@ -164,6 +164,7 @@ class CrawlerModule:
         This prevents duplicate URLs like:
         - example.com/page and example.com/page?=
         - example.com/page and example.com/page#anchor
+        - example.com/Page and example.com/page (case insensitive)
         """
         try:
             parsed = urlparse(url)
@@ -177,8 +178,8 @@ class CrawlerModule:
             scheme = parsed.scheme.lower() if parsed.scheme else "http"
             netloc = parsed.netloc.lower()
             
-            # Normalize path
-            path = parsed.path or "/"
+            # Normalize path - lowercase for consistency
+            path = (parsed.path or "/").lower()
             path = re.sub(r"/+$", "", path)  # Remove trailing slashes
             if not path:
                 path = "/"

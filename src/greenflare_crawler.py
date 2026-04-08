@@ -208,14 +208,15 @@ class GreenflareWrapper:
     def _normalize_url(self, url: str) -> str:
         """
         Normalizes a URL by:
+        - Lowercasing scheme, domain, AND path for consistency
         - Removing trailing slashes from the path
         - Removing empty query parameters (e.g., ?= or ?&)
         - Removing fragments/anchors (e.g., #section)
-        - Lowercasing scheme and domain
         
         This prevents duplicate URLs like:
         - example.com/page and example.com/page?=
         - example.com/page and example.com/page#anchor
+        - example.com/Page and example.com/page (case insensitive)
         """
         url = url.strip()
         try:
@@ -225,8 +226,8 @@ class GreenflareWrapper:
             scheme = parsed.scheme.lower() if parsed.scheme else 'http'
             netloc = parsed.netloc.lower()
             
-            # Normalize path
-            path = parsed.path
+            # Normalize path - lowercase for consistency
+            path = parsed.path.lower() if parsed.path else '/'
             if len(path) > 1 and path.endswith('/'):
                 path = path.rstrip('/')
             if not path:
