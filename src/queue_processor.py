@@ -142,6 +142,57 @@ class QueueProcessor:
         
         self.logger.info("🔄 Queue processing loop ended")
     
+    def _run_ssl_check_logic(self, website):
+        """Helper to run SSL check logic for a website."""
+        website_name = website.get('name', 'Unknown')
+        self.logger.info(f"🔒 Running SSL check for {website_name} ({website['url']})")
+        ssl_ok = False
+        expiry_date = None
+        days_left = None
+        error_message = None
+        
+        try:
+            parsed = urlparse(website['url'])
+            host = parsed.netloc or parsed.path
+            
+            # 1. Check reachability via HTTPS
+            test_url = f"https://{host}"
+            requests.head(test_url, timeout=10, verify=True, allow_redirects=True)
+            ssl_ok = True
+            
+            # 2. Get Certificate Expiry
+            context = ssl.create_default_context()
+            with socket.create_connection((host, 443), timeout=10) as sock:
+                with context.wrap_socket(sock, server_hostname=host) as ssock:
+                    cert = ssock.getpeercert()
+                    # Parse expiry date (e.g., 'May 20 12:00:00 2026 GMT')
+                    exp_str = cert.get('notAfter')
+                    if exp_str:
+                        expiry_dt = datetime.strptime(exp_str, '%b %d %H:%M:%S %Y %Z').replace(tzinfo=timezone.utc)
+                        expiry_date = expiry_dt.isoformat()
+                        delta = expiry_dt - datetime.now(timezone.utc)
+                        days_left = delta.days
+        except requests.exceptions.SSLError as e:
+            error_message = f"SSL error: {str(e)}"
+        except Exception as e:
+            error_message = f"Unexpected error: {str(e)}"
+        
+        status_text = 'SSL OK' if ssl_ok else 'SSL Missing'
+        if ssl_ok and days_left is not None:
+            if days_left < 15:
+                status_text = f"SSL Expiring soon ({days_left} days)"
+            else:
+                status_text = f"SSL OK ({days_left} days left)"
+
+        return {
+            'website_id': website['id'],
+            'status': status_text,
+            'ssl_ok': ssl_ok,
+            'expiry_date': expiry_date,
+            'days_left': days_left,
+            'error': error_message,
+        }
+
     def _process_queue_item(self, queue_item):
         """Process a single queue item."""
         queue_id = queue_item['id']
@@ -220,79 +271,37 @@ class QueueProcessor:
                 self.logger.error(f"Failed to load website {website_id} from database: {e}")
                 raise Exception(f"Website {website_id} not found")
             
-            if check_type == 'ssl':
-                self.logger.info(f"🔒 Running SSL check for {website_name} ({website['url']})")
-                ssl_ok = False
-                expiry_date = None
-                days_left = None
-                error_message = None
+            # Run SSL check logic if this is an SSL check OR a Full check
+            ssl_result = None
+            if check_type in ['ssl', 'full']:
+                ssl_result = self._run_ssl_check_logic(website)
+                ssl_ok = ssl_result.get('ssl_ok', False)
                 
-                try:
-                    parsed = urlparse(website['url'])
-                    host = parsed.netloc or parsed.path
-                    
-                    # 1. Check reachability via HTTPS
-                    test_url = f"https://{host}"
-                    requests.head(test_url, timeout=10, verify=True, allow_redirects=True)
-                    ssl_ok = True
-                    
-                    # 2. Get Certificate Expiry
-                    context = ssl.create_default_context()
-                    with socket.create_connection((host, 443), timeout=10) as sock:
-                        with context.wrap_socket(sock, server_hostname=host) as ssock:
-                            cert = ssock.getpeercert()
-                            # Parse expiry date (e.g., 'May 20 12:00:00 2026 GMT')
-                            exp_str = cert.get('notAfter')
-                            if exp_str:
-                                expiry_dt = datetime.strptime(exp_str, '%b %d %H:%M:%S %Y %Z').replace(tzinfo=timezone.utc)
-                                expiry_date = expiry_dt.isoformat()
-                                delta = expiry_dt - datetime.now(timezone.utc)
-                                days_left = delta.days
-                except requests.exceptions.SSLError as e:
-                    error_message = f"SSL error: {str(e)}"
-                except Exception as e:
-                    error_message = f"Unexpected error: {str(e)}"
-                
-                status_text = 'SSL OK' if ssl_ok else 'SSL Missing'
-                if ssl_ok and days_left is not None:
-                    if days_left < 15:
-                        status_text = f"SSL Expiring soon ({days_left} days)"
-                    else:
-                        status_text = f"SSL OK ({days_left} days left)"
-
-                ssl_result = {
-                    'website_id': website_id,
-                    'status': status_text,
-                    'ssl_ok': ssl_ok,
-                    'expiry_date': expiry_date,
-                    'days_left': days_left,
-                    'error': error_message,
-                }
-                try:
-                    self.history_manager.add_check_record(
-                        site_id=website_id,
-                        status=ssl_result.get('status', 'SSL Check'),
-                        timestamp_utc=datetime.now(timezone.utc).isoformat(),
-                        url=website['url'],
-                        website_id=website_id
-                    )
-                except Exception as e:
-                    self.logger.error(f"Error recording SSL check history for {website_name}: {e}")
-                if not ssl_ok:
+                # If this was specifically an SSL check, we're done after recording it
+                if check_type == 'ssl':
                     try:
-                        from src.alerter import send_ssl_alert
-                        send_ssl_alert(website, ssl_result)
+                        self.history_manager.add_check_record(
+                            site_id=website_id,
+                            status=ssl_result.get('status', 'SSL Check'),
+                            timestamp_utc=datetime.now(timezone.utc).isoformat(),
+                            url=website['url'],
+                            website_id=website_id
+                        )
                     except Exception as e:
-                        self.logger.error(f"Error sending SSL alert: {e}")
-                serializable_results = self._make_json_serializable(ssl_result)
-                self.website_manager.update_queue_status(queue_id, 'completed', result_data=serializable_results)
-                try:
-                    self.website_manager.invalidate_website_cache(website_id)
-                except Exception:
-                    pass
-                self._broadcast_status_update(queue_id, 'completed', f"Completed SSL check for {website_name}")
-                return
-            
+                        self.logger.error(f"Error recording SSL check history for {website_name}: {e}")
+                    
+                    if not ssl_ok:
+                        try:
+                            from src.alerter import send_ssl_alert
+                            send_ssl_alert(website, ssl_result)
+                        except Exception as e:
+                            self.logger.error(f"Error sending SSL alert: {e}")
+                    
+                    serializable_results = self._make_json_serializable(ssl_result)
+                    self.website_manager.update_queue_status(queue_id, 'completed', result_data=serializable_results)
+                    self._broadcast_status_update(queue_id, 'completed', f"Completed SSL check for {website_name}")
+                    return
+
             check_config = self.website_manager.get_manual_check_config(website_id, check_type)
             has_baselines = bool(website.get('all_baselines'))
             create_baseline = (check_type == 'baseline') or (check_type == 'full' and not has_baselines)
@@ -304,6 +313,11 @@ class QueueProcessor:
                 is_scheduled=False,
                 create_baseline=create_baseline
             )
+            
+            # Add SSL results to the main results dictionary if we ran an SSL check
+            if ssl_result:
+                results['ssl_status'] = ssl_result.get('status')
+                results['ssl_result'] = ssl_result
             
             # Check if the crawler returned an error result
             if results.get('status') == 'error' and results.get('error'):

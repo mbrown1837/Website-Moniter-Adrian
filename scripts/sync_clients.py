@@ -106,9 +106,21 @@ def sync_clients():
         }
         
         try:
-            manager.add_website(website_data)
+            new_site = manager.add_website(website_data)
+            site_id = new_site['id']
             print(f"✅ Added: {url}")
             added += 1
+            
+            # Trigger initial checks for the new site
+            try:
+                from src.queue_processor import get_queue_processor
+                processor = get_queue_processor()
+                processor.add_manual_check(site_id, 'baseline')
+                processor.add_manual_check(site_id, 'full')
+                print(f"   🚀 Queued initial baseline and full check")
+            except Exception as qe:
+                print(f"   ⚠️ Could not queue initial checks: {qe}")
+                
         except Exception as e:
             print(f"❌ Failed to add {url}: {e}")
 
