@@ -204,6 +204,14 @@ def initialize_services():
         logger.info("🔄 Initializing background services...")
         
         try:
+            # Sync clients from JSON before starting services
+            try:
+                from scripts.sync_clients import sync_clients
+                logger.info("🔄 Syncing clients from clients.json...")
+                sync_clients()
+            except Exception as e:
+                logger.error(f"⚠️ Failed to sync clients from JSON: {e}")
+
             # Initialize enhanced scheduler
             start_enhanced_scheduler()
             
