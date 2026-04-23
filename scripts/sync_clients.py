@@ -87,6 +87,17 @@ def sync_clients():
                 manager.update_website(site_id, update_data)
                 print(f"🔄 Updated: {url}")
                 updated += 1
+                
+                # If site has no baselines, trigger initial checks
+                if not existing_data.get('all_baselines'):
+                    try:
+                        from src.queue_processor import get_queue_processor
+                        processor = get_queue_processor()
+                        processor.add_manual_check(site_id, 'baseline')
+                        processor.add_manual_check(site_id, 'full')
+                        print(f"   🚀 Queued initial checks (missing baselines)")
+                    except Exception as qe:
+                        print(f"   ⚠️ Could not queue checks: {qe}")
             except Exception as e:
                 print(f"❌ Failed to update {url}: {e}")
             continue
