@@ -332,14 +332,19 @@ def compare_screenshots_percentage(
             - The percentage of different pixels.
             - The path to the generated diff image, or None if no difference.
     """
+    # Resolve paths to absolute paths to handle both absolute and relative inputs correctly
+    from src.path_utils import resolve_path
+    
+    image_path1 = resolve_path(image_path1)
+    image_path2 = resolve_path(image_path2)
+
     if not os.path.exists(image_path1):
         logger.error(f"Baseline image not found at: {image_path1}")
         return 100.0, None # Return max difference if baseline is missing
     if not os.path.exists(image_path2):
         logger.error(f"Latest image not found at: {image_path2}")
-        # This case is tricky. If the new snapshot failed, is it a change?
-        # For now, let's say it's not a comparable change.
-        return 0.0, None
+        # Return -1.0 to indicate a technical failure rather than "no change"
+        return -1.0, None
 
     try:
         base_img = Image.open(image_path1).convert('RGB')

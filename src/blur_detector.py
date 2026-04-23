@@ -228,6 +228,11 @@ class BlurDetector:
     def _download_image(self, image_url, page_url, max_retries=3):
         """Download an image from a URL with retry mechanism and return the image data."""
         try:
+            # Skip AVIF - not supported by the current processing pipeline
+            if image_url.lower().split('?')[0].endswith('.avif'):
+                self.logger.debug(f"Skipping AVIF image {image_url} - format not supported")
+                return None
+                
             # Normalize the image URL first
             normalized_url = self._normalize_image_url(image_url, page_url)
             if not normalized_url:
@@ -542,8 +547,9 @@ class BlurDetector:
             # Method 2: Spatial Blur Detection (simplified version)
             blur_percentage = self._calculate_blur_percentage(gray)
             
-            # Combined decision logic
-            is_blurry = laplacian_var < self.threshold or blur_percentage > self.blur_percentage_threshold
+            # Combined decision logic - using a more balanced approach
+            # Laplacian alone is good for focus, but Spatial percentage helps confirm
+            is_blurry = laplacian_var < self.threshold and blur_percentage > self.blur_percentage_threshold
             
             result = {
                 "image_url": image_url,

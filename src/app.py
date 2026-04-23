@@ -2051,20 +2051,27 @@ def api_queue_reset():
 def api_website_ssl_status(site_id):
     """Get latest SSL status for a specific website."""
     try:
-        records = history_manager.get_history_for_site(site_id, limit=100)
+        # Get more records to be sure we find an SSL one
+        records = history_manager.get_history_for_site(site_id, limit=50)
         latest_ssl = None
+        
         for rec in records:
-            status = rec.get('status')
-            if status in ('SSL OK', 'SSL Missing', 'SSL Error'):
+            status = rec.get('status', '')
+            # Match any SSL related status
+            if status and (status.startswith('SSL') or 'SSL' in status.upper()):
                 if latest_ssl is None or str(rec.get('timestamp_utc') or '') > str(latest_ssl.get('timestamp_utc') or ''):
                     latest_ssl = rec
-        # Only report the latest recorded status; do NOT probe live to avoid rechecking on page load
+        
         if latest_ssl:
+            status_str = latest_ssl.get('status', 'Unknown')
+            is_ok = status_str == 'SSL OK'
             return jsonify({
-                'status': latest_ssl.get('status'),
-                'ssl_ok': latest_ssl.get('status') == 'SSL OK',
-                'timestamp_utc': latest_ssl.get('timestamp_utc')
+                'status': 'Working' if is_ok else ('Error' if 'Error' in status_str or 'Missing' in status_str else status_str),
+                'ssl_ok': is_ok,
+                'timestamp_utc': latest_ssl.get('timestamp_utc'),
+                'details': status_str
             })
+            
         # No record yet
         return jsonify({'status': 'Unknown', 'ssl_ok': None, 'timestamp_utc': None})
     except Exception as e:

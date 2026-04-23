@@ -18,36 +18,27 @@ config = get_config()
 DEFAULT_SNAPSHOT_DIR = "data/snapshots"
 
 class PlaywrightManager:
-    """Singleton manager for Playwright browser instance with proper cleanup and reference counting."""
-    _instance = None
-    _lock = threading.Lock()
-    _playwright = None
-    _browser = None
-    _ref_count = 0
+    """Manager for Playwright browser instance using thread-local storage to prevent greenlet errors."""
+    _thread_local = threading.local()
 
     @classmethod
     def get_instance(cls):
-        """Get or create the singleton instance with reference counting."""
-        with cls._lock:
-            if cls._instance is None:
-                cls._instance = cls()
-            cls._ref_count += 1
-            return cls._instance
+        """Get or create the thread-local singleton instance."""
+        if not hasattr(cls._thread_local, "instance"):
+            cls._thread_local.instance = cls()
+        return cls._thread_local.instance
     
     @classmethod
     def release_instance(cls):
-        """Release a reference to the singleton instance."""
-        with cls._lock:
-            cls._ref_count -= 1
-            if cls._ref_count <= 0 and cls._instance:
-                cls._instance._stop()
-                cls._instance = None
-                cls._ref_count = 0
+        """Release a reference - no-op for thread-local implementation."""
+        pass
 
     def __init__(self):
-        if PlaywrightManager._instance is not None:
-            raise Exception("This class is a singleton!")
+        self._playwright = None
+        self._browser = None
         self._start()
+        # Register stop for this instance
+        import atexit
         atexit.register(self._stop)
     
     def __enter__(self):
@@ -55,13 +46,13 @@ class PlaywrightManager:
         return self
     
     def __exit__(self, exc_type, exc_val, exc_tb):
-        """Context manager exit - release reference."""
-        PlaywrightManager.release_instance()
+        """Context manager exit."""
         return False
 
     def _start(self):
         if self._playwright is None:
-            logger.info("Starting PlaywrightManager singleton...")
+            thread_id = threading.get_ident()
+            logger.info(f"Starting PlaywrightManager for thread {thread_id}...")
             self._playwright = sync_playwright().start()
             
             browser_type = config.get('playwright_browser_type', 'chromium')
@@ -83,22 +74,21 @@ class PlaywrightManager:
                 headless=config.get('playwright_headless_mode', True),
                 args=launch_args
             )
-            logger.info("PlaywrightManager singleton started.")
+            logger.info(f"PlaywrightManager for thread {thread_id} started.")
 
     def _stop(self):
         """Stop Playwright and cleanup resources."""
-        logger.info("Stopping PlaywrightManager singleton...")
         if self._browser:
             try:
                 self._browser.close()
-            except Exception as e:
-                logger.error(f"Error closing browser: {e}")
+            except Exception:
+                pass
             self._browser = None
         if self._playwright:
             try:
                 self._playwright.stop()
-            except Exception as e:
-                logger.error(f"Error stopping playwright: {e}")
+            except Exception:
+                pass
             self._playwright = None
 
     def get_browser(self):
@@ -529,19 +519,7 @@ def save_visual_snapshot(site_id: str, url: str, timestamp: datetime = None, is_
                 ensure_complete_loading(page)
                 
                 page.screenshot(path=image_path_abs, full_page=True)
-            finally:
-                # Close page and context properly to prevent memory leaks
-                if page:
-                    try:
-                        page.close()
-                    except Exception as e:
-                        logger.warning(f"Error closing page: {e}")
-                if context:
-                    try:
-                        context.close()
-                    except Exception as e:
-                        logger.warning(f"Error closing context: {e}")
-
+                
                 logger.info(f"Successfully saved visual snapshot for site ID {site_id} to: {image_path_abs}")
 
                 # --- THIS IS THE DEFINITIVE FIX ---
@@ -555,6 +533,18 @@ def save_visual_snapshot(site_id: str, url: str, timestamp: datetime = None, is_
                 
                 logger.info(f"Returning final relative snapshot path: {final_path}")
                 return final_path
+            finally:
+                # Close page and context properly to prevent memory leaks
+                if page:
+                    try:
+                        page.close()
+                    except Exception as e:
+                        logger.warning(f"Error closing page: {e}")
+                if context:
+                    try:
+                        context.close()
+                    except Exception as e:
+                        logger.warning(f"Error closing context: {e}")
 
         except Exception as e:
             logger.error(f"Attempt {attempt}/{max_retries} failed for snapshot {url}: {e}", exc_info=True)

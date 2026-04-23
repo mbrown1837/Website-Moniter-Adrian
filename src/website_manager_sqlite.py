@@ -580,6 +580,7 @@ class WebsiteManagerSQLite:
         try:
             with self._get_connection() as conn:
                 cursor = conn.cursor()
+                total_deleted = 0
                 
                 # Special handling for tables linked via crawl_results (broken_links, missing_meta_tags)
                 # These don't have website_id/site_id directly, but are linked to crawl_results via crawl_id
@@ -625,7 +626,6 @@ class WebsiteManagerSQLite:
                     'performance_results': 'site_id'
                 }
                 
-                total_deleted = 0
                 for table, id_column in cleanup_tables.items():
                     try:
                         # Check if table exists

@@ -313,6 +313,13 @@ class EnhancedScheduler:
             except Exception as e:
                 self.logger.error(f"Enhanced Scheduler: Failed to schedule SSL checks: {e}")
 
+            # Schedule daily database cleanup
+            try:
+                schedule.every().day.at("02:00").do(self._cleanup_old_records).tag('cleanup')
+                self.logger.info("Enhanced Scheduler: Scheduled daily database cleanup at 02:00")
+            except Exception as e:
+                self.logger.error(f"Enhanced Scheduler: Failed to schedule cleanup task: {e}")
+
             return True
             
         except Exception as e:
@@ -343,6 +350,22 @@ class EnhancedScheduler:
         except Exception as e:
             self.logger.error(f"Enhanced Scheduler: Error enqueuing SSL checks: {e}")
     
+    def _cleanup_old_records(self):
+        """Cleanup old history and crawl records to prevent database bloat."""
+        try:
+            days_to_keep = int(self.config.get('history_retention_days', 30))
+            self.logger.info(f"Enhanced Scheduler: Starting periodic cleanup (keeping {days_to_keep} days)...")
+            
+            deleted_count = self.history_manager.cleanup_old_records(days_to_keep=days_to_keep)
+            
+            # Also cleanup old blur images and temporary files
+            if hasattr(self.crawler_module, 'blur_detector'):
+                self.crawler_module.blur_detector.cleanup_old_images(days=days_to_keep)
+                
+            self.logger.info(f"Enhanced Scheduler: Periodic cleanup complete. Deleted {deleted_count} old records.")
+        except Exception as e:
+            self.logger.error(f"Enhanced Scheduler: Error during periodic cleanup: {e}")
+
     def _perform_website_check(self, site_id: str, site_name: str):
         """Perform a website check"""
         try:

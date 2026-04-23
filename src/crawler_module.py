@@ -206,6 +206,16 @@ class CrawlerModule:
         lowered = url.lower()
         if lowered.startswith(("mailto:", "tel:", "javascript:")):
             return True
+        
+        # Filter out WooCommerce noise and common irrelevant patterns
+        if any(p in lowered for p in ["?add-to-cart=", "add-to-cart=", "?replytocom=", "&replytocom="]):
+            return True
+            
+        # Filter out direct image/media/document links from the crawl list
+        # This prevents the crawler from treating these as pages
+        if re.search(r'\.(png|jpg|jpeg|gif|webp|svg|bmp|mp4|pdf|zip|gz|tar|exe|docx|xlsx|avif|ico|ttf|woff|woff2|mp3|ogg|wav)$', lowered):
+            return True
+            
         return False
     
     def _should_exclude_url_for_checks(self, url: str, check_type: str = "all", website_id: str = None) -> bool:
@@ -743,8 +753,13 @@ class CrawlerModule:
                                     self.logger.info(f"Found baseline match using normalized URL: {stored_url} -> {url}")
                                     break
                         
-                        if baseline_info and 'path' in baseline_info and os.path.exists(baseline_info['path']):
-                            baseline_path = baseline_info['path']
+                        # Resolve path before checking existence
+                        from src.path_utils import resolve_path
+                        baseline_path = None
+                        if baseline_info and 'path' in baseline_info:
+                            baseline_path = resolve_path(baseline_info['path'])
+                        
+                        if baseline_path and os.path.exists(baseline_path):
                             self.logger.info(f"Comparing latest snapshot for {url} against baseline: {baseline_path}")
 
                             # Call the percentage comparison function
@@ -879,16 +894,6 @@ class CrawlerModule:
         # Note: results parameter is not available in this method
         # Baseline data will be available through the database update
             
-    def _normalize_url(self, url):
-        if not url:
-            return url
-        try:
-            parsed = urlparse(url)
-            path = parsed.path.rstrip('/') or '/'
-            return urlunparse((parsed.scheme, parsed.netloc.lower(), path, parsed.params, parsed.query, parsed.fragment))
-        except Exception:
-            return url
-    
     def _is_internal_url(self, url, base_url):
         if not url:
             return False
@@ -1603,7 +1608,7 @@ class CrawlerModule:
             else:
                 # Fallback to general send_report
                 from src.alerter import send_report
-            success = send_report(website, check_results)
+                success = send_report(website, check_results)
             
             if success:
                 self.logger.info(f"{check_type.title()} email notification sent for website {website.get('name', 'Unknown')}")

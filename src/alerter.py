@@ -76,8 +76,9 @@ def _create_subject(site_name: str, check_type: str, is_change_report: bool, che
     """
     Create appropriate subject line based on check type and website name.
     """
-    # Base subject with website name
-    base_subject = f"[{site_name}]"
+    # Base subject with website name and timestamp to prevent threading
+    timestamp = datetime.now().strftime('%Y-%m-%d %H:%M')
+    base_subject = f"[{site_name}] [{timestamp}]"
     
     # Check type specific subjects
     if check_type == 'manual_visual':
@@ -230,156 +231,56 @@ def _create_email_content(site_name: str, site_url: str, check_type: str, check_
 
 def _create_metrics_section(check_type: str, check_results: dict) -> str:
     """
-    Create metrics section based on check type.
+    Create metrics section with a cleaner, horizontal layout.
     """
-    if check_type == 'manual_visual':
-        return f"""
-                <!-- Visual Check Metrics -->
-                <h2 style="color: #333; border-bottom: 2px solid #28a745; padding-bottom: 10px;">📸 Visual Check Results</h2>
-                <div style="display: flex; justify-content: space-around; margin: 20px 0; flex-wrap: wrap;">
-                    <div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;">
-                        <div style="font-size: 32px; font-weight: bold; color: #28a745;">{len(check_results.get('visual_baselines', []) or check_results.get('latest_snapshots', {}) or check_results.get('all_baselines', {}))}</div>
-                        <div style="font-size: 14px; color: #666; text-transform: uppercase;">Snapshots</div>
-                    </div>
-                    <div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;">
-                        <div style="font-size: 32px; font-weight: bold; color: {'#dc3545' if check_results.get('significant_change_detected', False) else '#28a745'};">{'Yes' if check_results.get('significant_change_detected', False) else 'No'}</div>
-                        <div style="font-size: 14px; color: #666; text-transform: uppercase;">Changes Detected</div>
-                    </div>
-                    {f'<div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;"><div style="font-size: 32px; font-weight: bold; color: #ffc107;">{check_results.get("visual_diff_percent", 0):.1f}%</div><div style="font-size: 14px; color: #666; text-transform: uppercase;">Difference</div></div>' if check_results.get('visual_diff_percent') else ''}
-                </div>
+    # Extract common stats
+    pages = check_results.get('crawl_stats', {}).get('pages_crawled', 0)
+    broken = len(check_results.get('broken_links', []))
+    blurry = check_results.get('blur_detection_summary', {}).get('blurry_images', 0)
+    diff = check_results.get('visual_diff_percent', 0)
+    
+    stats = [
+        ("Pages", pages, "#4a90e2"),
+        ("Broken", broken, "#dc3545" if broken > 0 else "#28a745"),
+        ("Blur", blurry, "#17a2b8" if blurry > 0 else "#28a745"),
+        ("Visual Diff", f"{diff:.1f}%", "#dc3545" if diff > 5 else "#28a745")
+    ]
+    
+    metrics_html = ""
+    for label, value, color in stats:
+        metrics_html += f"""
+            <div style="flex: 1; min-width: 100px; background: #fff; border: 1px solid #eee; padding: 15px; border-radius: 8px; text-align: center; margin: 5px;">
+                <div style="font-size: 20px; font-weight: bold; color: {color};">{value}</div>
+                <div style="font-size: 11px; color: #999; text-transform: uppercase; margin-top: 5px;">{label}</div>
+            </div>
         """
     
-    elif check_type == 'manual_crawl':
-        broken_links = len(check_results.get('broken_links', []))
-        missing_meta = len(check_results.get('missing_meta_tags', []))
-        return f"""
-                <!-- Crawl Check Metrics -->
-                <h2 style="color: #333; border-bottom: 2px solid #4a90e2; padding-bottom: 10px;">🌐 Crawl Check Results</h2>
-                <div style="display: flex; justify-content: space-around; margin: 20px 0; flex-wrap: wrap;">
-                    <div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;">
-                        <div style="font-size: 32px; font-weight: bold; color: #4a90e2;">{check_results.get('crawl_stats', {}).get('pages_crawled', 0)}</div>
-                        <div style="font-size: 14px; color: #666; text-transform: uppercase;">Pages Crawled</div>
-                    </div>
-                    <div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;">
-                        <div style="font-size: 32px; font-weight: bold; color: {'#dc3545' if broken_links > 0 else '#28a745'};">{broken_links}</div>
-                        <div style="font-size: 14px; color: #666; text-transform: uppercase;">Broken Links</div>
-                    </div>
-                    <div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;">
-                        <div style="font-size: 32px; font-weight: bold; color: {'#ffc107' if missing_meta > 0 else '#28a745'};">{missing_meta}</div>
-                        <div style="font-size: 14px; color: #666; text-transform: uppercase;">Missing Meta Tags</div>
-                    </div>
-                </div>
-        """
-    
-    elif check_type == 'manual_blur':
-        blur_issues = check_results.get('blur_detection_summary', {}).get('blurry_images', 0)
-        total_images = check_results.get('blur_detection_summary', {}).get('total_images_processed', 0)
-        return f"""
-                <!-- Blur Check Metrics -->
-                <h2 style="color: #333; border-bottom: 2px solid #17a2b8; padding-bottom: 10px;">🔍 Blur Detection Results</h2>
-                <div style="display: flex; justify-content: space-around; margin: 20px 0; flex-wrap: wrap;">
-                    <div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;">
-                        <div style="font-size: 32px; font-weight: bold; color: #17a2b8;">{total_images}</div>
-                        <div style="font-size: 14px; color: #666; text-transform: uppercase;">Images Analyzed</div>
-                    </div>
-                    <div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;">
-                        <div style="font-size: 32px; font-weight: bold; color: {'#dc3545' if blur_issues > 0 else '#28a745'};">{blur_issues}</div>
-                        <div style="font-size: 14px; color: #666; text-transform: uppercase;">Blur Issues</div>
-                    </div>
-                    {f'<div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;"><div style="font-size: 32px; font-weight: bold; color: #ffc107;">{check_results.get("blur_detection_summary", {}).get("blur_percentage", 0)}%</div><div style="font-size: 14px; color: #666; text-transform: uppercase;">Blur Percentage</div></div>' if check_results.get('blur_detection_summary', {}).get('blur_percentage') else ''}
-                </div>
-        """
-    
-    elif check_type == 'manual_performance':
-        perf_data = check_results.get('performance_check', {}).get('performance_check_summary', {})
-        avg_mobile_score = perf_data.get('avg_mobile_score', 0)
-        avg_desktop_score = perf_data.get('avg_desktop_score', 0)
-        pages_checked = perf_data.get('pages_analyzed', 0)
-        slowest_page = perf_data.get('slowest_page', 'N/A')
-        total_issues = perf_data.get('total_issues', 0)
-        
-        return f"""
-                <!-- Performance Check Metrics -->
-                <h2 style="color: #333; border-bottom: 2px solid #6f42c1; padding-bottom: 10px;">⚡ Performance Check Results</h2>
-                <div style="display: flex; justify-content: space-around; margin: 20px 0; flex-wrap: wrap;">
-                    <div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;">
-                        <div style="font-size: 32px; font-weight: bold; color: #6f42c1;">{pages_checked}</div>
-                        <div style="font-size: 14px; color: #666; text-transform: uppercase;">Pages Checked</div>
-                    </div>
-                    <div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;">
-                        <div style="font-size: 32px; font-weight: bold; color: {'#dc3545' if avg_mobile_score < 50 else '#28a745' if avg_mobile_score >= 80 else '#ffc107'};">{avg_mobile_score}</div>
-                        <div style="font-size: 14px; color: #666; text-transform: uppercase;">Mobile Score</div>
-                    </div>
-                    {'<div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;"><div style="font-size: 32px; font-weight: bold; color: ' + ('#dc3545' if avg_desktop_score < 50 else '#28a745' if avg_desktop_score >= 80 else '#ffc107') + ';">' + str(avg_desktop_score) + '</div><div style="font-size: 14px; color: #666; text-transform: uppercase;">Desktop Score</div></div>' if avg_desktop_score else ''}
-                    {'<div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;"><div style="font-size: 32px; font-weight: bold; color: ' + ('#dc3545' if total_issues > 0 else '#28a745') + ';">' + str(total_issues) + '</div><div style="font-size: 14px; color: #666; text-transform: uppercase;">Issues Found</div></div>' if total_issues is not None else ''}
-                </div>
-                
-                <!-- Performance Summary -->
-                <div style="background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 4px solid #6f42c1;">
-                    <h3 style="color: #6f42c1; margin-top: 0;">📊 Performance Summary</h3>
-                    <p><strong>Average Mobile Score:</strong> {avg_mobile_score}/100 {'(Excellent)' if avg_mobile_score >= 90 else '(Good)' if avg_mobile_score >= 50 else '(Needs Improvement)'}</p>
-                    {'<p><strong>Average Desktop Score:</strong> ' + str(avg_desktop_score) + '/100 ' + ('(Excellent)' if avg_desktop_score >= 90 else '(Good)' if avg_desktop_score >= 50 else '(Needs Improvement)') + '</p>' if avg_desktop_score else ''}
-                    {'<p><strong>Slowest Page:</strong> ' + slowest_page + '</p>' if slowest_page != 'N/A' else ''}
-                    {'<p><strong>Total Issues:</strong> ' + str(total_issues) + ' performance issues detected</p>' if total_issues > 0 else '<p><strong>Status:</strong> No major performance issues detected</p>'}
-                </div>
-        """
-    
-    elif check_type == 'manual_baseline':
-        return f"""
-                <!-- Baseline Creation Metrics -->
-                <h2 style="color: #333; border-bottom: 2px solid #28a745; padding-bottom: 10px;">📸 Baseline Creation Results</h2>
-                <div style="display: flex; justify-content: space-around; margin: 20px 0; flex-wrap: wrap;">
-                    <div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;">
-                        <div style="font-size: 32px; font-weight: bold; color: #28a745;">{len(check_results.get('visual_baselines', []) or check_results.get('latest_snapshots', {}) or check_results.get('all_baselines', {}))}</div>
-                        <div style="font-size: 14px; color: #666; text-transform: uppercase;">Baselines Created</div>
-                    </div>
-                    <div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;">
-                        <div style="font-size: 32px; font-weight: bold; color: #28a745;">✅</div>
-                        <div style="font-size: 14px; color: #666; text-transform: uppercase;">Status</div>
-                    </div>
-                </div>
-        """
-    
-    else:
-        # Full check or combined check - show all metrics
-        return f"""
-                <!-- Comprehensive Check Metrics -->
-                <h2 style="color: #333; border-bottom: 2px solid #4a90e2; padding-bottom: 10px;">📈 Check Results Summary</h2>
-                <div style="display: flex; justify-content: space-around; margin: 20px 0; flex-wrap: wrap;">
-                    <div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;">
-                        <div style="font-size: 32px; font-weight: bold; color: #4a90e2;">{check_results.get('crawl_stats', {}).get('pages_crawled', 0)}</div>
-                        <div style="font-size: 14px; color: #666; text-transform: uppercase;">Pages Crawled</div>
-                    </div>
-                    <div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;">
-                        <div style="font-size: 32px; font-weight: bold; color: #dc3545;">{len(check_results.get('broken_links', []))}</div>
-                        <div style="font-size: 14px; color: #666; text-transform: uppercase;">Broken Links</div>
-                    </div>
-                    <div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;">
-                        <div style="font-size: 32px; font-weight: bold; color: #ffc107;">{len(check_results.get('missing_meta_tags', []))}</div>
-                        <div style="font-size: 14px; color: #666; text-transform: uppercase;">Missing Meta Tags</div>
-                    </div>
-                    <div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;">
-                        <div style="font-size: 32px; font-weight: bold; color: #28a745;">{len(check_results.get('visual_baselines', []) or check_results.get('latest_snapshots', {}) or check_results.get('all_baselines', {}))}</div>
-                        <div style="font-size: 14px; color: #666; text-transform: uppercase;">Visual Snapshots</div>
-                    </div>
-                    <div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;">
-                        <div style="font-size: 32px; font-weight: bold; color: #17a2b8;">{check_results.get('blur_detection_summary', {}).get('blurry_images', 0)}</div>
-                        <div style="font-size: 14px; color: #666; text-transform: uppercase;">Blur Issues</div>
-                    </div>
-                    <div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;">
-                        <div style="font-size: 32px; font-weight: bold; color: #6f42c1;">{check_results.get('performance_check', {}).get('performance_check_summary', {}).get('pages_analyzed', 0)}</div>
-                        <div style="font-size: 14px; color: #666; text-transform: uppercase;">Performance Checks</div>
-                    </div>
-                    {'<div style="background: #f8f9fa; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; min-width: 150px; border: 1px solid #ddd;"><div style="font-size: 32px; font-weight: bold; color: ' + ('#dc3545' if check_results.get('performance_check', {}).get('performance_check_summary', {}).get('avg_mobile_score', 0) < 50 else '#28a745' if check_results.get('performance_check', {}).get('performance_check_summary', {}).get('avg_mobile_score', 0) >= 80 else '#ffc107') + ';">' + str(check_results.get('performance_check', {}).get('performance_check_summary', {}).get('avg_mobile_score', 0)) + '</div><div style="font-size: 14px; color: #666; text-transform: uppercase;">Avg Mobile Score</div></div>' if check_results.get('performance_check', {}).get('performance_check_summary', {}).get('avg_mobile_score') else ''}
-                </div>
-        """
+    return f"""
+        <div style="display: flex; flex-wrap: wrap; margin: 20px -5px;">
+            {metrics_html}
+        </div>
+    """
+
 
 def _create_content_sections(check_type: str, check_results: dict) -> str:
     """
     Create detailed content sections based on check type.
     """
+    sections = []
+    
+    # 1. SSL Status (if available)
+    ssl_status = check_results.get('ssl_status') or check_results.get('ssl_result', {}).get('status')
+    if ssl_status:
+        color = "#28a745" if "OK" in ssl_status else "#dc3545"
+        sections.append(f"""
+            <div style="background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 4px solid {color};">
+                <h3 style="color: {color}; margin-top: 0;">🔒 SSL Certificate Status</h3>
+                <p style="font-size: 18px; font-weight: bold;">{ssl_status}</p>
+            </div>
+        """)
+
     if check_type == 'manual_visual':
-        return f"""
+        sections.append(f"""
                 <!-- Visual Check Details -->
                 <h2 style="color: #333; border-bottom: 2px solid #28a745; padding-bottom: 10px;">🔍 Visual Check Details</h2>
                 <div style="background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 4px solid #28a745;">
@@ -387,140 +288,86 @@ def _create_content_sections(check_type: str, check_results: dict) -> str:
                     <p><strong>Snapshots Captured:</strong> {len(check_results.get('visual_baselines', []) or check_results.get('latest_snapshots', {}) or check_results.get('all_baselines', {}))}</p>
                     <p><strong>Visual Changes Detected:</strong> {'Yes' if check_results.get('significant_change_detected', False) else 'No'}</p>
                     {f'<p><strong>Visual Difference Score:</strong> {check_results.get("visual_diff_percent", 0):.2f}%</p>' if check_results.get('visual_diff_percent') else ''}
-                    {f'<p><strong>Baseline Comparison:</strong> {"Completed" if check_results.get("baseline_comparison_completed", False) else ("No baseline available" if not check_results.get("visual_baselines") and not check_results.get("all_baselines") else "Comparison attempted")}</p>'}
                 </div>
-        """
+        """)
     
     elif check_type == 'manual_crawl':
         broken_links = check_results.get('broken_links', [])
-        missing_meta = check_results.get('missing_meta_tags', [])
-        return f"""
-                <!-- Crawl Check Details -->
-                <h2 style="color: #333; border-bottom: 2px solid #4a90e2; padding-bottom: 10px;">🔍 Crawl Check Details</h2>
-                <div style="background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 4px solid #4a90e2;">
-                    <h3 style="color: #4a90e2; margin-top: 0;">🌐 Crawl Results</h3>
-                    <p><strong>Pages Crawled:</strong> {check_results.get('crawl_stats', {}).get('pages_crawled', 0)}</p>
-                    <p><strong>Total Links Found:</strong> {check_results.get('crawl_stats', {}).get('total_links', 0)}</p>
-                    <p><strong>Total Images Found:</strong> {check_results.get('crawl_stats', {}).get('total_images', 0)}</p>
-                    <p><strong>Sitemap Found:</strong> {'Yes' if check_results.get('crawl_stats', {}).get('sitemap_found', False) else 'No'}</p>
-                    {f'<p><strong>Broken Links:</strong> {len(broken_links)} found</p>' if broken_links else ''}
-                    {f'<p><strong>Missing Meta Tags:</strong> {len(missing_meta)} found</p>' if missing_meta else ''}
-                </div>
-        """
+        sections.append(_create_crawl_section(check_results, broken_links))
     
     elif check_type == 'manual_blur':
-        return f"""
+        sections.append(f"""
                 <!-- Blur Check Details -->
                 <h2 style="color: #333; border-bottom: 2px solid #17a2b8; padding-bottom: 10px;">🔍 Blur Check Details</h2>
                 <div style="background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 4px solid #17a2b8;">
                     <h3 style="color: #17a2b8; margin-top: 0;">🔍 Blur Detection Results</h3>
                     <p><strong>Images Analyzed:</strong> {check_results.get('blur_detection_summary', {}).get('total_images_processed', 0)}</p>
                     <p><strong>Blur Issues Found:</strong> {check_results.get('blur_detection_summary', {}).get('blurry_images', 0)}</p>
-                    {f'<p><strong>Blur Percentage:</strong> {check_results.get("blur_detection_summary", {}).get("blur_percentage", 0)}%</p>' if check_results.get('blur_detection_summary', {}).get('blur_percentage') else ''}
-                    {f'<p><strong>Total Images Found:</strong> {check_results.get("blur_detection_summary", {}).get("total_images_found", 0)}</p>' if check_results.get('blur_detection_summary', {}).get('total_images_found') else ''}
                 </div>
-        """
+        """)
     
     elif check_type == 'manual_performance':
-        perf_data = check_results.get('performance_check', {}).get('performance_check_summary', {})
-        pages_checked = perf_data.get('pages_analyzed', 0)
-        avg_mobile_score = perf_data.get('avg_mobile_score', 0)
-        avg_desktop_score = perf_data.get('avg_desktop_score', 0)
-        slowest_page = perf_data.get('slowest_page', 'N/A')
-        total_issues = perf_data.get('total_issues', 0)
-        
-        return f"""
-                <!-- Performance Check Details -->
-                <h2 style="color: #333; border-bottom: 2px solid #6f42c1; padding-bottom: 10px;">🔍 Performance Check Details</h2>
-                <div style="background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 4px solid #6f42c1;">
-                    <h3 style="color: #6f42c1; margin-top: 0;">⚡ Performance Analysis</h3>
-                    <p><strong>Pages Checked:</strong> {pages_checked}</p>
-                    {'<p><strong>Average Mobile Score:</strong> ' + str(avg_mobile_score) + '/100 ' + ('(Excellent)' if avg_mobile_score >= 90 else '(Good)' if avg_mobile_score >= 50 else '(Needs Improvement)') + '</p>' if avg_mobile_score else ''}
-                    {'<p><strong>Average Desktop Score:</strong> ' + str(avg_desktop_score) + '/100 ' + ('(Excellent)' if avg_desktop_score >= 90 else '(Good)' if avg_desktop_score >= 50 else '(Needs Improvement)') + '</p>' if avg_desktop_score else ''}
-                    {'<p><strong>Slowest Page:</strong> ' + slowest_page + '</p>' if slowest_page != 'N/A' else ''}
-                    {'<p><strong>Performance Issues:</strong> ' + str(total_issues) + ' found</p>' if total_issues > 0 else '<p><strong>Status:</strong> No major performance issues detected</p>'}
-                    
-                    <!-- Core Web Vitals Info -->
-                    <div style="margin-top: 15px; padding: 15px; background: #e9ecef; border-radius: 5px;">
-                        <h4 style="color: #6f42c1; margin-top: 0; margin-bottom: 10px;">📊 Core Web Vitals</h4>
-                        <p style="margin: 5px 0; font-size: 14px;"><strong>LCP (Largest Contentful Paint):</strong> Measures loading performance</p>
-                        <p style="margin: 5px 0; font-size: 14px;"><strong>FID (First Input Delay):</strong> Measures interactivity</p>
-                        <p style="margin: 5px 0; font-size: 14px;"><strong>CLS (Cumulative Layout Shift):</strong> Measures visual stability</p>
-                        <p style="margin: 5px 0; font-size: 12px; color: #666;">These metrics are automatically analyzed for each page checked.</p>
-                    </div>
-                </div>
-        """
-    
-    elif check_type == 'manual_baseline':
-        return f"""
-                <!-- Baseline Creation Details -->
-                <h2 style="color: #333; border-bottom: 2px solid #28a745; padding-bottom: 10px;">🔍 Baseline Creation Details</h2>
-                <div style="background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 4px solid #28a745;">
-                    <h3 style="color: #28a745; margin-top: 0;">📸 Baseline Creation Results</h3>
-                    <p><strong>Baselines Created:</strong> {len(check_results.get('visual_baselines', []) or check_results.get('latest_snapshots', {}) or check_results.get('all_baselines', {}))}</p>
-                    <p><strong>Status:</strong> ✅ Successfully completed</p>
-                    <p><strong>Next Steps:</strong> You can now run visual checks to compare against these baselines.</p>
-                </div>
-        """
+        sections.append(_create_performance_section(check_results))
     
     elif check_type == 'error':
         error_msg = check_results.get('error', 'Unknown error')
-        return f"""
-                <!-- Error Details -->
-                <h2 style="color: #333; border-bottom: 2px solid #dc3545; padding-bottom: 10px;">❌ Error Details</h2>
-                <div style="background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 4px solid #dc3545;">
+        sections.append(f"""
+                <div style="background: #fff5f5; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 4px solid #dc3545;">
                     <h3 style="color: #dc3545; margin-top: 0;">❌ Check Failed</h3>
                     <p><strong>Error Message:</strong> {error_msg}</p>
-                    <p><strong>Status:</strong> Failed</p>
-                    <p><strong>Recommendation:</strong> Please check the website configuration and try again.</p>
                 </div>
-        """
+        """)
     
     else:
-        # Full check or combined check - show all sections
-        return f"""
-                <!-- Detailed Check Results -->
-                <h2 style="color: #333; border-bottom: 2px solid #4a90e2; padding-bottom: 10px;">🔍 Detailed Check Results</h2>
-                
-                <!-- Crawl Results -->
-                <div style="background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 4px solid #4a90e2;">
-                    <h3 style="color: #4a90e2; margin-top: 0;">🌐 Crawl Check Results</h3>
-                    <p><strong>Pages Crawled:</strong> {check_results.get('crawl_stats', {}).get('pages_crawled', 0)}</p>
-                    <p><strong>Total Links Found:</strong> {check_results.get('crawl_stats', {}).get('total_links', 0)}</p>
-                    <p><strong>Total Images Found:</strong> {check_results.get('crawl_stats', {}).get('total_images', 0)}</p>
-                    <p><strong>Sitemap Found:</strong> {'Yes' if check_results.get('crawl_stats', {}).get('sitemap_found', False) else 'No'}</p>
-                    {f'<p><strong>Broken Links:</strong> {len(check_results.get("broken_links", []))} found</p>' if len(check_results.get('broken_links', [])) > 0 else ''}
-                    {f'<p><strong>Missing Meta Tags:</strong> {len(check_results.get("missing_meta_tags", []))} found</p>' if len(check_results.get('missing_meta_tags', [])) > 0 else ''}
-                </div>
+        # Full check - add all relevant sections
+        broken_links = check_results.get('broken_links', [])
+        sections.append(_create_crawl_section(check_results, broken_links))
+        
+        # Visual Summary
+        sections.append(f"""
+            <div style="background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 4px solid #28a745;">
+                <h3 style="color: #28a745; margin-top: 0;">📸 Visual Summary</h3>
+                <p><strong>Difference:</strong> {check_results.get('visual_diff_percent', 0):.2f}%</p>
+                <p><strong>Status:</strong> {'⚠️ Changes Detected' if check_results.get('significant_change_detected') else '✅ No significant changes'}</p>
+            </div>
+        """)
+        
+        sections.append(_create_performance_section(check_results))
 
-                <!-- Visual Check Results -->
-                <div style="background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 4px solid #28a745;">
-                    <h3 style="color: #28a745; margin-top: 0;">📸 Visual Check Results</h3>
-                    <p><strong>Snapshots Captured:</strong> {len(check_results.get('visual_baselines', []) or check_results.get('latest_snapshots', {}) or check_results.get('all_baselines', {}))}</p>
-                    <p><strong>Visual Changes Detected:</strong> {'Yes' if check_results.get('significant_change_detected', False) else 'No'}</p>
-                    {f'<p><strong>Visual Difference Score:</strong> {check_results.get("visual_diff_percent", 0):.2f}%</p>' if check_results.get('visual_diff_percent') else ''}
-                    {f'<p><strong>Baseline Comparison:</strong> {"Completed" if check_results.get("baseline_comparison_completed", False) else "No baseline available"}</p>'}
-                </div>
+    return "\n".join(sections)
 
-                <!-- Blur Detection Results -->
-                <div style="background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 4px solid #17a2b8;">
-                    <h3 style="color: #17a2b8; margin-top: 0;">🔍 Blur Detection Results</h3>
-                    <p><strong>Images Analyzed:</strong> {check_results.get('blur_detection_summary', {}).get('total_images_processed', 0)}</p>
-                    <p><strong>Blur Issues Found:</strong> {check_results.get('blur_detection_summary', {}).get('blurry_images', 0)}</p>
-                    {f'<p><strong>Blur Percentage:</strong> {check_results.get("blur_detection_summary", {}).get("blur_percentage", 0)}%</p>' if check_results.get('blur_detection_summary', {}).get('blur_percentage') else ''}
-                    {f'<p><strong>Total Images Found:</strong> {check_results.get("blur_detection_summary", {}).get("total_images_found", 0)}</p>' if check_results.get('blur_detection_summary', {}).get('total_images_found') else ''}
-                </div>
-
-                <!-- Performance Check Results -->
-                <div style="background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 4px solid #6f42c1;">
-                    <h3 style="color: #6f42c1; margin-top: 0;">⚡ Performance Check Results</h3>
-                    <p><strong>Pages Checked:</strong> {check_results.get('performance_check', {}).get('performance_check_summary', {}).get('pages_analyzed', 0)}</p>
-                    {f'<p><strong>Average Mobile Score:</strong> {check_results.get("performance_check", {}).get("performance_check_summary", {}).get("avg_mobile_score", 0)}/100</p>' if check_results.get('performance_check', {}).get('performance_check_summary', {}).get('avg_mobile_score') else ''}
-                    {f'<p><strong>Average Desktop Score:</strong> {check_results.get("performance_check", {}).get("performance_check_summary", {}).get("avg_desktop_score", 0)}/100</p>' if check_results.get('performance_check', {}).get('performance_check_summary', {}).get('avg_desktop_score') else ''}
-                    {f'<p><strong>Slowest Page:</strong> {check_results.get("performance_check", {}).get("performance_check_summary", {}).get("slowest_page", "N/A")}</p>' if check_results.get('performance_check', {}).get('performance_check_summary', {}).get('slowest_page') else ''}
-                    {f'<p><strong>Performance Issues:</strong> {check_results.get("performance_check", {}).get("performance_check_summary", {}).get("total_issues", 0)} found</p>' if check_results.get('performance_check', {}).get('performance_check_summary', {}).get('total_issues', 0) > 0 else ''}
-                </div>
+def _create_crawl_section(check_results, broken_links):
+    links_html = ""
+    if broken_links:
+        links_list = broken_links[:10]  # Limit to 10
+        rows = "".join([f"<tr><td style='padding: 8px; border-bottom: 1px solid #eee; font-size: 12px;'>{l.get('url')}</td><td style='padding: 8px; border-bottom: 1px solid #eee; color: #dc3545;'>{l.get('status_code')}</td></tr>" for l in links_list])
+        links_html = f"""
+            <h4 style="margin-bottom: 5px; color: #dc3545;">🚨 Broken Links (Top 10)</h4>
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+                <tr style="background: #f1f1f1;"><th style="text-align: left; padding: 8px;">URL</th><th style="text-align: left; padding: 8px;">Status</th></tr>
+                {rows}
+            </table>
+            {f"<p style='font-size: 12px; color: #666;'>...and {len(broken_links) - 10} more. See dashboard for full list.</p>" if len(broken_links) > 10 else ""}
         """
+    
+    return f"""
+        <div style="background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 4px solid #4a90e2;">
+            <h3 style="color: #4a90e2; margin-top: 0;">🌐 Crawl Results</h3>
+            <p><strong>Pages Crawled:</strong> {check_results.get('crawl_stats', {}).get('pages_crawled', 0)}</p>
+            {links_html}
+        </div>
+    """
+
+def _create_performance_section(check_results):
+    perf = check_results.get('performance_check', {}).get('performance_check_summary', {})
+    if not perf: return ""
+    return f"""
+        <div style="background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 4px solid #6f42c1;">
+            <h3 style="color: #6f42c1; margin-top: 0;">⚡ Performance Analysis</h3>
+            <p><strong>Mobile Score:</strong> <span style="color: {'#dc3545' if perf.get('avg_mobile_score', 0) < 50 else '#28a745'}; font-weight: bold;">{perf.get('avg_mobile_score', 0)}/100</span></p>
+            <p><strong>Desktop Score:</strong> <span style="color: {'#dc3545' if perf.get('avg_desktop_score', 0) < 50 else '#28a745'}; font-weight: bold;">{perf.get('avg_desktop_score', 0)}/100</span></p>
+        </div>
+    """
 
 def _create_text_content(site_name: str, site_url: str, check_type: str, check_results: dict, dashboard_url: str) -> str:
     """
@@ -1006,15 +853,23 @@ def send_ssl_alert(website: dict, ssl_result: dict):
     config = get_config_dynamic()
     dashboard_url = os.environ.get('DASHBOARD_URL') or config.get('dashboard_url', 'http://localhost:5001')
     status_ok = ssl_result.get('ssl_ok', False)
-    subject = f"[{site_name}] {'✅ SSL Detected' if status_ok else '❌ SSL/HTTPS Missing'}"
-    body_text = f"Website: {site_name}\nURL: {site_url}\nStatus: {'SSL OK' if status_ok else 'SSL/HTTPS missing or invalid'}\n\nVisit Dashboard: {dashboard_url}"
+    expiry_date = ssl_result.get('expiry_date', 'Unknown')
+    days_left = ssl_result.get('days_left', 'N/A')
+    
+    subject = f"[{site_name}] {'✅ SSL OK' if status_ok else '❌ SSL Issue'}"
+    if status_ok and isinstance(days_left, int) and days_left < 15:
+        subject = f"[{site_name}] ⚠️ SSL Expiring Soon ({days_left} days)"
+
+    body_text = f"Website: {site_name}\nURL: {site_url}\nStatus: {ssl_result.get('status', 'Unknown')}\nExpiry: {expiry_date}\nDays Left: {days_left}\n\nVisit Dashboard: {dashboard_url}"
     body_html = f"""
     <!DOCTYPE html>
     <html><body style="font-family: Arial, sans-serif;">
-      <h2>{'✅ SSL Detected' if status_ok else '❌ SSL/HTTPS Missing'}</h2>
+      <h2>{'✅ SSL Status' if status_ok else '❌ SSL/HTTPS Issue'}</h2>
       <p><strong>Website:</strong> {site_name}</p>
       <p><strong>URL:</strong> <a href="{site_url}">{site_url}</a></p>
-      <p><strong>Status:</strong> {'SSL OK' if status_ok else 'SSL/HTTPS missing or invalid. Please enable HTTPS with a valid certificate.'}</p>
+      <p><strong>Status:</strong> {ssl_result.get('status', 'Unknown')}</p>
+      <p><strong>Expiry Date:</strong> {expiry_date}</p>
+      <p><strong>Days Remaining:</strong> {days_left}</p>
       <p><a href="{dashboard_url}">Visit Dashboard</a></p>
     </body></html>
     """

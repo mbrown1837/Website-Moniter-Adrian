@@ -10,6 +10,8 @@ import threading
 import json
 from datetime import datetime, timezone
 import requests
+import socket
+import ssl
 from urllib.parse import urlparse
 from typing import Dict, Any, Optional
 from src.website_manager_sqlite import WebsiteManagerSQLite
@@ -221,23 +223,49 @@ class QueueProcessor:
             if check_type == 'ssl':
                 self.logger.info(f"🔒 Running SSL check for {website_name} ({website['url']})")
                 ssl_ok = False
+                expiry_date = None
+                days_left = None
                 error_message = None
+                
                 try:
                     parsed = urlparse(website['url'])
                     host = parsed.netloc or parsed.path
+                    
+                    # 1. Check reachability via HTTPS
                     test_url = f"https://{host}"
-                    r = requests.head(test_url, timeout=10, verify=True, allow_redirects=True)
+                    requests.head(test_url, timeout=10, verify=True, allow_redirects=True)
                     ssl_ok = True
+                    
+                    # 2. Get Certificate Expiry
+                    context = ssl.create_default_context()
+                    with socket.create_connection((host, 443), timeout=10) as sock:
+                        with context.wrap_socket(sock, server_hostname=host) as ssock:
+                            cert = ssock.getpeercert()
+                            # Parse expiry date (e.g., 'May 20 12:00:00 2026 GMT')
+                            exp_str = cert.get('notAfter')
+                            if exp_str:
+                                expiry_dt = datetime.strptime(exp_str, '%b %d %H:%M:%S %Y %Z').replace(tzinfo=timezone.utc)
+                                expiry_date = expiry_dt.isoformat()
+                                delta = expiry_dt - datetime.now(timezone.utc)
+                                days_left = delta.days
                 except requests.exceptions.SSLError as e:
                     error_message = f"SSL error: {str(e)}"
-                except requests.exceptions.ConnectionError as e:
-                    error_message = f"Connection error: {str(e)}"
                 except Exception as e:
                     error_message = f"Unexpected error: {str(e)}"
+                
+                status_text = 'SSL OK' if ssl_ok else 'SSL Missing'
+                if ssl_ok and days_left is not None:
+                    if days_left < 15:
+                        status_text = f"SSL Expiring soon ({days_left} days)"
+                    else:
+                        status_text = f"SSL OK ({days_left} days left)"
+
                 ssl_result = {
                     'website_id': website_id,
-                    'status': 'SSL OK' if ssl_ok else 'SSL Missing',
+                    'status': status_text,
                     'ssl_ok': ssl_ok,
+                    'expiry_date': expiry_date,
+                    'days_left': days_left,
                     'error': error_message,
                 }
                 try:
@@ -342,19 +370,19 @@ class QueueProcessor:
             try:
                 self.history_manager.add_check_record(
                     site_id=website_id,
-                    status=results.get('status', 'Completed'),
-                    timestamp_utc=results.get('timestamp'),
-                    timestamp=results.get('timestamp'),
+                    status=serializable_results.get('status', 'Completed'),
+                    timestamp_utc=serializable_results.get('timestamp'),
+                    timestamp=serializable_results.get('timestamp'),
                     url=website['url'],
                     website_id=website_id,
-                    broken_links=results.get('broken_links', []),
-                    missing_meta_tags=results.get('missing_meta_tags', []),
-                    all_pages=results.get('all_pages', []),
-                    visual_diff_score=results.get('visual_diff_score'),
-                    visual_diff_image_path=results.get('visual_diff_image_path'),
-                    performance_metrics=results.get('performance_metrics', {}),
-                    blur_detection_results=results.get('blur_detection_results', {}),
-                    significant_change_detected=bool(results.get('significant_change_detected'))
+                    broken_links=serializable_results.get('broken_links', []),
+                    missing_meta_tags=serializable_results.get('missing_meta_tags', []),
+                    all_pages=serializable_results.get('all_pages', []),
+                    visual_diff_score=serializable_results.get('visual_diff_score'),
+                    visual_diff_image_path=serializable_results.get('visual_diff_image_path'),
+                    performance_metrics=serializable_results.get('performance_check', {}),
+                    blur_detection_results=serializable_results.get('blur_detection_summary', {}),
+                    significant_change_detected=bool(serializable_results.get('significant_change_detected'))
                 )
             except Exception as e:
                 self.logger.error(f"Error recording manual check history for {website_name}: {e}")
