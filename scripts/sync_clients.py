@@ -38,25 +38,63 @@ def sync_clients():
     
     manager = WebsiteManager()
     existing_sites = manager.list_websites()
-    existing_urls = {site['url'].rstrip('/'): id for id, site in existing_sites.items()}
+    existing_urls = {site['url'].rstrip('/').lower(): id for id, site in existing_sites.items()}
     
+    # 1. Identify sites to delete (sites in DB but NOT in clients.json)
+    client_urls = {client.get('url', '').rstrip('/').lower() for client in clients if client.get('url')}
+    
+    to_delete = []
+    for url, site_id in existing_urls.items():
+        if url not in client_urls:
+            to_delete.append((url, site_id))
+            
+    if to_delete:
+        print(f"🗑️  Removing {len(to_delete)} outdated sites from database...")
+        for url, site_id in to_delete:
+            try:
+                manager.remove_website(site_id)
+                print(f"   - Removed: {url}")
+            except Exception as e:
+                print(f"   - Failed to remove {url}: {e}")
+
+    # 2. Refresh existing sites list after deletion
+    existing_sites = manager.list_websites()
+    existing_urls = {site['url'].rstrip('/').lower(): id for id, site in existing_sites.items()}
+
     added = 0
     updated = 0
 
+    # 3. Add or Update sites from clients.json
     for client in clients:
-        url = client.get('url', '').rstrip('/')
+        url_raw = client.get('url', '').strip()
+        url = url_raw.rstrip('/').lower()
         if not url:
             continue
             
         if url in existing_urls:
-            # Site exists, we could update it here if needed
-            print(f"ℹ️  Skipping {url} (already exists)")
+            # Site exists, update its configuration to match clients.json
+            site_id = existing_urls[url]
+            # Get existing site data to preserve internal fields
+            existing_data = existing_sites[site_id]
+            
+            update_data = {
+                "name": client.get('name', existing_data.get('name')),
+                "notification_emails": client.get('notification_emails', existing_data.get('notification_emails', [])),
+                "check_interval_minutes": client.get('check_interval_minutes', existing_data.get('check_interval_minutes', 1440)),
+                "is_active": True
+            }
+            try:
+                manager.update_website(site_id, update_data)
+                print(f"🔄 Updated: {url}")
+                updated += 1
+            except Exception as e:
+                print(f"❌ Failed to update {url}: {e}")
             continue
         
         # New site, add it
         website_data = {
-            "name": client.get('name', url),
-            "url": url,
+            "name": client.get('name', url_raw),
+            "url": url_raw,
             "check_interval_minutes": client.get('check_interval_minutes', 1440),
             "is_active": True,
             "notification_emails": client.get('notification_emails', []),
@@ -74,7 +112,7 @@ def sync_clients():
         except Exception as e:
             print(f"❌ Failed to add {url}: {e}")
 
-    print(f"\n✨ Sync Complete: {added} added, {updated} updated.")
+    print(f"\n✨ Sync Complete: {added} added, {updated} updated, {len(to_delete)} removed.")
 
 if __name__ == "__main__":
     sync_clients()

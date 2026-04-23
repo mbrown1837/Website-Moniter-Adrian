@@ -493,7 +493,7 @@ class WebsiteManagerSQLite:
             
             self.logger.info(f"Added new website: {website_data.get('name')} ({website_data['id']})")
             # Sync JSON file to keep everything in sync
-            self._sync_json_file()
+            # self._sync_json_file()
             return website_data
         else:
             raise Exception("Failed to save website to database")
@@ -520,7 +520,7 @@ class WebsiteManagerSQLite:
             self._websites_cache[website_id] = website
             self.logger.info(f"Updated website: {website.get('name')} ({website_id})")
             # Sync JSON file to keep everything in sync
-            self._sync_json_file()
+            # self._sync_json_file()
             return True
         else:
             return False
@@ -559,7 +559,7 @@ class WebsiteManagerSQLite:
                 conn.commit()
             
             # 6. Sync JSON file to keep everything in sync
-            self._sync_json_file()
+            # self._sync_json_file()
             
             # Log cleanup results
             self.logger.info(f"Website cleanup completed for {website_name}:")
