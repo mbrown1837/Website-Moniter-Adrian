@@ -144,3 +144,7 @@ ssl_check_interval_hours: 12
 
 # Default Notification
 default_notification_email: digitalclicsdev@gmail.com
+
+# Smart email settings: send success ("all clear") emails or only error emails
+# Set to false to only receive emails when issues are found (reduces email volume)
+email_on_success: true
