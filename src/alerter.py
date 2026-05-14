@@ -16,6 +16,14 @@ from src.logger_setup import setup_logging
 
 logger = setup_logging()
 
+# ── Consolidated success buffer ──────────────────────────────────────────────
+# Clear sites are held here instead of sending one email per site.
+# Call flush_success_buffer() once per scheduler cycle to drain the buffer
+# and send a single consolidated "All Clear" email for all buffered sites.
+_success_buffer: list = []          # list of {site_name, site_url, check_results, recipients, dashboard_url}
+_success_buffer_lock = threading.Lock()
+# ─────────────────────────────────────────────────────────────────────────────
+
 
 def _detect_issues(check_results: dict) -> dict:
     """
@@ -967,60 +975,218 @@ def _get_recipients(website: dict, config: dict) -> list:
 
 def send_report(website: dict, check_results: dict):
     """
-    Smart email report: detects issues in check results and sends either:
-    - Error email (red, detailed) if issues found
-    - Success email (green, brief) if all checks passed
-    This reduces email volume by sending only 1 consolidated email per check cycle.
+    Smart email report:
+    - ERROR sites  → immediate individual email (red, detailed) per site
+    - SUCCESS sites → buffered; call flush_success_buffer() at end of cycle
+                      to send ONE consolidated "All Clear" email listing all
+                      healthy sites.  If email_on_success=false, buffer is
+                      silently discarded on flush.
     """
     logger.info(f"EMAIL DEBUG - send_report called for {website.get('name', 'N/A')}")
-    
+
     site_name = website.get('name', 'N/A')
-    site_url = website.get('url', 'N/A')
-    
+    site_url  = website.get('url', 'N/A')
+
     logger.info(f"EMAIL DEBUG - Site: {site_name}")
     logger.info(f"EMAIL DEBUG - Check results keys: {list(check_results.keys())}")
-    
-    config = get_config_dynamic()
-    dashboard_url = _get_dashboard_url(config)
+
+    config          = get_config_dynamic()
+    dashboard_url   = _get_dashboard_url(config)
     target_recipients = _get_recipients(website, config)
-    
+
     if not target_recipients:
         logger.warning(f"No recipient emails configured for {site_name} and no default email set")
         return False
 
-    # Detect issues in check results
+    # Detect issues
     issues_info = _detect_issues(check_results)
-    timestamp = datetime.now().strftime('%Y-%m-%d %H:%M')
-    base_subject = f"[{site_name}] [{timestamp}]"
 
     if issues_info['has_issues']:
-        # ERROR EMAIL: detailed, red template
+        # ── ERROR: send immediately, one email per site ──────────────────
         issue_count = sum(issues_info['issue_counts'].values())
-        subject = f"{base_subject} 🚨 {issue_count} Issue(s) Found - Immediate Attention Required"
-        html_body = _create_error_email_content(site_name, site_url, check_results, issues_info, dashboard_url)
-        text_body = _create_error_text_content(site_name, site_url, check_results, issues_info, dashboard_url)
+        timestamp   = datetime.now().strftime('%Y-%m-%d %H:%M')
+        subject     = f"[{site_name}] [{timestamp}] 🚨 {issue_count} Issue(s) Found - Immediate Attention Required"
+        html_body   = _create_error_email_content(site_name, site_url, check_results, issues_info, dashboard_url)
+        text_body   = _create_error_text_content(site_name, site_url, check_results, issues_info, dashboard_url)
         logger.info(f"Sending ERROR email for {site_name} - {len(issues_info['issues'])} issues detected")
+        try:
+            result = send_email_alert(subject, html_body, text_body, target_recipients)
+            logger.debug(f"EMAIL DEBUG - Error email result: {result}")
+            return result
+        except Exception as e:
+            logger.error(f"Failed to send error email for {site_name}: {e}")
+            return False
     else:
-        # SUCCESS EMAIL: brief, green template
-        # Check if success emails are enabled (default: True)
+        # ── SUCCESS: add to buffer, do NOT send yet ──────────────────────
         email_on_success = config.get('email_on_success', True)
         if not email_on_success:
             logger.info(f"Success email suppressed for {site_name} (email_on_success=false)")
             return True
 
-        subject = f"{base_subject} ✅ All Checks Passed - Site Healthy"
-        html_body = _create_success_email_content(site_name, site_url, check_results, dashboard_url)
-        text_body = _create_success_text_content(site_name, site_url, check_results, dashboard_url)
-        logger.info(f"Sending SUCCESS email for {site_name} - all checks passed")
+        with _success_buffer_lock:
+            _success_buffer.append({
+                'site_name':    site_name,
+                'site_url':     site_url,
+                'check_results': check_results,
+                'recipients':   target_recipients,
+                'dashboard_url': dashboard_url,
+            })
+        logger.info(f"SUCCESS buffered for {site_name} - will be included in consolidated email")
+        return True
 
-    logger.debug(f"EMAIL DEBUG - About to send email for {site_name} to {target_recipients}")
+
+def flush_success_buffer():
+    """
+    Send ONE consolidated 'All Clear' email for every site that was buffered
+    as healthy during this scheduler cycle, then clear the buffer.
+
+    Call this once after all per-site checks in a cycle are done.
+    Returns True if email was sent (or buffer was empty), False on send error.
+    """
+    with _success_buffer_lock:
+        if not _success_buffer:
+            logger.info("flush_success_buffer: buffer empty, nothing to send")
+            return True
+
+        sites = list(_success_buffer)
+        _success_buffer.clear()
+
+    logger.info(f"flush_success_buffer: sending consolidated email for {len(sites)} healthy site(s)")
+
+    # Collect all unique recipients across buffered sites
+    all_recipients: list = []
+    for entry in sites:
+        for r in entry['recipients']:
+            if r not in all_recipients:
+                all_recipients.append(r)
+
+    if not all_recipients:
+        logger.warning("flush_success_buffer: no recipients found in buffer")
+        return False
+
+    # Use dashboard_url from first entry (same config for all)
+    dashboard_url = sites[0]['dashboard_url']
+    timestamp     = datetime.now().strftime('%Y-%m-%d %H:%M')
+
+    subject = f"[{timestamp}] ✅ All Clear — {len(sites)} Site(s) Healthy"
+
+    html_body = _create_consolidated_success_html(sites, dashboard_url, timestamp)
+    text_body = _create_consolidated_success_text(sites, dashboard_url, timestamp)
+
     try:
-        result = send_email_alert(subject, html_body, text_body, target_recipients)
-        logger.debug(f"EMAIL DEBUG - Email sending result: {result}")
+        result = send_email_alert(subject, html_body, text_body, all_recipients)
+        logger.info(f"flush_success_buffer: consolidated email sent → {result}")
         return result
     except Exception as e:
-        logger.error(f"Failed to send email report for {site_name}: {e}")
+        logger.error(f"flush_success_buffer: failed to send consolidated email: {e}")
         return False
+
+
+def _create_consolidated_success_html(sites: list, dashboard_url: str, timestamp: str) -> str:
+    """HTML body for the consolidated all-clear email."""
+    rows_html = ""
+    for entry in sites:
+        name = html.escape(entry['site_name'])
+        url  = html.escape(entry['site_url'])
+        cr   = entry['check_results']
+        pages   = cr.get('crawl_stats', {}).get('pages_crawled', '—')
+        links   = cr.get('crawl_stats', {}).get('total_links', '—')
+        images  = cr.get('blur_detection_summary', {}).get('total_images_processed', '—')
+        perf    = cr.get('performance_check', {}).get('performance_check_summary', {})
+        mobile  = perf.get('avg_mobile_score', '—') if perf.get('pages_analyzed', 0) > 0 else '—'
+        rows_html += f"""
+        <tr>
+          <td style="padding:10px 12px; border-bottom:1px solid #e9f5e9; font-weight:600; color:#155724;">
+            <a href="{url}" style="color:#155724; text-decoration:none;">{name}</a>
+          </td>
+          <td style="padding:10px 12px; border-bottom:1px solid #e9f5e9; color:#155724; text-align:center;">{pages}</td>
+          <td style="padding:10px 12px; border-bottom:1px solid #e9f5e9; color:#155724; text-align:center;">0</td>
+          <td style="padding:10px 12px; border-bottom:1px solid #e9f5e9; color:#155724; text-align:center;">{images}</td>
+          <td style="padding:10px 12px; border-bottom:1px solid #e9f5e9; color:#155724; text-align:center;">{mobile}</td>
+        </tr>"""
+
+    return f"""<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Clear — {len(sites)} Site(s) Healthy</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin:0; padding:20px; background-color:#f5f5f5;">
+  <div style="max-width:820px; margin:0 auto; background:#fff; border-radius:8px;
+              box-shadow:0 2px 10px rgba(0,0,0,0.1); overflow:hidden;">
+
+    <!-- Green Header -->
+    <div style="background:#28a745; color:#fff; padding:30px 20px; text-align:center;">
+      <h1 style="margin:0; font-size:28px; font-weight:bold;">✅ All Clear</h1>
+      <p style="margin:8px 0 0; font-size:16px; opacity:0.9;">
+        {len(sites)} site(s) passed all checks &nbsp;·&nbsp; {html.escape(timestamp)}
+      </p>
+    </div>
+
+    <div style="padding:30px;">
+      <p style="color:#555;">No issues were found on any of the sites below during this check cycle.</p>
+
+      <!-- Sites table -->
+      <table style="width:100%; border-collapse:collapse; margin-top:20px;">
+        <thead>
+          <tr style="background:#d4edda;">
+            <th style="padding:10px 12px; text-align:left; color:#155724;">Site</th>
+            <th style="padding:10px 12px; text-align:center; color:#155724;">Pages</th>
+            <th style="padding:10px 12px; text-align:center; color:#155724;">Broken Links</th>
+            <th style="padding:10px 12px; text-align:center; color:#155724;">Images</th>
+            <th style="padding:10px 12px; text-align:center; color:#155724;">Perf (Mobile)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows_html}
+        </tbody>
+      </table>
+
+      <!-- Dashboard link -->
+      <div style="text-align:center; margin:30px 0 10px;">
+        <a href="{html.escape(dashboard_url)}"
+           style="background:#28a745; color:#fff; padding:12px 28px; text-decoration:none;
+                  border-radius:6px; font-weight:bold;">Visit Dashboard</a>
+      </div>
+
+      <!-- Footer -->
+      <div style="background:#2c3e50; color:#ecf0f1; padding:20px; text-align:center;
+                  margin-top:20px; border-radius:8px;">
+        <p style="margin:0 0 8px;">Automated report — Website Monitoring System</p>
+        <p style="margin:0; font-size:12px; color:#bdc3c7;">
+          Developed by Digital Clics &nbsp;·&nbsp; &copy; {datetime.now().year}
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>"""
+
+
+def _create_consolidated_success_text(sites: list, dashboard_url: str, timestamp: str) -> str:
+    """Plain-text body for the consolidated all-clear email."""
+    lines = [
+        f"✅ ALL CLEAR — {len(sites)} Site(s) Healthy",
+        "=" * 50,
+        f"Check Time: {timestamp}",
+        "No issues were found on any monitored site.",
+        "",
+        "SITES:",
+        "-" * 50,
+    ]
+    for entry in sites:
+        cr    = entry['check_results']
+        pages = cr.get('crawl_stats', {}).get('pages_crawled', '—')
+        lines.append(f"  ✅ {entry['site_name']}  ({entry['site_url']})")
+        lines.append(f"     Pages: {pages}  |  Broken Links: 0  |  Blurry Images: 0")
+    lines += [
+        "",
+        f"Dashboard: {dashboard_url}",
+        "",
+        "Automated report — Website Monitoring System",
+    ]
+    return "\n".join(lines)
 
 
 def send_report_legacy(website: dict, check_results: dict):
