@@ -19,7 +19,7 @@ from src.history_manager_sqlite import HistoryManager
 from src.config_loader import get_config
 from src.logger_setup import setup_logging
 from src.crawler_module import CrawlerModule
-from src.alerter import send_report
+from src.alerter import send_report, flush_success_buffer
 
 logger = setup_logging()
 config = get_config()
@@ -482,10 +482,16 @@ class EnhancedScheduler:
                 self.queued_sites.discard(site_id)
     
     def _queue_processor_worker(self):
-        """Process queued website checks one at a time"""
+        """Process queued website checks one at a time.
+
+        After each site check the queue is inspected.  When it drains to zero
+        (i.e. the current batch is fully processed), flush_success_buffer() is
+        called once to send a single consolidated 'All Clear' email for every
+        healthy site in that batch.
+        """
         try:
             self.logger.info("Enhanced Scheduler: Queue processor thread starting...")
-            
+
             while not self.shutdown_event.is_set():
                 try:
                     # Wait for a task with timeout
@@ -493,46 +499,57 @@ class EnhancedScheduler:
                         check_task = self.check_queue.get(timeout=1)
                     except queue.Empty:
                         continue
-                    
-                    site_id = check_task['site_id']
+
+                    site_id   = check_task['site_id']
                     site_name = check_task['site_name']
                     queued_at = check_task['queued_at']
-                    
+
                     self.logger.info(f"Enhanced Scheduler: Processing queued check for {site_name} (queued at {queued_at})")
-                    
-                    # Perform the actual check
+
+                    # Perform the actual check (sends error emails immediately;
+                    # healthy sites are silently added to the success buffer)
                     self._perform_website_check(site_id, site_name)
-                    
+
                     # Mark task as done
                     self.check_queue.task_done()
-                    
+
                     # Remove from queued sites
                     with self.queued_sites_lock:
                         self.queued_sites.discard(site_id)
-                    
+
                     self.logger.info(f"Enhanced Scheduler: Completed queued check for {site_name}")
-                    
+
+                    # ── Flush success buffer when batch is fully processed ────
+                    # queue.empty() is True only after the last item is done.
+                    if self.check_queue.empty():
+                        try:
+                            self.logger.info("Enhanced Scheduler: Queue drained — flushing success buffer")
+                            flush_success_buffer()
+                        except Exception as flush_err:
+                            self.logger.error(f"Enhanced Scheduler: Failed to flush success buffer: {flush_err}")
+                    # ─────────────────────────────────────────────────────────
+
                 except Exception as e:
                     self.logger.error(f"Enhanced Scheduler: Error in queue processor: {e}")
                     # Mark task as done even if it failed
                     try:
                         self.check_queue.task_done()
-                    except ValueError as e:
-                        self.logger.debug(f"Task already marked as done: {e}")
-                    
+                    except ValueError as ve:
+                        self.logger.debug(f"Task already marked as done: {ve}")
+
                     # Clean up queued sites on error
                     try:
                         with self.queued_sites_lock:
                             self.queued_sites.discard(site_id)
-                    except Exception as e:
-                        self.logger.error(f"Failed to clean up queued site {site_id}: {e}")
-                    
+                    except Exception as ce:
+                        self.logger.error(f"Failed to clean up queued site {site_id}: {ce}")
+
                     # Wait before retrying
                     if self.shutdown_event.wait(timeout=60):
                         break
-            
+
             self.logger.info("Enhanced Scheduler: Queue processor thread stopped")
-            
+
         except Exception as e:
             self.logger.error(f"Enhanced Scheduler: Fatal error in queue processor: {e}")
     
